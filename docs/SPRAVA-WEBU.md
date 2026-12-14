@@ -2,7 +2,7 @@
 
 Web je sada souborů v repozitáři na GitHubu. Hosting (Cloudflare Pages) z nich po každé změně
 během asi minuty sestaví nový web. Texty a obrázky měníte v administraci na adrese
-`https://www.<vaše-doména>/admin/` – bez programování. Všechny účty jsou vaše (brief: účty, doména
+`https://pt-ch.cz/admin/` – bez programování. Všechny účty jsou vaše (brief: účty, doména
 a přístupy pod kontrolou PT.CH).
 
 ## 1. Jednorázové založení (cca 1 hodina)
@@ -21,8 +21,8 @@ Doporučuji vytvořit účty na firemní e-mail, ideálně sdílený typu `web@�
      převezme sám; zkontrolujte MX záznamy.)
    - *Workers & Pages → Create → Pages → Connect to Git* → vyberte repozitář `ptch-web`.
      - Framework preset: **Astro**, Build command: `npm run build`, Output: `dist`
-     - Environment variable: `SITE_URL` = `https://www.<vaše-doména>`
-   - *Custom domains* → přidejte `www.<vaše-doména>` i holou doménu (s přesměrováním na www).
+     - Environment variable: `SITE_URL` = `https://pt-ch.cz`
+   - *Custom domains* → přidejte `pt-ch.cz` i `www.pt-ch.cz` (www přesměrovat na pt-ch.cz). Domény ptchcompany.cz a partsch.cz přesměrovat na pt-ch.cz.
 5. V souboru `public/admin/config.yml` doplnit `repo: vitagybu/ptch-web` a adresu webu (udělám já).
 
 ## 2. Přihlášení do administrace
@@ -31,7 +31,7 @@ Doporučuji vytvořit účty na firemní e-mail, ideálně sdílený typu `web@�
    - Repository access: **jen** `ptch-web`
    - Permissions → Repository → **Contents: Read and write**
    - Platnost např. 1 rok (do kalendáře si dejte připomínku na obnovení).
-2. Otevřete `https://www.<vaše-doména>/admin/` → **Sign in with token** → vložte token.
+2. Otevřete `https://pt-ch.cz/admin/` → **Sign in with token** → vložte token.
    Token nikomu neposílejte; prohlížeč si ho pamatuje.
 
 ## 3. Běžné úpravy

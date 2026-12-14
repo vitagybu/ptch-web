@@ -75,7 +75,7 @@ Add the locale to `languages`/`ui`/`routes` in `src/i18n/ui.ts`, create `src/con
 
 ## Deployment (Cloudflare Pages)
 
-- Build command `npm run build`, output directory `dist`, environment variable `SITE_URL=https://www.<domain>`.
+- Build command `npm run build`, output directory `dist`, environment variable `SITE_URL=https://pt-ch.cz`.
 - `public/_headers` sets security and caching headers.
 - In `public/admin/config.yml` set `backend.repo` and `site_url`.
 

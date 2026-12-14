@@ -4,7 +4,7 @@ import sitemap from '@astrojs/sitemap';
 
 // Final production address. Change it once the domain is registered
 // (or set SITE_URL in the hosting provider's environment variables).
-const SITE = process.env.SITE_URL || 'https://www.example.cz';
+const SITE = process.env.SITE_URL || 'https://pt-ch.cz';
 
 export default defineConfig({
   site: SITE,

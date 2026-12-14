@@ -19,8 +19,8 @@ media_libraries:
           width: 2400
           height: 2400
 locale: cs
-site_url: https://www.example.cz
-display_url: https://www.example.cz
+site_url: https://pt-ch.cz
+display_url: https://pt-ch.cz
 i18n:
   structure: multiple_folders
   locales:
