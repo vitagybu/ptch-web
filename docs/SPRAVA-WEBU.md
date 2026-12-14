@@ -23,7 +23,7 @@ Doporučuji vytvořit účty na firemní e-mail, ideálně sdílený typu `web@�
      - Framework preset: **Astro**, Build command: `npm run build`, Output: `dist`
      - Environment variable: `SITE_URL` = `https://www.<vaše-doména>`
    - *Custom domains* → přidejte `www.<vaše-doména>` i holou doménu (s přesměrováním na www).
-5. V souboru `public/admin/config.yml` doplnit `repo: <váš-účet>/ptch-web` a adresu webu (udělám já).
+5. V souboru `public/admin/config.yml` doplnit `repo: vitagybu/ptch-web` a adresu webu (udělám já).
 
 ## 2. Přihlášení do administrace
 
