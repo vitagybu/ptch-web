@@ -1,0 +1,74 @@
+# Správa webu PT.CH – návod pro majitele
+
+Web je sada souborů v repozitáři na GitHubu. Hosting (Cloudflare Pages) z nich po každé změně
+během asi minuty sestaví nový web. Texty a obrázky měníte v administraci na adrese
+`https://www.<vaše-doména>/admin/` – bez programování. Všechny účty jsou vaše (brief: účty, doména
+a přístupy pod kontrolou PT.CH).
+
+## 1. Jednorázové založení (cca 1 hodina)
+
+Doporučuji vytvořit účty na firemní e-mail, ideálně sdílený typu `web@…`, a zapnout dvoufázové ověření.
+
+1. **Doména** – registrujte u českého registrátora (např. Wedos, Forpsi, Active24). Stačí samotná doména,
+   webhosting nekupujte.
+2. **E-mail na doméně** – Google Workspace nebo Microsoft 365 (cca 6 € měsíčně za osobu). Adresa
+   `tomas@…` pak bude i na webu.
+3. **GitHub** (github.com, zdarma) – založte účet a **soukromý** repozitář `ptch-web`. Nahrajte do něj tento
+   projekt (pošlete mi název repozitáře a nahraji ho za vás).
+4. **Cloudflare** (cloudflare.com, zdarma)
+   - *Websites → Add a site* → zadejte doménu → Cloudflare ukáže dva „nameservery“.
+     U registrátora domény je nastavte místo původních. (Pozor na záznamy pro e-mail – Cloudflare je obvykle
+     převezme sám; zkontrolujte MX záznamy.)
+   - *Workers & Pages → Create → Pages → Connect to Git* → vyberte repozitář `ptch-web`.
+     - Framework preset: **Astro**, Build command: `npm run build`, Output: `dist`
+     - Environment variable: `SITE_URL` = `https://www.<vaše-doména>`
+   - *Custom domains* → přidejte `www.<vaše-doména>` i holou doménu (s přesměrováním na www).
+5. V souboru `public/admin/config.yml` doplnit `repo: <váš-účet>/ptch-web` a adresu webu (udělám já).
+
+## 2. Přihlášení do administrace
+
+1. Na GitHubu: *Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate*.
+   - Repository access: **jen** `ptch-web`
+   - Permissions → Repository → **Contents: Read and write**
+   - Platnost např. 1 rok (do kalendáře si dejte připomínku na obnovení).
+2. Otevřete `https://www.<vaše-doména>/admin/` → **Sign in with token** → vložte token.
+   Token nikomu neposílejte; prohlížeč si ho pamatuje.
+
+## 3. Běžné úpravy
+
+| Co | Kde v administraci |
+|---|---|
+| Fáze projektu, „Co právě řešíme“, datum aktualizace | Projekty → Olomouc–Pavlovičky |
+| Zveřejnit ověřený údaj (počet bytů, výměra) | Projekty → Základní údaje → zaškrtnout „Ověřeno – zveřejnit“ |
+| Fotografie (portrét, lokalita) | u příslušného pole „Obrázek“ → nahrát. Fotky se samy zmenší a převedou do WebP. |
+| Vizualizace | Projekty → Vizualizace → přidat obrázek a **datum** (web ji vždy označí jako vizualizaci) |
+| Texty hlavní stránky | Hlavní stránka – česky / anglicky |
+| Telefon, e-mail, LinkedIn, IČO, sídlo | Kontakty a firemní údaje |
+| Skrýt projekt | Projekty → „Skrýt na webu (koncept)“ |
+
+Každá jazyková verze má svou záložku – po změně češtiny nezapomeňte na angličtinu.
+Uložení (**Save**) = zveřejnění, web se aktualizuje asi do 1–2 minut. Každá změna se dá na GitHubu vrátit.
+
+Popis obrázku („alt“) vyplňujte vždy – čte ho software pro nevidomé a vyhledávače.
+
+## 4. Druhý projekt
+
+V administraci *Projekty → New*. Jakmile budou zveřejněné dva projekty, položka „Projekt“ v menu se sama
+změní na „Projekty“ s přehledem. Vývojář pak jen povolí přehled v mapě webu (1 řádek, popsáno v README).
+
+## 5. Před spuštěním (kontrolní seznam z briefu)
+
+- [ ] Telefon, e-mail, firemní údaje (obchodní firma, IČO, sídlo, spisová značka) – vše s „DOPLNIT“
+- [ ] Portrét, fotografie lokality (úvod, projekt, dnešní stav)
+- [ ] Poslední potvrzený krok projektu
+- [ ] Ověřit dopravní napojení, počet bytů a výměru → teprve pak zaškrtnout „Ověřeno“
+- [ ] Odkaz na LinkedIn
+- [ ] Právní kontrola textu Ochrana osobních údajů
+- [ ] Kontrola anglických textů rodilým mluvčím (pracovní překlad)
+- [ ] Náhled při sdílení (vložit odkaz do LinkedIn Post Inspector), mobilní zobrazení, klikací telefon a e-mail
+- [ ] Finální logo/favicon od designéra nahradí `public/logo.svg` a `public/favicon.svg`
+
+## 6. Předání profesionálovi
+
+Vývojáři stačí přístup do repozitáře na GitHubu (pozvat jako *collaborator*) a přečíst `README.md`.
+Jde o standardní Astro projekt bez databáze a serveru, nemá žádnou vazbu na konkrétního dodavatele.

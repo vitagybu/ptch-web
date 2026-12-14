@@ -1,0 +1,186 @@
+---
+import Base from '@/layouts/Base.astro';
+import Photo from '@/components/Photo.astro';
+import { t, routes, anchors, tel, mailto, type Lang } from '@/i18n/ui';
+import { getHome, getProjects, getSettings } from '@/lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = t(lang);
+const home = await getHome(lang);
+const { person } = await getSettings();
+const projects = await getProjects(lang);
+const project = projects[0];
+const projectHref = project ? routes.project(project.slug)[lang] : undefined;
+const { hero, services, founder, contact } = home;
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+---
+<Base
+  lang={lang}
+  title={home.seo.title}
+  description={home.seo.description}
+  ogImage={home.seo.ogImage}
+  alternates={routes.home}
+>
+  <!-- 01 Intro: message and both actions first, photo second on mobile -->
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__text">
+        <span class="label">{hero.eyebrow}</span>
+        <h1>{hero.title}</h1>
+        <p class="lead hero__lead">{hero.lead}</p>
+        <div class="hero__actions">
+          <a class="btn" href={`#${anchors.contact}`}>{hero.primaryCta}</a>
+          {projectHref && <a class="arrow-link" href={projectHref}>{hero.secondaryCta}</a>}
+        </div>
+      </div>
+      <div class="hero__media">
+        <Photo src={hero.image.src} alt={hero.image.alt} lang={lang} ratio="4 / 5" eager />
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Services: three rows divided by a fine line, each with a pre-filled e-mail -->
+  <section class="section services" id={anchors.services} aria-labelledby="services-title">
+    <div class="wrap">
+      <span class="label">{services.eyebrow}</span>
+      <h2 id="services-title">{services.title}</h2>
+      <ol class="services__list">
+        {services.items.map((item, i) => (
+          <li class="services__item">
+            <span class="services__num" aria-hidden="true">{pad(i)}</span>
+            <h3>{item.title}</h3>
+            <p>{item.text}</p>
+            <a class="arrow-link" href={mailto(person.email, item.link.emailSubject)}>{item.link.label}</a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 Project, full width -->
+  {project && (
+    <section class="project on-dark" aria-labelledby="project-title">
+      <Photo
+        src={project.data.heroImage.src || project.data.map.src}
+        alt={project.data.heroImage.src ? project.data.heroImage.alt : project.data.map.alt}
+        lang={lang}
+        ratio="21 / 9"
+        class="project__image"
+      />
+      <div class="wrap project__body">
+        <div>
+          <span class="label">{home.project.eyebrow} · {project.data.type} · {project.data.phase}</span>
+          <h2 id="project-title">{project.data.title}</h2>
+        </div>
+        <div>
+          <p class="lead">{project.data.summary}</p>
+          <a class="arrow-link" href={projectHref}>{home.project.linkLabel}</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 04 Founder -->
+  <section class="section founder" id={anchors.about} aria-labelledby="founder-title">
+    <div class="wrap founder__grid">
+      <div class="founder__photo">
+        <Photo src={founder.photo.src} alt={founder.photo.alt} lang={lang} ratio="4 / 5" />
+      </div>
+      <div class="founder__text">
+        <span class="label">{founder.eyebrow}</span>
+        <h2 id="founder-title">{founder.name}</h2>
+        <p class="founder__role">{founder.role}</p>
+        <p class="lead">{founder.bio}</p>
+        <ul class="founder__links">
+          <li><a href={tel(person.phone)}>{person.phone}</a></li>
+          <li><a href={mailto(person.email)}>{person.email}</a></li>
+          {person.linkedin && (
+            <li><a class="arrow-link" href={person.linkedin} rel="noopener">{founder.linkedinLabel}</a></li>
+          )}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Contact -->
+  <section class="section contact on-dark" id={anchors.contact} aria-labelledby="contact-title">
+    <div class="wrap contact__grid">
+      <div>
+        <span class="label">{contact.eyebrow}</span>
+        <h2 id="contact-title">{contact.title}</h2>
+        <p class="contact__text">{contact.text}</p>
+      </div>
+      <dl class="contact__list">
+        <div>
+          <dt class="label">{person.name}</dt>
+        </div>
+        <div>
+          <dt class="visually-hidden">{l.phone}</dt>
+          <dd><a href={tel(person.phone)}>{person.phone}</a></dd>
+        </div>
+        <div>
+          <dt class="visually-hidden">{l.email}</dt>
+          <dd><a href={mailto(person.email)}>{person.email}</a></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Hero */
+  .hero { padding-block: clamp(2.5rem, 6vw, 6rem) var(--section); }
+  .hero__grid { display: grid; gap: 3rem; align-items: center; }
+  @media (min-width: 56rem) { .hero__grid { grid-template-columns: 7fr 5fr; gap: 5rem; } }
+  .hero__lead { margin-top: 2rem; max-width: 36rem; }
+  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2rem; margin-top: 2.5rem; }
+
+  /* Services */
+  .services { border-top: 1px solid var(--line); }
+  .services__list { list-style: none; margin: 3.5rem 0 0; padding: 0; }
+  .services__item {
+    display: grid; gap: 0.75rem 2rem;
+    padding-block: 2.25rem;
+    border-top: 1px solid var(--line);
+  }
+  .services__item:last-child { border-bottom: 1px solid var(--line); }
+  .services__item p { margin: 0; max-width: 38rem; }
+  .services__item .arrow-link { justify-self: start; }
+  .services__num { font-family: var(--serif); font-weight: 300; font-size: 1.25rem; color: var(--muted); line-height: 1.4; }
+  @media (min-width: 56rem) {
+    .services__item { grid-template-columns: 4rem 5fr 7fr; align-items: baseline; }
+    .services__item p { grid-column: 3; grid-row: 1; }
+    .services__item .arrow-link { grid-column: 3; }
+  }
+
+  /* Project */
+  .project :global(.project__image) { max-height: 70vh; }
+  .project__body { display: grid; gap: 2rem; padding-block: clamp(3rem, 6vw, 5rem); }
+  @media (min-width: 56rem) { .project__body { grid-template-columns: 5fr 7fr; gap: 5rem; } }
+  .project .lead { margin-bottom: 2rem; }
+
+  /* Founder */
+  .founder__grid { display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 56rem) { .founder__grid { grid-template-columns: 5fr 7fr; gap: 5rem; } }
+  .founder__photo { max-width: 28rem; }
+  .founder__role { color: var(--muted); margin: 0.75rem 0 2rem; }
+  .founder__links { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 0.75rem; }
+  .founder__links a:not(.arrow-link) { color: var(--ink); font-weight: 500; }
+  .founder__links .arrow-link { margin-top: 0.5rem; }
+
+  /* Contact */
+  .contact__grid { display: grid; gap: 3rem; }
+  @media (min-width: 56rem) { .contact__grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; } }
+  .contact__text { color: var(--muted-on-ink); margin-top: 1.5rem; max-width: 30rem; }
+  .contact__list { margin: 0; display: grid; gap: 0.5rem; }
+  .contact__list dt.label { margin-bottom: 0.5rem; }
+  .contact__list dd { margin: 0; }
+  .contact__list a {
+    font-family: var(--serif); font-weight: 300;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+    color: var(--white); text-decoration: none; border-bottom: 1px solid var(--muted-on-ink);
+    overflow-wrap: anywhere;
+  }
+  .contact__list a:hover { border-bottom-color: var(--white); }
+</style>

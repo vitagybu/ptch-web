@@ -1,0 +1,49 @@
+---
+import Logo from './Logo.astro';
+import { t, routes, tel, mailto, type Lang } from '@/i18n/ui';
+import { getSettings } from '@/lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = t(lang);
+const { person, company } = await getSettings();
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap footer__grid">
+    <div>
+      <a href={routes.home[lang]} class="footer__logo" aria-label="PT.CH"><Logo /></a>
+    </div>
+    <div>
+      <p class="footer__name">{person.name}</p>
+      <p>
+        <a href={tel(person.phone)}>{person.phone}</a><br />
+        <a href={mailto(person.email)}>{person.email}</a>
+      </p>
+    </div>
+    <div>
+      <p>
+        {company.legalName}<br />
+        {company.address && <>{company.address}<br /></>}
+        {company.ico && <>{l.ico}: {company.ico}<br /></>}
+        {company.dic && <>{l.dic}: {company.dic}<br /></>}
+        {company.register}
+      </p>
+    </div>
+    <div class="footer__meta">
+      <a href={routes.privacy[lang]}>{l.privacy}</a>
+      <span>© {year} PT.CH</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--line); padding-block: 3.5rem; font-size: 0.9375rem; color: var(--muted); }
+  .footer__grid { display: grid; gap: 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 48rem) { .footer__grid { grid-template-columns: 1.2fr 1fr 1.3fr 1fr; } }
+  .footer__logo { display: block; height: 1.125rem; }
+  .footer__logo :global(.logo) { height: 100%; }
+  .footer__name { color: var(--graphite); font-weight: 500; margin-bottom: 0.25rem; }
+  .footer a { color: var(--graphite); }
+  .footer__meta { display: flex; flex-direction: column; gap: 0.5rem; }
+</style>

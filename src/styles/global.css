@@ -1,0 +1,184 @@
+/*
+ * PT.CH design tokens and base styles.
+ * Brand rules (brief, section 04): no gradients, shadows, rounded corners,
+ * pill labels or decoration. Crimson only in details on white, max ~5 % of area.
+ */
+@import '@fontsource/source-serif-4/latin-300.css';
+@import '@fontsource/source-serif-4/latin-ext-300.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-ext-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-ext-500.css';
+
+:root {
+  /* Palette */
+  --ink: #13294b;          /* nav, intro, headings, primary buttons (~30 %) */
+  --green: #0d5a37;        /* sustainability, documented savings, certifications (~8 %) */
+  --crimson: #b3202e;      /* dot, arrow, one link or number on white (max 5 %) */
+  --white: #ffffff;        /* backgrounds, text on dark (~55 %) */
+  --graphite: #1c1f24;     /* body text on white */
+
+  /* Supporting shades (contrast checked against WCAG AA) */
+  --line: #e4e6ea;
+  --photo-bg: #d8dde4;
+  --muted: #6a707a;        /* 4.99:1 on white */
+  --muted-on-ink: #9fb0c8; /* 6.58:1 on ink */
+  --muted-on-green: #9ccbb0; /* 4.57:1 on green */
+
+  /* Type */
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --sans: 'Inter', Helvetica, Arial, sans-serif;
+  --fs-display: clamp(2.375rem, 1.6rem + 3.6vw, 5rem); /* 38 → 80 px */
+  --fs-h2: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.7vw, 1.75rem);
+  --fs-lead: clamp(1.125rem, 1.05rem + 0.35vw, 1.3125rem);
+  --fs-body: 1.0625rem;  /* 17 px */
+  --fs-label: 0.75rem;   /* 12 px */
+
+  /* Layout */
+  --max: 76rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(4.5rem, 10vw, 9rem);
+  --header-h: 4.5rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--graphite);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--serif);
+  font-weight: 300;
+  color: var(--ink);
+  letter-spacing: -0.012em;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+  hyphens: manual;
+}
+h1 { font-size: var(--fs-display); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.2; }
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+
+a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.on-dark :focus-visible { outline-color: var(--white); }
+
+.wrap {
+  width: 100%;
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section { padding-block: var(--section); }
+
+/* Category / label text: uppercase 11–13 px, tracked +10 % */
+.label {
+  display: block;
+  font-family: var(--sans);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+.on-dark .label { color: var(--muted-on-ink); }
+
+.lead {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: var(--fs-lead);
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.on-dark { background: var(--ink); color: var(--white); }
+.on-dark h1, .on-dark h2, .on-dark h3, .on-dark .lead { color: var(--white); }
+
+/* Buttons: square, no shadow. Blue with white text; inverted on dark. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--white);
+  font: 500 1rem/1.2 var(--sans);
+  text-decoration: none;
+  transition: background-color 0.15s, color 0.15s;
+}
+.btn:hover { background: var(--white); color: var(--ink); }
+.on-dark .btn { background: var(--white); color: var(--ink); border-color: var(--white); }
+.on-dark .btn:hover { background: var(--ink); color: var(--white); }
+
+/* Text link with arrow. Arrow is crimson on white, light blue on dark. */
+.arrow-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 500;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 0.15rem;
+}
+.arrow-link::after { content: '→'; color: var(--crimson); transition: transform 0.15s; }
+.arrow-link:hover::after { transform: translateX(0.25rem); }
+.on-dark .arrow-link { color: var(--white); }
+.on-dark .arrow-link::after { color: var(--muted-on-ink); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem; top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: var(--white);
+}
+.skip-link:focus { top: 1rem; }
+
+/* Long-form text (privacy page, project notes) */
+.prose { max-width: 42rem; }
+.prose h2 { font-size: var(--fs-h3); margin: 2.5rem 0 1rem; }
+.prose blockquote {
+  margin: 0 0 2rem;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--line);
+  color: var(--muted);
+}

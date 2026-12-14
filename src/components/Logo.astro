@@ -1,0 +1,12 @@
+---
+// The logotype is generated from Inter Medium outlines (scripts/build-logo.py).
+import svg from '../../public/logo.svg?raw';
+interface Props { class?: string }
+const { class: className } = Astro.props;
+---
+<span class:list={['logo', className]} set:html={svg} />
+
+<style>
+  .logo { display: inline-block; line-height: 0; }
+  .logo :global(svg) { height: 100%; width: auto; display: block; }
+</style>

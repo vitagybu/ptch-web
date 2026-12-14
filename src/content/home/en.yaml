@@ -1,0 +1,47 @@
+seo:
+  title: PT.CH – a family investment and development company
+  description: PT.CH manages development projects for investors and for itself, invests in housing and industrial sites, and helps companies find space for their operations.
+hero:
+  eyebrow: PT.CH
+  title: A family investment and development company
+  lead: We manage development projects for investors and for ourselves. We invest in housing and industrial sites and help companies find the right space for their operations.
+  primaryCta: Arrange a meeting
+  secondaryCta: Project in Olomouc
+  image:
+    src: ""
+    alt: Project site in Pavlovičky, Olomouc
+services:
+  eyebrow: What we do
+  title: Our services
+  items:
+    - title: Development management
+      text: We represent investors in preparing and managing their projects. We coordinate designers, negotiations with municipalities and the decisions on budget and schedule.
+      link:
+        label: Enquire about development management
+        emailSubject: Development management
+    - title: Own investments
+      text: We invest in our own residential and industrial projects. We also work with landowners and capital partners on developing sites together.
+      link:
+        label: Propose a partnership
+        emailSubject: Investment and joint site development
+    - title: Industrial real estate
+      text: We find warehouse and production space for companies. We compare locations, technical specifications and lease terms, and support negotiations with landlords.
+      link:
+        label: I am looking for space
+        emailSubject: Looking for warehouse or production space
+project:
+  eyebrow: Project
+  linkLabel: Project details
+founder:
+  eyebrow: Who is behind PT.CH
+  name: Tomáš Partsch
+  role: founder
+  bio: Tomáš started his career in strategy consulting at Accenture Strategy in the Benelux. At Rohlik Group he led purchasing and later served as Chief Operating Officer of CTP in the Czech Republic. At PT.CH he combines experience in running companies with preparing real estate projects.
+  photo:
+    src: ""
+    alt: Tomáš Partsch, founder of PT.CH
+  linkedinLabel: LinkedIn profile
+contact:
+  eyebrow: Contact
+  title: Let's arrange a meeting
+  text: Call or write to Tomáš Partsch directly. He will get back to you personally.

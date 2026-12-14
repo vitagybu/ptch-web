@@ -1,0 +1,47 @@
+seo:
+  title: PT.CH – rodinná investiční a developerská společnost
+  description: PT.CH řídí developerské projekty pro investory i pro sebe, investuje do bydlení a průmyslových areálů a pomáhá firmám najít prostory pro jejich provoz.
+hero:
+  eyebrow: PT.CH
+  title: Rodinná investiční a developerská společnost
+  lead: Řídíme developerské projekty pro investory i pro sebe. Investujeme do bydlení a průmyslových areálů a pomáháme firmám najít prostory pro jejich provoz.
+  primaryCta: Domluvit schůzku
+  secondaryCta: Projekt v Olomouci
+  image:
+    src: ""
+    alt: Lokalita projektu v olomouckých Pavlovičkách
+services:
+  eyebrow: Činnosti
+  title: Čemu se věnujeme
+  items:
+    - title: Řízení developerských projektů
+      text: Zastupujeme investora při přípravě a řízení projektu. Koordinujeme práci projektantů, jednání s obcemi a přípravu rozhodnutí o rozpočtu a harmonogramu.
+      link:
+        label: Poptat řízení projektu
+        emailSubject: Řízení developerského projektu
+    - title: Vlastní investice
+      text: Investujeme do vlastních rezidenčních a průmyslových projektů. S vlastníky pozemků a kapitálovými partnery jednáme také o společném rozvoji území.
+      link:
+        label: Nabídnout spolupráci
+        emailSubject: Investice a společný rozvoj území
+    - title: Průmyslové nemovitosti
+      text: Pro firmy hledáme skladové a výrobní prostory. Porovnáme lokality, technické parametry i podmínky nájmu a pomůžeme s jednáním s pronajímateli.
+      link:
+        label: Hledám prostory
+        emailSubject: Hledáme skladové nebo výrobní prostory
+project:
+  eyebrow: Projekt
+  linkLabel: Detail projektu
+founder:
+  eyebrow: Kdo za PT.CH stojí
+  name: Tomáš Partsch
+  role: zakladatel
+  bio: Tomáš začínal ve strategickém poradenství v Accenture Strategy v Beneluxu. V Rohlik Group vedl nákup a následně působil jako provozní ředitel CTP v České republice. V PT.CH propojuje zkušenosti s řízením firem a přípravou nemovitostních projektů.
+  photo:
+    src: ""
+    alt: Tomáš Partsch, zakladatel PT.CH
+  linkedinLabel: Profil na LinkedIn
+contact:
+  eyebrow: Kontakt
+  title: Domluvme si schůzku
+  text: Zavolejte nebo napište přímo Tomáši Partschovi. Ozve se osobně.

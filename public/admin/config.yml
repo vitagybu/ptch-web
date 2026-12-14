@@ -1,0 +1,584 @@
+# Content editor (Sveltia CMS, Decap CMS-compatible format).
+# Every save is a Git commit; the hosting then rebuilds the site in ~1 minute.
+# Fields here must match src/content.config.ts.
+
+
+backend:
+  name: github
+  repo: OWNER/ptch-web
+  branch: main
+media_folder: public/uploads
+public_folder: /uploads
+media_libraries:
+  default:
+    config:
+      transformations:
+        raster_image:
+          format: webp
+          quality: 82
+          width: 2400
+          height: 2400
+locale: cs
+site_url: https://www.example.cz
+display_url: https://www.example.cz
+i18n:
+  structure: multiple_folders
+  locales:
+  - cs
+  - en
+  default_locale: cs
+collections:
+- name: home
+  label: Hlavní stránka
+  files:
+  - name: cs
+    label: Hlavní stránka – česky
+    file: src/content/home/cs.yaml
+    fields:
+    - name: seo
+      label: Vyhledávače a sdílení
+      widget: object
+      collapsed: true
+      fields:
+      - name: title
+        label: Titulek stránky (záložka prohlížeče)
+        widget: string
+      - name: description
+        label: Popis pro vyhledávače a sdílení
+        widget: text
+      - name: ogImage
+        label: Obrázek pro sdílení (1200 × 630)
+        widget: image
+        required: false
+    - name: hero
+      label: 01 Úvodní obrazovka
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: title
+        label: Hlavní titulek
+        widget: string
+      - name: lead
+        label: Úvodní text
+        widget: text
+      - name: primaryCta
+        label: Hlavní tlačítko
+        widget: string
+      - name: secondaryCta
+        label: Odkaz na projekt
+        widget: string
+      - name: image
+        label: Fotografie
+        widget: object
+        fields:
+        - name: src
+          label: Obrázek
+          widget: image
+          required: false
+        - name: alt
+          label: Popis pro nevidomé (alt)
+          widget: string
+        - name: caption
+          label: Popisek pod obrázkem
+          widget: string
+          required: false
+    - name: services
+      label: 02 Čemu se věnujeme
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: title
+        label: Titulek
+        widget: string
+      - name: items
+        label: Činnosti
+        widget: list
+        fields:
+        - name: title
+          label: Název
+          widget: string
+        - name: text
+          label: Popis
+          widget: text
+        - name: link
+          label: Odkaz na e-mail
+          widget: object
+          fields:
+          - name: label
+            label: Text odkazu
+            widget: string
+          - name: emailSubject
+            label: Předmět e-mailu
+            widget: string
+            required: false
+    - name: project
+      label: 03 Projekt (texty bloku)
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: linkLabel
+        label: Text odkazu na detail
+        widget: string
+    - name: founder
+      label: 04 Zakladatel
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: name
+        label: Jméno
+        widget: string
+      - name: role
+        label: Role
+        widget: string
+      - name: bio
+        label: Profil
+        widget: text
+      - name: photo
+        label: Portrét
+        widget: object
+        fields:
+        - name: src
+          label: Obrázek
+          widget: image
+          required: false
+        - name: alt
+          label: Popis pro nevidomé (alt)
+          widget: string
+        - name: caption
+          label: Popisek pod obrázkem
+          widget: string
+          required: false
+      - name: linkedinLabel
+        label: Text odkazu na LinkedIn
+        widget: string
+    - name: contact
+      label: 05 Kontakt
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: title
+        label: Titulek
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+  - name: en
+    label: Hlavní stránka – anglicky
+    file: src/content/home/en.yaml
+    fields:
+    - name: seo
+      label: Vyhledávače a sdílení
+      widget: object
+      collapsed: true
+      fields:
+      - name: title
+        label: Titulek stránky (záložka prohlížeče)
+        widget: string
+      - name: description
+        label: Popis pro vyhledávače a sdílení
+        widget: text
+      - name: ogImage
+        label: Obrázek pro sdílení (1200 × 630)
+        widget: image
+        required: false
+    - name: hero
+      label: 01 Úvodní obrazovka
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: title
+        label: Hlavní titulek
+        widget: string
+      - name: lead
+        label: Úvodní text
+        widget: text
+      - name: primaryCta
+        label: Hlavní tlačítko
+        widget: string
+      - name: secondaryCta
+        label: Odkaz na projekt
+        widget: string
+      - name: image
+        label: Fotografie
+        widget: object
+        fields:
+        - name: src
+          label: Obrázek
+          widget: image
+          required: false
+        - name: alt
+          label: Popis pro nevidomé (alt)
+          widget: string
+        - name: caption
+          label: Popisek pod obrázkem
+          widget: string
+          required: false
+    - name: services
+      label: 02 Čemu se věnujeme
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: title
+        label: Titulek
+        widget: string
+      - name: items
+        label: Činnosti
+        widget: list
+        fields:
+        - name: title
+          label: Název
+          widget: string
+        - name: text
+          label: Popis
+          widget: text
+        - name: link
+          label: Odkaz na e-mail
+          widget: object
+          fields:
+          - name: label
+            label: Text odkazu
+            widget: string
+          - name: emailSubject
+            label: Předmět e-mailu
+            widget: string
+            required: false
+    - name: project
+      label: 03 Projekt (texty bloku)
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: linkLabel
+        label: Text odkazu na detail
+        widget: string
+    - name: founder
+      label: 04 Zakladatel
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: name
+        label: Jméno
+        widget: string
+      - name: role
+        label: Role
+        widget: string
+      - name: bio
+        label: Profil
+        widget: text
+      - name: photo
+        label: Portrét
+        widget: object
+        fields:
+        - name: src
+          label: Obrázek
+          widget: image
+          required: false
+        - name: alt
+          label: Popis pro nevidomé (alt)
+          widget: string
+        - name: caption
+          label: Popisek pod obrázkem
+          widget: string
+          required: false
+      - name: linkedinLabel
+        label: Text odkazu na LinkedIn
+        widget: string
+    - name: contact
+      label: 05 Kontakt
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: title
+        label: Titulek
+        widget: string
+      - name: text
+        label: Text
+        widget: text
+- name: projects
+  label: Projekty
+  label_singular: Projekt
+  folder: src/content/projects
+  extension: md
+  format: frontmatter
+  create: true
+  i18n: true
+  slug: '{{title}}'
+  summary: '{{title}} – {{phase}}'
+  fields:
+  - name: title
+    label: Název
+    widget: string
+    i18n: true
+  - name: draft
+    label: Skrýt na webu (koncept)
+    widget: boolean
+    default: false
+    i18n: duplicate
+  - name: order
+    label: Pořadí
+    widget: number
+    default: 1
+    value_type: int
+    i18n: duplicate
+  - name: type
+    label: Typ projektu
+    widget: string
+    i18n: true
+  - name: phase
+    label: Fáze
+    widget: string
+    i18n: true
+    hint: Např. V přípravě, Povolování, Výstavba
+  - name: location
+    label: Lokalita
+    widget: string
+    i18n: true
+  - name: scale
+    label: Řádová velikost
+    widget: string
+    i18n: true
+  - name: summary
+    label: Úvodní text
+    widget: text
+    i18n: true
+  - name: heroImage
+    label: Úvodní fotografie
+    widget: object
+    i18n: true
+    fields:
+    - name: src
+      label: Obrázek
+      widget: image
+      required: false
+    - name: alt
+      label: Popis pro nevidomé (alt)
+      widget: string
+    - name: caption
+      label: Popisek pod obrázkem
+      widget: string
+      required: false
+  - name: currentPhoto
+    label: Fotografie dnešního stavu
+    widget: object
+    i18n: true
+    fields:
+    - name: src
+      label: Obrázek
+      widget: image
+      required: false
+    - name: alt
+      label: Popis pro nevidomé (alt)
+      widget: string
+    - name: caption
+      label: Popisek pod obrázkem
+      widget: string
+      required: false
+  - name: map
+    label: Mapa okolí
+    widget: object
+    i18n: true
+    fields:
+    - name: src
+      label: Obrázek mapy
+      widget: image
+      required: false
+    - name: alt
+      label: Popis pro nevidomé (alt)
+      widget: string
+    - name: caption
+      label: Popisek
+      widget: string
+      required: false
+    - name: attribution
+      label: Zdroj mapy
+      widget: string
+      required: false
+  - name: facts
+    label: Základní údaje
+    hint: Zveřejní se jen údaje označené jako ověřené.
+    widget: list
+    i18n: true
+    fields:
+    - name: label
+      label: Údaj
+      widget: string
+    - name: value
+      label: Hodnota
+      widget: string
+    - name: verified
+      label: Ověřeno – zveřejnit
+      widget: boolean
+      default: false
+  - name: status
+    label: Co právě řešíme
+    widget: object
+    i18n: true
+    fields:
+    - name: heading
+      label: Titulek
+      widget: string
+    - name: lastStep
+      label: Poslední potvrzený krok
+      widget: text
+    - name: openQuestion
+      label: Otevřená otázka
+      widget: text
+    - name: updated
+      label: Datum aktualizace
+      widget: datetime
+      time_format: false
+      format: YYYY-MM-DD
+  - name: visualizations
+    label: Vizualizace (vždy označené a datované)
+    widget: list
+    i18n: true
+    required: false
+    fields:
+    - name: src
+      label: Obrázek
+      widget: image
+    - name: alt
+      label: Popis pro nevidomé (alt)
+      widget: string
+    - name: caption
+      label: Popisek
+      widget: string
+      required: false
+    - name: date
+      label: Datum vizualizace
+      widget: datetime
+      time_format: false
+      format: YYYY-MM-DD
+  - name: cta
+    label: Výzva na konci stránky
+    widget: object
+    i18n: true
+    fields:
+    - name: title
+      label: Otázka
+      widget: string
+    - name: link
+      label: Odkaz
+      widget: object
+      fields:
+      - name: label
+        label: Text odkazu
+        widget: string
+      - name: emailSubject
+        label: Předmět e-mailu
+        widget: string
+        required: false
+  - name: seo
+    label: Vyhledávače a sdílení
+    widget: object
+    collapsed: true
+    i18n: true
+    fields:
+    - name: title
+      label: Titulek stránky (záložka prohlížeče)
+      widget: string
+    - name: description
+      label: Popis pro vyhledávače a sdílení
+      widget: text
+    - name: ogImage
+      label: Obrázek pro sdílení (1200 × 630)
+      widget: image
+      required: false
+  - name: body
+    label: Poznámka nad tlačítkem
+    widget: markdown
+    i18n: true
+    required: false
+- name: pages
+  label: Textové stránky
+  folder: src/content/pages
+  extension: md
+  format: frontmatter
+  create: false
+  i18n: true
+  fields:
+  - name: title
+    label: Titulek
+    widget: string
+    i18n: true
+  - name: description
+    label: Popis
+    widget: text
+    i18n: true
+  - name: updated
+    label: Datum aktualizace
+    widget: datetime
+    time_format: false
+    format: YYYY-MM-DD
+    i18n: true
+  - name: body
+    label: Text
+    widget: markdown
+    i18n: true
+- name: settings
+  label: Kontakty a firemní údaje
+  files:
+  - name: site
+    label: Kontakty a firemní údaje
+    file: src/content/settings/site.yaml
+    fields:
+    - name: person
+      label: Kontaktní osoba
+      widget: object
+      fields:
+      - name: name
+        label: Jméno
+        widget: string
+      - name: phone
+        label: Telefon
+        widget: string
+        hint: Formát +420 777 123 456
+      - name: email
+        label: E-mail
+        widget: string
+      - name: linkedin
+        label: Odkaz na LinkedIn
+        widget: string
+        required: false
+    - name: company
+      label: Firma
+      widget: object
+      fields:
+      - name: legalName
+        label: Obchodní firma
+        widget: string
+      - name: ico
+        label: IČO
+        widget: string
+        required: false
+      - name: dic
+        label: DIČ
+        widget: string
+        required: false
+      - name: address
+        label: Sídlo
+        widget: string
+        required: false
+      - name: register
+        label: Zápis v obchodním rejstříku
+        widget: string
+        required: false

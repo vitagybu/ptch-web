@@ -1,0 +1,40 @@
+---
+// Overview of projects. Linked from the navigation only once two or more
+// projects are published (see components/Header.astro).
+import Base from '@/layouts/Base.astro';
+import Photo from '@/components/Photo.astro';
+import { t, routes, type Lang } from '@/i18n/ui';
+import { getProjects } from '@/lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = t(lang);
+const projects = await getProjects(lang);
+---
+<Base lang={lang} title={`${l.projectsTitle} | PT.CH`} description={l.projectsTitle} alternates={routes.projects} noindex={projects.length < 2}>
+  <section class="section">
+    <div class="wrap">
+      <h1>{l.projectsTitle}</h1>
+      <ul class="list">
+        {projects.map((p) => (
+          <li>
+            <a href={routes.project(p.slug)[lang]}>
+              <Photo src={p.data.heroImage.src || p.data.map.src} alt="" lang={lang} ratio="16 / 9" />
+              <span class="label">{p.data.type} · {p.data.phase}</span>
+              <h2>{p.data.title}</h2>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 { font-size: var(--fs-h2); }
+  .list { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; gap: 3rem; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); }
+  .list a { text-decoration: none; display: grid; gap: 1rem; }
+  .list .label { margin: 0.5rem 0 0; }
+  .list h2 { font-size: var(--fs-h3); }
+  .list a:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; }
+</style>

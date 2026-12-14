@@ -1,0 +1,13 @@
+# Language-independent contacts and company details.
+# Placeholders still to be filled in are marked with the word in capitals (see README).
+person:
+  name: Tomáš Partsch
+  phone: "DOPLNIT +420 000 000 000"
+  email: "DOPLNIT@example.cz"
+  linkedin: ""
+company:
+  legalName: "DOPLNIT PT.CH s.r.o."
+  ico: "DOPLNIT"
+  dic: ""
+  address: "DOPLNIT ulice, PSČ Olomouc"
+  register: "DOPLNIT spisová značka, Krajský soud v Ostravě"

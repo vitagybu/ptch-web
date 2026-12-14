@@ -1,0 +1,167 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import Photo from '@/components/Photo.astro';
+import { t, routes, formatDate, mailto, type Lang } from '@/i18n/ui';
+import { getSettings, getProjects, publishedFacts } from '@/lib/content';
+
+type Project = Awaited<ReturnType<typeof getProjects>>[number];
+interface Props { lang: Lang; project: Project }
+const { lang, project } = Astro.props;
+const l = t(lang);
+const p = project.data;
+const { person } = await getSettings();
+const { Content } = await render(project);
+const facts = publishedFacts(p.facts);
+const showLastStep = p.status.lastStep && !p.status.lastStep.startsWith('DOPLNIT');
+---
+<Base
+  lang={lang}
+  title={p.seo.title}
+  description={p.seo.description}
+  ogImage={p.seo.ogImage || p.heroImage.src || undefined}
+  ogType="article"
+  alternates={routes.project(project.slug)}
+>
+  <!-- 01 Location, stage and scale -->
+  <section class="intro">
+    <div class="wrap intro__grid">
+      <div>
+        <span class="label">{p.type} · {p.phase}</span>
+        <h1>{p.title}</h1>
+      </div>
+      <p class="lead">{p.summary}</p>
+    </div>
+    {facts.length > 0 && (
+      <div class="wrap">
+        <h2 class="visually-hidden">{l.keyFacts}</h2>
+        <dl class="facts">
+          {facts.map((f) => (
+            <div class="facts__item">
+              <dt class="label">{f.label}</dt>
+              <dd>{f.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )}
+  </section>
+
+  {p.heroImage.src && (
+    <Photo src={p.heroImage.src} alt={p.heroImage.alt} lang={lang} ratio="21 / 9" eager class="full-photo" />
+  )}
+
+  <!-- 02 The site today and the wider area -->
+  <section class="section site" aria-labelledby="site-title">
+    <div class="wrap">
+      <h2 id="site-title" class="label">{l.site}</h2>
+      <div class="site__grid">
+        <figure>
+          <Photo src={p.currentPhoto.src} alt={p.currentPhoto.alt} lang={lang} ratio="4 / 3" />
+          {p.currentPhoto.caption && <figcaption>{p.currentPhoto.caption}</figcaption>}
+        </figure>
+        {p.map.src && (
+          <figure>
+            <Photo src={p.map.src} alt={p.map.alt} lang={lang} ratio="4 / 3" />
+            <figcaption>
+              {p.map.caption}
+              {p.map.attribution && (
+                <span class="site__attr">
+                  {' '}
+                  <a href="https://www.openstreetmap.org/copyright" rel="noopener">{p.map.attribution}</a>
+                </span>
+              )}
+            </figcaption>
+          </figure>
+        )}
+      </div>
+
+      {p.visualizations.length > 0 && (
+        <div class="site__grid site__viz">
+          {p.visualizations.map((v) => (
+            <figure>
+              <Photo src={v.src} alt={v.alt} lang={lang} ratio="16 / 9" />
+              <figcaption>
+                <strong>{l.visualization}</strong> · {l.visualizationNote} {formatDate(v.date, lang)}
+                {v.caption && <>. {v.caption}</>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- 03 What we are working on now -->
+  <section class="section status" aria-labelledby="status-title">
+    <div class="wrap status__grid">
+      <div>
+        <h2 id="status-title">{p.status.heading}</h2>
+        <p class="status__date">
+          {l.updated} <time datetime={p.status.updated.toISOString().slice(0, 10)}>{formatDate(p.status.updated, lang)}</time>
+        </p>
+      </div>
+      <dl class="status__list">
+        {showLastStep && (
+          <div>
+            <dt class="label">{l.lastStep}</dt>
+            <dd>{p.status.lastStep}</dd>
+          </div>
+        )}
+        <div>
+          <dt class="label">{l.openQuestion}</dt>
+          <dd>{p.status.openQuestion}</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 04 Call to action -->
+  <section class="section cta on-dark" aria-labelledby="cta-title">
+    <div class="wrap cta__grid">
+      <h2 id="cta-title">{p.cta.title}</h2>
+      <div>
+        <div class="cta__note"><Content /></div>
+        <a class="btn" href={mailto(person.email, p.cta.link.emailSubject)}>{p.cta.link.label}</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { padding-block: clamp(2.5rem, 6vw, 6rem) clamp(3rem, 6vw, 5rem); }
+  .intro__grid { display: grid; gap: 2rem; }
+  @media (min-width: 56rem) { .intro__grid { grid-template-columns: 6fr 6fr; gap: 5rem; align-items: end; } }
+
+  .facts {
+    margin: clamp(3rem, 6vw, 4.5rem) 0 0; display: grid; gap: 0;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  .facts__item { padding: 1.5rem 1.5rem 0 0; }
+  .facts__item .label { margin-bottom: 0.5rem; }
+  .facts dd { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 1.375rem; color: var(--ink); line-height: 1.3; }
+
+  :global(.full-photo) { max-height: 75vh; }
+
+  .site { border-top: 1px solid var(--line); }
+  .site__grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 48rem) { .site__grid { grid-template-columns: 1fr 1fr; } }
+  .site__viz { margin-top: 3rem; }
+  figure { margin: 0; }
+  figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
+  figcaption a { color: inherit; }
+
+  .status { background: var(--white); border-top: 1px solid var(--line); }
+  .status__grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .status__grid { grid-template-columns: 5fr 7fr; gap: 5rem; } }
+  .status__date { color: var(--muted); margin-top: 1rem; }
+  .status__list { margin: 0; display: grid; gap: 2rem; }
+  .status__list > div { border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .status__list .label { margin-bottom: 0.5rem; }
+  .status__list dd { margin: 0; font-size: 1.125rem; color: var(--graphite); }
+
+  .cta__grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 56rem) { .cta__grid { grid-template-columns: 7fr 5fr; gap: 5rem; align-items: end; } }
+  .cta__note { color: var(--muted-on-ink); margin-bottom: 2rem; }
+</style>

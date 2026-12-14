@@ -1,0 +1,42 @@
+---
+/**
+ * Image from public/uploads. When `src` is empty (photo not delivered yet)
+ * a neutral placeholder in the photo background colour is rendered instead.
+ */
+import { t, type Lang } from '@/i18n/ui';
+interface Props {
+  src?: string;
+  alt: string;
+  lang: Lang;
+  ratio?: string;
+  eager?: boolean;
+  class?: string;
+  sizes?: string;
+}
+const { src, alt, lang, ratio = '4 / 3', eager = false, class: className } = Astro.props;
+---
+{src ? (
+  <img
+    class:list={['photo', className]}
+    src={src}
+    alt={alt}
+    loading={eager ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={eager ? 'high' : undefined}
+    style={`aspect-ratio:${ratio}`}
+  />
+) : (
+  <div class:list={['photo', 'photo--empty', className]} style={`aspect-ratio:${ratio}`} role="img" aria-label={alt}>
+    <span>{t(lang).photoPending}</span>
+  </div>
+)}
+
+<style>
+  .photo { width: 100%; object-fit: cover; background: var(--photo-bg); }
+  .photo--empty {
+    display: flex; align-items: flex-end;
+    padding: 1rem 1.25rem;
+    font-size: var(--fs-label); letter-spacing: 0.1em; text-transform: uppercase;
+    color: #4a515c;
+  }
+</style>

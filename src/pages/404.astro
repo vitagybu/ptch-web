@@ -1,0 +1,16 @@
+---
+import Base from '@/layouts/Base.astro';
+import { routes } from '@/i18n/ui';
+---
+<Base lang="cs" title="Stránka nenalezena | PT.CH" description="Stránka nenalezena / Page not found" alternates={{ cs: '/404/', en: '/404/' }} noindex>
+  <section class="section">
+    <div class="wrap">
+      <h1>Stránka nenalezena</h1>
+      <p class="lead" style="margin-top:1.5rem">Tato stránka neexistuje nebo byla přesunuta.<br /><span lang="en">This page does not exist or has been moved.</span></p>
+      <p style="margin-top:2rem;display:flex;gap:2rem;flex-wrap:wrap">
+        <a class="arrow-link" href={routes.home.cs}>Hlavní stránka</a>
+        <a class="arrow-link" href={routes.home.en} lang="en">Home page</a>
+      </p>
+    </div>
+  </section>
+</Base>
