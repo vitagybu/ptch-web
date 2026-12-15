@@ -35,7 +35,7 @@ visualizations:
 partners:
   - role: Architekt
     name: Artera Atelier
-    url: https://www.artera.cz
+    url: https://www.arteraatelier.cz/
     logo: ""
 cta:
   title: Máte zájem o spolupráci na projektu v Olomouci?

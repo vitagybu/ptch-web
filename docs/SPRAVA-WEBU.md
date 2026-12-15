@@ -64,7 +64,7 @@ V administraci *Projekty → New* a zaškrtnout „Má vlastní stránku“. Zv�
 
 - [ ] Firemní údaje (obchodní firma, IČO, sídlo, spisová značka) – vše s „DOPLNIT“
 - [ ] Portrét a fotografie Olomouce (park s dominantou města)
-- [ ] Logo a adresa webu architekta (Artera) – ověřit odkaz artera.cz
+- [ ] Logo architekta (Artera Atelier) – web arteraatelier.cz je ověřený
 - [ ] Odkaz na LinkedIn
 - [ ] Právní kontrola textu Ochrana osobních údajů
 - [ ] Kontrola anglických textů rodilým mluvčím (pracovní překlad)
