@@ -3,11 +3,12 @@ seo:
   description: PT.CH řídí developerské projekty pro investory i pro sebe, investuje do bydlení a průmyslových areálů, zprostředkovává průmyslové nemovitosti a zastupuje nájemce.
 hero:
   eyebrow: PT.CH
-  title: Rodinná investiční a developerská společnost
+  title: Soukromá investiční a developerská společnost
   lead: Řídíme developerské projekty pro investory i pro sebe. Investujeme do bydlení a průmyslových areálů a pomáháme firmám najít prostory pro jejich provoz.
   primaryCta: Domluvit schůzku
   secondaryCta: Naše služby
   illustrationAlt: Ilustrace – mapa České republiky s propojením Prahy a Olomouce, stavební objemy a rostoucí investice
+  slides: []
 services:
   eyebrow: Činnosti
   title: Čemu se věnujeme

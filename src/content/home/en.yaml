@@ -3,11 +3,12 @@ seo:
   description: PT.CH manages development projects for investors and for itself, invests in housing and industrial sites, brokers industrial real estate and represents tenants.
 hero:
   eyebrow: PT.CH
-  title: A family investment and development company
+  title: A private investment and development company
   lead: We manage development projects for investors and for ourselves. We invest in housing and industrial sites and help companies find the right space for their operations.
   primaryCta: Arrange a meeting
   secondaryCta: Our services
   illustrationAlt: Illustration – map of the Czech Republic connecting Prague and Olomouc, building volumes and growing investment
+  slides: []
 services:
   eyebrow: Services
   title: What we do

@@ -1,97 +1,108 @@
 ---
 /**
- * Brand illustration for the ink-blue band under the intro.
- * Themes from the brief: Czech Republic, investment, construction, partnership.
- * Drawn with straight lines only, in tints of the ink blue (no gradients, no shadows).
+ * Brand visual under the intro: a dot-matrix map of Czechia over a slow
+ * cross-fade of photographs (buildings, people at home) shown at 50 % opacity
+ * on ink blue. Photos are managed in the admin (Hlavní stránka → Úvodní
+ * obrazovka → Fotografie pod mapou). Without photos, the map stands alone.
  */
-import { CZ_PATH, CZ_SIZE, CITIES } from './czechia';
+import { CZ_PATH, CZ_SIZE, project } from './czechia';
 
-interface Props { label: string; cities: { praha: string; olomouc: string } }
-const { label, cities } = Astro.props;
+interface Props {
+  label: string;
+  cities: { praha: string; olomouc: string };
+  slides: { src: string; alt: string }[];
+}
+const { label, cities, slides } = Astro.props;
+const photos = slides.filter((s) => s.src);
 
-const W = 1600, H = 720;
-const mx = (W - CZ_SIZE.w) / 2 + 40, my = (H - CZ_SIZE.h) / 2;
-const P = { x: mx + CITIES.praha.x, y: my + CITIES.praha.y };
-const O = { x: mx + CITIES.olomouc.x, y: my + CITIES.olomouc.y };
-
-// Construction grid (architectural module of 40 units)
-const step = 40;
-const vLines = Array.from({ length: W / step + 1 }, (_, i) => i * step);
-const hLines = Array.from({ length: H / step + 1 }, (_, i) => i * step);
-
-// Isometric wireframe volume: x,y = front-bottom corner, w,d,h in units
-const iso = (x: number, y: number, w: number, d: number, h: number) => {
-  const dx = d * 0.87, dy = d * 0.5;
-  const a = [x, y], b = [x + w, y], c = [x + w + dx, y - dy], e = [x + dx, y - dy];
-  const up = (p: number[]) => [p[0], p[1] - h];
-  const pts = (...ps: number[][]) => ps.map((p) => p.join(',')).join(' ');
-  return {
-    front: pts(a, b, up(b), up(a)),
-    side: pts(b, c, up(c), up(b)),
-    top: pts(up(a), up(b), up(c), up(e)),
-  };
+const PAD = 60;
+const W = CZ_SIZE.w + PAD * 2, H = CZ_SIZE.h + PAD * 2;
+const at = (lon: number, lat: number) => {
+  const p = project(lon, lat);
+  return { x: p.x + PAD, y: p.y + PAD };
 };
-// Industrial hall near Prague, residential blocks near Olomouc
-const hall = iso(P.x - 150, P.y + 120, 120, 70, 34);
-const res1 = iso(O.x + 40, O.y + 110, 46, 40, 96);
-const res2 = iso(O.x + 106, O.y + 96, 46, 40, 70);
-const res3 = iso(O.x - 24, O.y + 150, 46, 40, 58);
-
-// Ascending investment line along the bottom-right
-const bars = [40, 56, 50, 72, 88, 84, 108, 128];
+const praha = at(14.4208, 50.088);
+const olomouc = at(17.2509, 49.5938);
+const minor = [at(16.6068, 49.1951), at(18.2625, 49.8209), at(13.3736, 49.7384), at(15.8328, 50.2104), at(14.4747, 48.9745), at(14.0322, 50.6607)];
+// Gentle arc between the two cities (partnership)
+const mid = { x: (praha.x + olomouc.x) / 2, y: Math.min(praha.y, olomouc.y) - 90 };
 ---
-<svg class="ill" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} preserveAspectRatio="xMidYMid slice">
-  <g class="grid" aria-hidden="true">
-    {vLines.map((x) => <line x1={x} y1="0" x2={x} y2={H} />)}
-    {hLines.map((y) => <line x1="0" y1={y} x2={W} y2={y} />)}
-  </g>
-
-  <path class="cz" d={CZ_PATH} transform={`translate(${mx} ${my})`} />
-
-  <!-- Partnership: connection Prague – Olomouc -->
-  <line class="link" x1={P.x} y1={P.y} x2={O.x} y2={O.y} />
-
-  <!-- Construction volumes -->
-  {[hall, res1, res2, res3].map((v) => (
-    <g class="vol">
-      <polygon points={v.side} class="vol__side" />
-      <polygon points={v.front} class="vol__front" />
-      <polygon points={v.top} class="vol__top" />
-    </g>
+<div class="visual" data-visual>
+  {photos.map((s, i) => (
+    <img
+      class:list={['visual__photo', { 'is-active': i === 0 }]}
+      src={s.src}
+      alt=""
+      loading={i === 0 ? 'eager' : 'lazy'}
+      decoding="async"
+    />
   ))}
 
-  <!-- Cities -->
-  <g class="city">
-    <circle cx={P.x} cy={P.y} r="7" />
-    <text x={P.x + 18} y={P.y - 14}>{cities.praha}</text>
-  </g>
-  <g class="city">
-    <circle cx={O.x} cy={O.y} r="7" />
-    <text x={O.x + 18} y={O.y - 14}>{cities.olomouc}</text>
-  </g>
+  <svg class="visual__map" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label}>
+    <defs>
+      <pattern id="cz-dots" width="11" height="11" patternUnits="userSpaceOnUse">
+        <circle cx="5.5" cy="5.5" r="2.3" fill="#e4eaf2" />
+      </pattern>
+    </defs>
+    <path d={CZ_PATH} transform={`translate(${PAD} ${PAD})`} fill="url(#cz-dots)" />
+    <path d={CZ_PATH} transform={`translate(${PAD} ${PAD})`} fill="none" stroke="#ffffff" stroke-width="2" stroke-linejoin="round" />
 
-  <!-- Investment: long-term growth -->
-  <g class="bars" transform={`translate(${W - 380} ${H - 60})`}>
-    {bars.map((h, i) => <rect x={i * 40} y={-h} width="18" height={h} />)}
-    <line x1="-20" y1="0" x2="320" y2="0" />
-  </g>
-</svg>
+    {minor.map((c) => <circle cx={c.x} cy={c.y} r="5" fill="#13294b" stroke="#ffffff" stroke-width="1.5" />)}
+
+    <path
+      d={`M${praha.x},${praha.y} Q${mid.x},${mid.y} ${olomouc.x},${olomouc.y}`}
+      fill="none" stroke="#ffffff" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round"
+    />
+
+    {[{ c: praha, name: cities.praha }, { c: olomouc, name: cities.olomouc }].map(({ c, name }) => (
+      <g>
+        <circle cx={c.x} cy={c.y} r="16" fill="none" stroke="#ffffff" stroke-width="1.5" />
+        <circle cx={c.x} cy={c.y} r="7" fill="#ffffff" />
+        <rect x={c.x + 22} y={c.y - 44} width={name.length * 13 + 24} height="30" fill="#13294b" />
+        <text x={c.x + 34} y={c.y - 23}>{name}</text>
+      </g>
+    ))}
+  </svg>
+</div>
+
+<script>
+  // Cross-fade the photos every 6 s; a single photo, or reduced motion, stays still.
+  document.querySelectorAll<HTMLElement>('[data-visual]').forEach((root) => {
+    const photos = root.querySelectorAll<HTMLImageElement>('.visual__photo');
+    if (photos.length < 2 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let i = 0;
+    setInterval(() => {
+      photos[i].classList.remove('is-active');
+      i = (i + 1) % photos.length;
+      photos[i].classList.add('is-active');
+    }, 6000);
+  });
+</script>
 
 <style>
-  .ill { display: block; width: 100%; height: auto; min-height: 16rem; max-height: 34rem; }
-  .grid line { stroke: #1d3559; stroke-width: 1; }
-  .cz { fill: #172f55; stroke: #9fb0c8; stroke-width: 1.5; stroke-linejoin: round; }
-  .link { stroke: #ffffff; stroke-width: 1.25; stroke-dasharray: 6 8; }
-  .vol polygon { stroke: #9fb0c8; stroke-width: 1.25; stroke-linejoin: round; }
-  .vol__front { fill: #13294b; }
-  .vol__side { fill: #1d3559; }
-  .vol__top { fill: #2a4469; }
-  .city circle { fill: #ffffff; }
-  .city text {
+  .visual {
+    position: relative;
+    overflow: hidden;
+    background: var(--ink);
+    min-height: clamp(20rem, 52vw, 40rem);
+    display: grid;
+    place-items: center;
+  }
+  .visual__photo {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.6s ease;
+  }
+  .visual__photo.is-active { opacity: 0.5; }
+  .visual__map {
+    position: relative;
+    width: min(88%, 62rem);
+    height: auto;
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+  .visual__map text {
     fill: #ffffff; font: 500 15px var(--sans);
     letter-spacing: 0.12em; text-transform: uppercase;
   }
-  .bars rect { fill: none; stroke: #9fb0c8; stroke-width: 1.25; }
-  .bars rect:last-of-type { fill: #9fb0c8; }
-  .bars line { stroke: #9fb0c8; stroke-width: 1.25; }
 </style>

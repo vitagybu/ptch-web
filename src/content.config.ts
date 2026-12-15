@@ -71,6 +71,8 @@ const home = defineCollection({
       primaryCta: z.string(),
       secondaryCta: z.string(),
       illustrationAlt: z.string(),
+      /** Photos cross-fading under the map at 50 % opacity. */
+      slides: z.array(z.object({ src: z.string(), alt: z.string().default('') })).default([]),
     }),
     services: z.object({
       eyebrow: z.string(),

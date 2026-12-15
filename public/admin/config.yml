@@ -71,6 +71,19 @@ collections:
       - name: illustrationAlt
         label: Popis ilustrace pro nevidomé
         widget: string
+      - name: slides
+        label: Fotografie pod mapou (střídají se, 50% průhlednost)
+        hint: Ilustrativní fotografie staveb a bydlení, na šířku, ideálně 2400 px.
+        widget: list
+        required: false
+        fields:
+        - name: src
+          label: Fotografie
+          widget: image
+        - name: alt
+          label: Popis (nepovinné)
+          widget: string
+          required: false
     - name: services
       label: 02 Čemu se věnujeme
       widget: object
@@ -235,6 +248,19 @@ collections:
       - name: illustrationAlt
         label: Popis ilustrace pro nevidomé
         widget: string
+      - name: slides
+        label: Fotografie pod mapou (střídají se, 50% průhlednost)
+        hint: Ilustrativní fotografie staveb a bydlení, na šířku, ideálně 2400 px.
+        widget: list
+        required: false
+        fields:
+        - name: src
+          label: Fotografie
+          widget: image
+        - name: alt
+          label: Popis (nepovinné)
+          widget: string
+          required: false
     - name: services
       label: 02 Čemu se věnujeme
       widget: object
