@@ -1,0 +1,98 @@
+---
+/**
+ * Background of the intro: photographs (Olomouc, buildings, people at home)
+ * under ink blue, cross-fading every 7 s, plus a small wireframe of building
+ * volumes that turns slowly. Photos are managed in the admin
+ * (Hlavní stránka → Úvodní obrazovka → Fotografie v pozadí úvodu).
+ * Without photos the intro is plain ink blue.
+ */
+import { VIEWBOX, START_ANGLE, buildings, plot } from './wireframe';
+
+interface Props { slides: { src: string; alt: string }[] }
+const photos = Astro.props.slides.filter((s) => s.src);
+---
+<div class="backdrop" data-backdrop aria-hidden="true">
+  {photos.map((s, i) => (
+    <img
+      class:list={['backdrop__photo', { 'is-active': i === 0 }]}
+      src={s.src}
+      alt=""
+      loading={i === 0 ? 'eager' : 'lazy'}
+      fetchpriority={i === 0 ? 'high' : undefined}
+      decoding="async"
+    />
+  ))}
+</div>
+<div class="wire-wrap" aria-hidden="true">
+  <svg class="wire" viewBox={VIEWBOX} data-wire>
+    <path class="wire__plot" d={plot(START_ANGLE)} />
+    <path class="wire__lines" d={buildings(START_ANGLE)} />
+  </svg>
+</div>
+
+<script>
+  import { START_ANGLE, PERIOD, buildings, plot } from './wireframe';
+
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Photos: cross-fade.
+  document.querySelectorAll<HTMLElement>('[data-backdrop]').forEach((root) => {
+    const photos = root.querySelectorAll<HTMLImageElement>('.backdrop__photo');
+    if (photos.length < 2 || still) return;
+    let i = 0;
+    setInterval(() => {
+      if (document.hidden) return;
+      photos[i].classList.remove('is-active');
+      i = (i + 1) % photos.length;
+      photos[i].classList.add('is-active');
+    }, 7000);
+  });
+
+  // Wireframe: slow rotation, only while visible on screen.
+  document.querySelectorAll<SVGSVGElement>('[data-wire]').forEach((svg) => {
+    if (still) return;
+    const [plotPath, lines] = svg.querySelectorAll('path');
+    let visible = false, frame = 0, elapsed = 0, last = 0;
+    const tick = (now: number) => {
+      elapsed += Math.min(now - last, 100);
+      last = now;
+      const angle = START_ANGLE + (elapsed / 1000 / PERIOD) * Math.PI * 2;
+      plotPath.setAttribute('d', plot(angle));
+      lines.setAttribute('d', buildings(angle));
+      frame = visible ? requestAnimationFrame(tick) : 0;
+    };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !frame) { last = performance.now(); frame = requestAnimationFrame(tick); }
+    }).observe(svg);
+  });
+</script>
+
+<style>
+  .backdrop { position: absolute; inset: 0; background: var(--ink); }
+  .backdrop__photo {
+    position: absolute; inset: 0;
+    width: 100%; height: 100%; object-fit: cover;
+    opacity: 0;
+    transition: opacity 1.8s ease;
+  }
+  /* Kept low so white text stays readable (WCAG AA) on light photos too. */
+  .backdrop__photo.is-active { opacity: 0.32; }
+
+  .wire-wrap {
+    position: absolute; inset: 0;
+    display: none;
+    pointer-events: none;
+  }
+  @media (min-width: 64rem) {
+    .wire-wrap {
+      display: flex; align-items: flex-end; justify-content: flex-end;
+      max-width: var(--max); margin-inline: auto;
+      padding: 0 var(--gutter) clamp(3rem, 6vw, 5rem);
+    }
+  }
+  .wire { width: clamp(18rem, 26vw, 24rem); height: auto; }
+  .wire path { fill: none; stroke: #ffffff; stroke-width: 1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .wire__lines { opacity: 0.75; }
+  .wire__plot { opacity: 0.5; stroke-dasharray: 3 5; }
+</style>

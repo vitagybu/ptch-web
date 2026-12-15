@@ -7,7 +7,10 @@ hero:
   lead: Řídíme developerské projekty pro investory i pro sebe. Investujeme do bydlení a průmyslových areálů a pomáháme firmám najít prostory pro jejich provoz.
   primaryCta: Domluvit schůzku
   secondaryCta: Naše služby
-  illustrationAlt: Ilustrace – mapa České republiky s propojením Prahy a Olomouce, stavební objemy a rostoucí investice
+  principles:
+    - Udržitelné projekty
+    - Inovativní přístup
+    - Partnerství a komunita
   slides: []
 services:
   eyebrow: Činnosti

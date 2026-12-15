@@ -2,7 +2,7 @@
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
 import ProjectEntry from '@/components/ProjectEntry.astro';
-import HeroIllustration from '@/components/illustration/HeroIllustration.astro';
+import HeroBackdrop from '@/components/hero/HeroBackdrop.astro';
 import { t, routes, anchors, tel, mailto, type Lang } from '@/i18n/ui';
 import { getHome, getProjects, getSettings, paragraphs } from '@/lib/content';
 
@@ -24,29 +24,22 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   ogImage={home.seo.ogImage}
   alternates={routes.home}
 >
-  <!-- 01 Intro: message first, then the two actions -->
-  <section class="hero">
-    <div class="wrap">
+  <!-- 01 Intro on ink blue: photos underneath, slowly turning wireframe -->
+  <section class="hero on-dark">
+    <HeroBackdrop slides={hero.slides} />
+    <div class="wrap hero__inner">
       <span class="label">{hero.eyebrow}</span>
       <h1 class="hero__title">{hero.title}</h1>
-      <div class="hero__row">
-        <p class="lead hero__lead">{hero.lead}</p>
-        <div class="hero__actions">
-          <a class="btn" href={`#${anchors.contact}`}>{hero.primaryCta}</a>
-          <a class="btn btn--secondary" href={`#${anchors.services}`}>{hero.secondaryCta}</a>
-        </div>
+      {hero.principles.length > 0 && (
+        <ul class="hero__principles">{hero.principles.map((p) => <li>{p}</li>)}</ul>
+      )}
+      <p class="lead hero__lead">{hero.lead}</p>
+      <div class="hero__actions">
+        <a class="btn" href={`#${anchors.contact}`}>{hero.primaryCta}</a>
+        <a class="btn btn--ghost" href={`#${anchors.services}`}>{hero.secondaryCta}</a>
       </div>
     </div>
   </section>
-
-  <!-- Illustration on ink blue: Czech Republic, investment, construction, partnership -->
-  <div class="band on-dark">
-    <HeroIllustration
-      label={hero.illustrationAlt}
-      cities={{ praha: l.illustrationPraha, olomouc: l.illustrationOlomouc }}
-      slides={hero.slides}
-    />
-  </div>
 
   <!-- 02 Services: four rows divided by a fine line, each with a pre-filled e-mail -->
   <section class="section services" id={anchors.services} aria-labelledby="services-title">
@@ -170,20 +163,31 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
 
   /* Hero */
-  .hero { padding-block: clamp(3rem, 8vw, 7.5rem) clamp(3rem, 6vw, 5rem); }
-  .hero__title { max-width: 20ch; }
-  .hero__row {
-    display: grid; gap: 2.5rem; margin-top: clamp(2rem, 4vw, 3.5rem);
+  .hero {
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+    min-height: min(calc(100svh - var(--header-h)), 54rem);
   }
-  @media (min-width: 56rem) {
-    .hero__row { grid-template-columns: 7fr 5fr; align-items: end; gap: 5rem; }
-    .hero__actions { justify-content: flex-end; }
+  .hero__inner { position: relative; padding-block: clamp(4rem, 9vw, 7rem); }
+  .hero__title { max-width: 16ch; }
+  .hero__principles {
+    list-style: none; margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; padding: 0;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0;
+    font-weight: 500; font-size: 1rem; letter-spacing: 0.02em; color: var(--white);
   }
-  .hero__lead { max-width: 36rem; margin: 0; }
-  .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
-
-  /* Illustration band */
-  .band { line-height: 0; overflow: hidden; }
+  .hero__principles li { display: flex; align-items: center; }
+  .hero__principles li + li::before {
+    content: ''; width: 1.75rem; height: 1px; margin-inline: 1rem;
+    background: var(--muted-on-ink);
+  }
+  @media (max-width: 40rem) {
+    .hero__principles { flex-direction: column; align-items: flex-start; }
+    .hero__principles li + li::before { display: none; }
+  }
+  .hero__lead { max-width: 34rem; margin: clamp(1.75rem, 3vw, 2.5rem) 0 0; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.5rem; }
+  .btn--ghost { background: transparent; color: var(--white); border-color: var(--white); }
+  .btn--ghost:hover { background: var(--white); color: var(--ink); }
 
   /* Services */
   .services__list { list-style: none; margin: 0; padding: 0; }

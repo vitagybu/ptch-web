@@ -7,7 +7,10 @@ hero:
   lead: We manage development projects for investors and for ourselves. We invest in housing and industrial sites and help companies find the right space for their operations.
   primaryCta: Arrange a meeting
   secondaryCta: Our services
-  illustrationAlt: Illustration – map of the Czech Republic connecting Prague and Olomouc, building volumes and growing investment
+  principles:
+    - Sustainable projects
+    - Innovative approach
+    - Partnership and community
   slides: []
 services:
   eyebrow: Services

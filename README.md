@@ -52,9 +52,10 @@ public/
   page and the Projects page; `hasPage: true` gives it its own detail page (currently only Olomouc).
   The rest are listed as references with period, client, location, scale and service.
   “Projekty” in the navigation leads to the overview (`src/views/ProjectsPage.astro`).
-- **Visual** under the intro (`src/components/illustration/`): dot-matrix map of Czechia (OpenStreetMap outline)
-  with Prague–Olomouc connection, over photos that cross-fade every 6 s at 50 % opacity on ink blue.
-  Photos are set in the admin (Hlavní stránka → Úvodní obrazovka → Fotografie pod mapou).
+- **Intro** (`src/components/hero/`): ink-blue section with photos underneath (cross-fade every 7 s, 32 % opacity
+  for WCAG contrast of white text) and a small wireframe of building volumes turning slowly (`wireframe.ts`,
+  shared by the server render and the browser script; still under reduced motion, paused off-screen).
+  Photos and the three principles are set in the admin (Hlavní stránka → Úvodní obrazovka).
 - **Facts** on a project page are published only when marked `verified: true` (brief: verify homes, area,
   access before publishing).
 - **Visualisations** are always rendered with the label “Vizualizace” and their date; until there are any, the

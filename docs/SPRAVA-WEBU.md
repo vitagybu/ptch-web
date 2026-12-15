@@ -44,7 +44,8 @@ Doporučuji vytvořit účty na firemní e-mail, ideálně sdílený typu `web@�
 | Vizualizace | Projekty → Olomouc → Vizualizace → přidat obrázek a **datum** (do té doby se zobrazí „v přípravě“) |
 | Logo architekta | Projekty → Olomouc → Spolupracujeme → Logo |
 | Nová reference | Projekty → New → vyplnit období, klienta, lokalitu, oblast služeb, stav |
-| Fotografie pod mapou Česka (střídají se) | Hlavní stránka → 01 Úvodní obrazovka → Fotografie pod mapou. Stačí nahrát v české verzi i v anglické. |
+| Fotografie v pozadí úvodu (střídají se pod modrou) | Hlavní stránka → 01 Úvodní obrazovka → Fotografie v pozadí úvodu. První je hlavní (např. Olomouc). Nahrajte v české i v anglické verzi. |
+| Tři principy pod nadpisem | Hlavní stránka → 01 Úvodní obrazovka → Principy. |
 | Texty hlavní stránky | Hlavní stránka – česky / anglicky |
 | Telefon, e-mail, LinkedIn, IČO, sídlo | Kontakty a firemní údaje |
 | Skrýt projekt | Projekty → „Skrýt na webu (koncept)“ |

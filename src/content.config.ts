@@ -71,8 +71,9 @@ const home = defineCollection({
       lead: z.string(),
       primaryCta: z.string(),
       secondaryCta: z.string(),
-      illustrationAlt: z.string(),
-      /** Photos cross-fading under the map at 50 % opacity. */
+      /** Company principles shown under the title, e.g. three short phrases. */
+      principles: z.array(z.string()).default([]),
+      /** Photos cross-fading under the ink-blue intro. */
       slides: z.array(z.object({ src: z.string(), alt: z.string().default('') })).default([]),
     }),
     services: z.object({

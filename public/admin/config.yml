@@ -68,12 +68,18 @@ collections:
       - name: secondaryCta
         label: Druhé tlačítko (vede na činnosti)
         widget: string
-      - name: illustrationAlt
-        label: Popis ilustrace pro nevidomé
-        widget: string
+      - name: principles
+        label: Principy (zobrazí se pod nadpisem)
+        hint: Krátké fráze, ideálně tři. Prázdné = nezobrazí se.
+        widget: list
+        required: false
+        field:
+          name: principle
+          label: Princip
+          widget: string
       - name: slides
-        label: Fotografie pod mapou (střídají se, 50% průhlednost)
-        hint: Ilustrativní fotografie staveb a bydlení, na šířku, ideálně 2400 px.
+        label: Fotografie v pozadí úvodu (střídají se pod modrou)
+        hint: První fotografie je hlavní (např. Olomouc). Dále ilustrativní fotografie staveb a bydlení. Na šířku, ideálně 2400 px.
         widget: list
         required: false
         fields:
@@ -245,12 +251,18 @@ collections:
       - name: secondaryCta
         label: Druhé tlačítko (vede na činnosti)
         widget: string
-      - name: illustrationAlt
-        label: Popis ilustrace pro nevidomé
-        widget: string
+      - name: principles
+        label: Principy (zobrazí se pod nadpisem)
+        hint: Krátké fráze, ideálně tři. Prázdné = nezobrazí se.
+        widget: list
+        required: false
+        field:
+          name: principle
+          label: Princip
+          widget: string
       - name: slides
-        label: Fotografie pod mapou (střídají se, 50% průhlednost)
-        hint: Ilustrativní fotografie staveb a bydlení, na šířku, ideálně 2400 px.
+        label: Fotografie v pozadí úvodu (střídají se pod modrou)
+        hint: První fotografie je hlavní (např. Olomouc). Dále ilustrativní fotografie staveb a bydlení. Na šířku, ideálně 2400 px.
         widget: list
         required: false
         fields:
