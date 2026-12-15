@@ -11,7 +11,9 @@ hero:
     - Sustainable projects
     - Innovative approach
     - Partnership and community
-  slides: []
+  slides:
+    - src: /uploads/olomouc-radnice.webp
+      alt: Olomouc Town Hall on the Upper Square
 services:
   eyebrow: Services
   title: What we do

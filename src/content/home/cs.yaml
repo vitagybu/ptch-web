@@ -11,7 +11,9 @@ hero:
     - Udržitelné projekty
     - Inovativní přístup
     - Partnerství a komunita
-  slides: []
+  slides:
+    - src: /uploads/olomouc-radnice.webp
+      alt: Olomoucká radnice na Horním náměstí
 services:
   eyebrow: Činnosti
   title: Čemu se věnujeme
