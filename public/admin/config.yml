@@ -647,7 +647,8 @@ collections:
       - name: phone
         label: Telefon
         widget: string
-        hint: Formát +420 777 123 456
+        required: false
+        hint: Prázdné = telefon se na webu nezobrazí. Formát +420 777 123 456
       - name: email
         label: E-mail
         widget: string

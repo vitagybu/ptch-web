@@ -45,7 +45,8 @@ const settings = defineCollection({
   schema: z.object({
     person: z.object({
       name: z.string(),
-      phone: z.string(),
+      /** Leave empty to hide the phone number everywhere. */
+      phone: z.string().default(''),
       email: z.string(),
       linkedin: z.string().default(''),
     }),

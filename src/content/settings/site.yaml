@@ -2,7 +2,7 @@
 # Placeholders still to be filled in are marked with the word in capitals (see README).
 person:
   name: Tomáš Partsch
-  phone: "+420 770 102 340"
+  phone: ""
   email: info@ptchgroup.cz
   linkedin: ""
 company:
