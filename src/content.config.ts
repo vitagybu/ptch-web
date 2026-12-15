@@ -109,7 +109,7 @@ const home = defineCollection({
     contact: z.object({
       eyebrow: z.string(),
       title: z.string(),
-      text: z.string(),
+      text: z.string().optional(),
     }),
   }),
 });

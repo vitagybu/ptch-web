@@ -156,7 +156,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       <div>
         <span class="label">{contact.eyebrow}</span>
         <h2 id="contact-title">{contact.title}</h2>
-        <p class="contact__text">{contact.text}</p>
+        {contact.text && <p class="contact__text">{contact.text}</p>}
       </div>
       <div class="contact__list">
         <p class="label">{person.name}</p>
