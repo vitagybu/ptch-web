@@ -108,10 +108,10 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
 
       {others.length > 0 && (
         <div class="wrap projects__list">
-          {others.map((p) => <ProjectEntry lang={lang} project={p} />)}
           <p class="projects__all">
             <a class="arrow-link" href={routes.projects[lang]}>{home.projects.allLinkLabel}</a>
           </p>
+          {others.map((p) => <ProjectEntry lang={lang} project={p} />)}
         </div>
       )}
     </section>
@@ -225,7 +225,8 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .featured__facts .label { margin-bottom: 0.25rem; }
   .featured__facts dd { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 1.25rem; color: var(--white); line-height: 1.3; }
   .projects__list { padding-block: clamp(1.5rem, 4vw, 3rem) 0; }
-  .projects__all { border-top: 1px solid var(--line); padding-top: 2rem; margin: 0; }
+  .projects__all { margin: 0 0 2rem; }
+  .projects__list > :global(.entry:last-child) { border-bottom: 1px solid var(--line); }
 
   /* About */
   .about__grid { display: grid; gap: 3rem; align-items: start; }
