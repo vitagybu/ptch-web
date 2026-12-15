@@ -52,7 +52,7 @@ public/
   page and the Projects page; `hasPage: true` gives it its own detail page (currently only Olomouc).
   The rest are listed as references with period, client, location, scale and service.
   “Projekty” in the navigation leads to the overview (`src/views/ProjectsPage.astro`).
-- **Intro** (`src/components/hero/`): ink-blue section with photos underneath (cross-fade every 7 s, 50 % opacity;
+- **Intro** (`src/components/hero/`): ink-blue section with photos underneath (cross-fade every 7 s, 20 % opacity;
   check white-text contrast with each new photo) and a small wireframe of building volumes turning slowly (`wireframe.ts`,
   shared by the server render and the browser script; still under reduced motion, paused off-screen).
   Photos and the three principles are set in the admin (Hlavní stránka → Úvodní obrazovka).

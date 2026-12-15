@@ -76,8 +76,8 @@ const photos = Astro.props.slides.filter((s) => s.src);
     opacity: 0;
     transition: opacity 1.8s ease;
   }
-  /* Ink blue over the photo at 50 %. Check white-text contrast with each new photo. */
-  .backdrop__photo.is-active { opacity: 0.5; }
+  /* Photo shows through ink blue at 20 %, keeping white text readable. */
+  .backdrop__photo.is-active { opacity: 0.2; }
 
   .wire-wrap {
     position: absolute; inset: 0;
