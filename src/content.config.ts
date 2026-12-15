@@ -112,6 +112,8 @@ const home = defineCollection({
       eyebrow: z.string(),
       title: z.string(),
       text: z.string().optional(),
+      /** Photo under ink blue behind the contact section (optional). */
+      photo: z.object({ src: z.string().default(''), alt: z.string().default('') }).optional(),
     }),
   }),
 });

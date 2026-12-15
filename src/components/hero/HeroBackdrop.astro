@@ -1,6 +1,6 @@
 ---
 /**
- * Background of the intro: photographs (Olomouc, buildings, people at home)
+ * Background of an ink-blue section (intro, contact): photographs (Olomouc, buildings, people at home)
  * under ink blue, cross-fading every 7 s, plus a small wireframe of building
  * volumes that turns slowly. Photos are managed in the admin
  * (Hlavní stránka → Úvodní obrazovka → Fotografie v pozadí úvodu).
@@ -8,7 +8,12 @@
  */
 import { VIEWBOX, START_ANGLE, buildings, plot } from './wireframe';
 
-interface Props { slides: { src: string; alt: string }[] }
+interface Props {
+  slides: { src: string; alt: string }[];
+  /** Show the turning wireframe (intro only). */
+  wire?: boolean;
+}
+const { wire = true } = Astro.props;
 const photos = Astro.props.slides.filter((s) => s.src);
 ---
 <div class="backdrop" data-backdrop aria-hidden="true">
@@ -23,12 +28,12 @@ const photos = Astro.props.slides.filter((s) => s.src);
     />
   ))}
 </div>
-<div class="wire-wrap" aria-hidden="true">
+{wire && (<div class="wire-wrap" aria-hidden="true">
   <svg class="wire" viewBox={VIEWBOX} data-wire>
     <path class="wire__plot" d={plot(START_ANGLE)} />
     <path class="wire__lines" d={buildings(START_ANGLE)} />
   </svg>
-</div>
+</div>)}
 
 <script>
   import { START_ANGLE, PERIOD, buildings, plot } from './wireframe';
@@ -76,8 +81,8 @@ const photos = Astro.props.slides.filter((s) => s.src);
     opacity: 0;
     transition: opacity 1.8s ease;
   }
-  /* Photo shows through ink blue at 20 %, keeping white text readable. */
-  .backdrop__photo.is-active { opacity: 0.2; }
+  /* Ink blue covers the photo; the photo shows through at 10 %. */
+  .backdrop__photo.is-active { opacity: 0.1; }
 
   .wire-wrap {
     position: absolute; inset: 0;

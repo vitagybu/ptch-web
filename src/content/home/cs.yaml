@@ -12,8 +12,12 @@ hero:
     - Inovativní přístup
     - Partnerství a komunita
   slides:
-    - src: /uploads/olomouc-radnice.webp
-      alt: Olomoucká radnice na Horním náměstí
+    - src: /uploads/olomouc-horni-namesti-letecky.webp
+      alt: Horní náměstí v Olomouci z ptačí perspektivy
+    - src: /uploads/olomouc-barevna-ulice.webp
+      alt: Barevné domy v ulici olomouckého centra
+    - src: /uploads/olomouc-sloup-noc.webp
+      alt: Sloup Nejsvětější Trojice v noci
 services:
   eyebrow: Činnosti
   title: Čemu se věnujeme
@@ -71,3 +75,6 @@ about:
 contact:
   eyebrow: Kontakt
   title: Domluvme si schůzku
+  photo:
+    src: /uploads/olomouc-ulice-tramvaj.webp
+    alt: Olomoucká ulice za soumraku

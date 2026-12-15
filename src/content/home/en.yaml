@@ -12,8 +12,12 @@ hero:
     - Innovative approach
     - Partnership and community
   slides:
-    - src: /uploads/olomouc-radnice.webp
-      alt: Olomouc Town Hall on the Upper Square
+    - src: /uploads/olomouc-horni-namesti-letecky.webp
+      alt: Aerial view of the Upper Square in Olomouc
+    - src: /uploads/olomouc-barevna-ulice.webp
+      alt: Colourful houses in a street in central Olomouc
+    - src: /uploads/olomouc-sloup-noc.webp
+      alt: The Holy Trinity Column at night
 services:
   eyebrow: Services
   title: What we do
@@ -67,3 +71,6 @@ about:
 contact:
   eyebrow: Contact
   title: Let's arrange a meeting
+  photo:
+    src: /uploads/olomouc-ulice-tramvaj.webp
+    alt: Olomouc street at dusk

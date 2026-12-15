@@ -145,6 +145,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
 
   <!-- 05 Contact -->
   <section class="section contact on-dark" id={anchors.contact} aria-labelledby="contact-title">
+    {contact.photo?.src && <HeroBackdrop slides={[contact.photo]} wire={false} />}
     <div class="wrap contact__grid">
       <div>
         <span class="label">{contact.eyebrow}</span>
@@ -248,7 +249,8 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .about__career ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.375rem; color: var(--graphite); }
 
   /* Contact */
-  .contact__grid { display: grid; gap: 3rem; }
+  .contact { position: relative; overflow: hidden; }
+  .contact__grid { position: relative; display: grid; gap: 3rem; }
   @media (min-width: 56rem) { .contact__grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; } }
   .contact__text { color: var(--muted-on-ink); margin-top: 1.5rem; max-width: 30rem; }
   .contact__list p { margin: 0 0 0.5rem; }

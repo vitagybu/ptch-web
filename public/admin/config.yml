@@ -213,6 +213,20 @@ collections:
       - name: text
         label: Text
         widget: text
+        required: false
+      - name: photo
+        label: Fotografie v pozadí (pod modrou)
+        widget: object
+        required: false
+        fields:
+        - name: src
+          label: Fotografie
+          widget: image
+          required: false
+        - name: alt
+          label: Popis (nepovinné)
+          widget: string
+          required: false
   - name: en
     label: Hlavní stránka – anglicky
     file: src/content/home/en.yaml
