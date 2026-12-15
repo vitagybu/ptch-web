@@ -1,0 +1,69 @@
+---
+/**
+ * One project/reference as a row with its key facts:
+ * period, client, location, scale, our service. Links to the detail page
+ * when the project has one.
+ */
+import { t, categories, routes, type Lang } from '@/i18n/ui';
+import type { getProjects } from '@/lib/content';
+
+type Project = Awaited<ReturnType<typeof getProjects>>[number];
+interface Props { lang: Lang; project: Project; headingLevel?: 'h3' | 'h4' }
+const { lang, project, headingLevel = 'h3' } = Astro.props;
+const l = t(lang);
+const p = project.data;
+const H = headingLevel;
+const href = p.hasPage ? routes.project(project.slug)[lang] : undefined;
+const meta = [
+  { label: l.year, value: p.years },
+  { label: l.client, value: p.client },
+  { label: l.location, value: p.location },
+  { label: l.scale, value: p.scale },
+].filter((m) => m.value);
+---
+<article class="entry reveal">
+  <div class="entry__head">
+    <span class="label">
+      {categories[p.category][lang]} · {p.status === 'current' ? l.statusCurrent : l.statusCompleted}
+    </span>
+    <H class="entry__title">{href ? <a href={href}>{p.title}</a> : p.title}</H>
+    {p.note && <p class="entry__note">{p.note}</p>}
+  </div>
+  <div class="entry__body">
+    <p>{p.summary}</p>
+    {p.ourRole && (
+      <p class="entry__role"><span class="label">{l.ourRole}</span>{p.ourRole}</p>
+    )}
+  </div>
+  <dl class="entry__meta">
+    {meta.map((m) => (
+      <div>
+        <dt class="label">{m.label}</dt>
+        <dd>{m.value}</dd>
+      </div>
+    ))}
+  </dl>
+</article>
+
+<style>
+  .entry {
+    display: grid; gap: 1.25rem 3rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 60rem) {
+    .entry { grid-template-columns: 4fr 5fr 3fr; }
+  }
+  .entry__title { font-size: var(--fs-h3); }
+  .entry__title a { text-decoration: none; }
+  .entry__title a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+  .entry__head .label { margin-bottom: 0.75rem; }
+  .entry__note {
+    margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted);
+  }
+  .entry__body p { margin-bottom: 1rem; max-width: 36rem; }
+  .entry__role .label { margin-bottom: 0.25rem; }
+  .entry__meta { margin: 0; display: grid; gap: 0.875rem; align-content: start; }
+  .entry__meta .label { margin-bottom: 0.125rem; }
+  .entry__meta dd { margin: 0; color: var(--graphite); }
+</style>

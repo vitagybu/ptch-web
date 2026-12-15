@@ -1,8 +1,10 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
+import ProjectEntry from '@/components/ProjectEntry.astro';
+import HeroIllustration from '@/components/illustration/HeroIllustration.astro';
 import { t, routes, anchors, tel, mailto, type Lang } from '@/i18n/ui';
-import { getHome, getProjects, getSettings } from '@/lib/content';
+import { getHome, getProjects, getSettings, paragraphs } from '@/lib/content';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -10,9 +12,9 @@ const l = t(lang);
 const home = await getHome(lang);
 const { person } = await getSettings();
 const projects = await getProjects(lang);
-const project = projects[0];
-const projectHref = project ? routes.project(project.slug)[lang] : undefined;
-const { hero, services, founder, contact } = home;
+const featured = projects.find((p) => p.data.featured);
+const others = projects.filter((p) => p !== featured);
+const { hero, services, about, contact } = home;
 const pad = (n: number) => String(n + 1).padStart(2, '0');
 ---
 <Base
@@ -22,83 +24,127 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   ogImage={home.seo.ogImage}
   alternates={routes.home}
 >
-  <!-- 01 Intro: message and both actions first, photo second on mobile -->
+  <!-- 01 Intro: message first, then the two actions -->
   <section class="hero">
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <span class="label">{hero.eyebrow}</span>
-        <h1>{hero.title}</h1>
+    <div class="wrap">
+      <span class="label">{hero.eyebrow}</span>
+      <h1 class="hero__title">{hero.title}</h1>
+      <div class="hero__row">
         <p class="lead hero__lead">{hero.lead}</p>
         <div class="hero__actions">
           <a class="btn" href={`#${anchors.contact}`}>{hero.primaryCta}</a>
-          {projectHref && <a class="arrow-link" href={projectHref}>{hero.secondaryCta}</a>}
+          <a class="btn btn--secondary" href={`#${anchors.services}`}>{hero.secondaryCta}</a>
         </div>
-      </div>
-      <div class="hero__media">
-        <Photo src={hero.image.src} alt={hero.image.alt} lang={lang} ratio="4 / 5" eager />
       </div>
     </div>
   </section>
 
-  <!-- 02 Services: three rows divided by a fine line, each with a pre-filled e-mail -->
+  <!-- Illustration on ink blue: Czech Republic, investment, construction, partnership -->
+  <div class="band on-dark">
+    <HeroIllustration
+      label={hero.illustrationAlt}
+      cities={{ praha: l.illustrationPraha, olomouc: l.illustrationOlomouc }}
+    />
+  </div>
+
+  <!-- 02 Services: four rows divided by a fine line, each with a pre-filled e-mail -->
   <section class="section services" id={anchors.services} aria-labelledby="services-title">
     <div class="wrap">
-      <span class="label">{services.eyebrow}</span>
-      <h2 id="services-title">{services.title}</h2>
+      <div class="section-head">
+        <span class="label">{services.eyebrow}</span>
+        <h2 id="services-title">{services.title}</h2>
+      </div>
       <ol class="services__list">
         {services.items.map((item, i) => (
-          <li class="services__item">
+          <li class="services__item reveal">
             <span class="services__num" aria-hidden="true">{pad(i)}</span>
-            <h3>{item.title}</h3>
-            <p>{item.text}</p>
-            <a class="arrow-link" href={mailto(person.email, item.link.emailSubject)}>{item.link.label}</a>
+            <div class="services__head">
+              {item.kicker && <span class="label services__kicker" lang="en">{item.kicker}</span>}
+              <h3>{item.title}</h3>
+            </div>
+            <div class="services__body">
+              <p>{item.text}</p>
+              <a class="arrow-link" href={mailto(person.email, item.link.emailSubject)}>{item.link.label}</a>
+            </div>
           </li>
         ))}
       </ol>
     </div>
   </section>
 
-  <!-- 03 Project, full width -->
-  {project && (
-    <section class="project on-dark" aria-labelledby="project-title">
-      <Photo
-        src={project.data.heroImage.src || project.data.map.src}
-        alt={project.data.heroImage.src ? project.data.heroImage.alt : project.data.map.alt}
-        lang={lang}
-        ratio="21 / 9"
-        class="project__image"
-      />
-      <div class="wrap project__body">
-        <div>
-          <span class="label">{home.project.eyebrow} · {project.data.type} · {project.data.phase}</span>
-          <h2 id="project-title">{project.data.title}</h2>
-        </div>
-        <div>
-          <p class="lead">{project.data.summary}</p>
-          <a class="arrow-link" href={projectHref}>{home.project.linkLabel}</a>
-        </div>
+  <!-- 03 Projects, full width -->
+  {projects.length > 0 && (
+    <section class="projects" id={anchors.projects} aria-labelledby="projects-title">
+      <div class="wrap section-head">
+        <span class="label">{home.projects.eyebrow}</span>
+        <h2 id="projects-title">{home.projects.title}</h2>
       </div>
+
+      {featured && (
+        <div class="featured on-dark">
+          <div class="featured__media">
+            <Photo src={featured.data.image.src} alt={featured.data.image.alt} lang={lang} ratio="4 / 3" />
+          </div>
+          <div class="featured__text">
+            <span class="label">{l.featured} · {featured.data.phase}</span>
+            <h3 class="featured__title">{featured.data.title}</h3>
+            <p class="lead">{featured.data.summary}</p>
+            <dl class="featured__facts">
+              {[
+                { label: l.location, value: featured.data.location },
+                { label: l.scale, value: featured.data.scale },
+                { label: l.year, value: featured.data.years },
+              ].filter((f) => f.value).map((f) => (
+                <div><dt class="label">{f.label}</dt><dd>{f.value}</dd></div>
+              ))}
+            </dl>
+            {featured.data.hasPage && (
+              <a class="btn" href={routes.project(featured.slug)[lang]}>{home.projects.featuredLinkLabel}</a>
+            )}
+          </div>
+        </div>
+      )}
+
+      {others.length > 0 && (
+        <div class="wrap projects__list">
+          {others.map((p) => <ProjectEntry lang={lang} project={p} />)}
+          <p class="projects__all">
+            <a class="arrow-link" href={routes.projects[lang]}>{home.projects.allLinkLabel}</a>
+          </p>
+        </div>
+      )}
     </section>
   )}
 
-  <!-- 04 Founder -->
-  <section class="section founder" id={anchors.about} aria-labelledby="founder-title">
-    <div class="wrap founder__grid">
-      <div class="founder__photo">
-        <Photo src={founder.photo.src} alt={founder.photo.alt} lang={lang} ratio="4 / 5" />
+  <!-- 04 About PT.CH and the founder -->
+  <section class="section about" id={anchors.about} aria-labelledby="about-title">
+    <div class="wrap about__grid">
+      <div class="about__photo">
+        <Photo src={about.photo.src} alt={about.photo.alt} lang={lang} ratio="4 / 5" />
       </div>
-      <div class="founder__text">
-        <span class="label">{founder.eyebrow}</span>
-        <h2 id="founder-title">{founder.name}</h2>
-        <p class="founder__role">{founder.role}</p>
-        <p class="lead">{founder.bio}</p>
-        <ul class="founder__links">
-          <li><a href={tel(person.phone)}>{person.phone}</a></li>
-          <li><a href={mailto(person.email)}>{person.email}</a></li>
-          {person.linkedin && (
-            <li><a class="arrow-link" href={person.linkedin} rel="noopener">{founder.linkedinLabel}</a></li>
-          )}
-        </ul>
+      <div class="about__text">
+        <span class="label">{about.eyebrow}</span>
+        <h2 id="about-title">{about.title}</h2>
+        <div class="about__copy">
+          {paragraphs(about.text).map((para, i) => <p class={i === 0 ? 'lead' : undefined}>{para}</p>)}
+        </div>
+        <div class="about__sign">
+          <p class="about__name">{about.name}</p>
+          <p class="about__role">{about.role}</p>
+          <ul class="about__contact">
+            <li><a href={tel(person.phone)}>{person.phone}</a></li>
+            <li><a href={mailto(person.email)}>{person.email}</a></li>
+            {person.linkedin && (
+              <li><a class="arrow-link" href={person.linkedin} rel="noopener">{about.linkedinLabel}</a></li>
+            )}
+          </ul>
+        </div>
+        {about.career.length > 0 && (
+          <div class="about__career">
+            <span class="label">{about.careerLabel}</span>
+            <ul>{about.career.map((c) => <li>{c}</li>)}</ul>
+          </div>
+        )}
       </div>
     </div>
   </section>
@@ -111,71 +157,96 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
         <h2 id="contact-title">{contact.title}</h2>
         <p class="contact__text">{contact.text}</p>
       </div>
-      <dl class="contact__list">
-        <div>
-          <dt class="label">{person.name}</dt>
-        </div>
-        <div>
-          <dt class="visually-hidden">{l.phone}</dt>
-          <dd><a href={tel(person.phone)}>{person.phone}</a></dd>
-        </div>
-        <div>
-          <dt class="visually-hidden">{l.email}</dt>
-          <dd><a href={mailto(person.email)}>{person.email}</a></dd>
-        </div>
-      </dl>
+      <div class="contact__list">
+        <p class="label">{person.name}</p>
+        <p><span class="visually-hidden">{l.phone}: </span><a href={tel(person.phone)}>{person.phone}</a></p>
+        <p><span class="visually-hidden">{l.email}: </span><a href={mailto(person.email)}>{person.email}</a></p>
+      </div>
     </div>
   </section>
 </Base>
 
 <style>
+  .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+
   /* Hero */
-  .hero { padding-block: clamp(2.5rem, 6vw, 6rem) var(--section); }
-  .hero__grid { display: grid; gap: 3rem; align-items: center; }
-  @media (min-width: 56rem) { .hero__grid { grid-template-columns: 7fr 5fr; gap: 5rem; } }
-  .hero__lead { margin-top: 2rem; max-width: 36rem; }
-  .hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.5rem 2rem; margin-top: 2.5rem; }
+  .hero { padding-block: clamp(3rem, 8vw, 7.5rem) clamp(3rem, 6vw, 5rem); }
+  .hero__title { max-width: 20ch; }
+  .hero__row {
+    display: grid; gap: 2.5rem; margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  @media (min-width: 56rem) {
+    .hero__row { grid-template-columns: 7fr 5fr; align-items: end; gap: 5rem; }
+    .hero__actions { justify-content: flex-end; }
+  }
+  .hero__lead { max-width: 36rem; margin: 0; }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 1rem; }
+
+  /* Illustration band */
+  .band { line-height: 0; overflow: hidden; }
 
   /* Services */
-  .services { border-top: 1px solid var(--line); }
-  .services__list { list-style: none; margin: 3.5rem 0 0; padding: 0; }
+  .services__list { list-style: none; margin: 0; padding: 0; }
   .services__item {
     display: grid; gap: 0.75rem 2rem;
-    padding-block: 2.25rem;
+    padding-block: 2.5rem;
     border-top: 1px solid var(--line);
   }
   .services__item:last-child { border-bottom: 1px solid var(--line); }
-  .services__item p { margin: 0; max-width: 38rem; }
-  .services__item .arrow-link { justify-self: start; }
   .services__num { font-family: var(--serif); font-weight: 300; font-size: 1.25rem; color: var(--muted); line-height: 1.4; }
+  .services__kicker { margin-bottom: 0.625rem; }
+  .services__body p { max-width: 38rem; margin-bottom: 1.25rem; }
   @media (min-width: 56rem) {
     .services__item { grid-template-columns: 4rem 5fr 7fr; align-items: baseline; }
-    .services__item p { grid-column: 3; grid-row: 1; }
-    .services__item .arrow-link { grid-column: 3; }
   }
 
-  /* Project */
-  .project :global(.project__image) { max-height: 70vh; }
-  .project__body { display: grid; gap: 2rem; padding-block: clamp(3rem, 6vw, 5rem); }
-  @media (min-width: 56rem) { .project__body { grid-template-columns: 5fr 7fr; gap: 5rem; } }
-  .project .lead { margin-bottom: 2rem; }
+  /* Projects */
+  .projects { padding-top: var(--section); }
+  .featured { display: grid; }
+  @media (min-width: 60rem) { .featured { grid-template-columns: 7fr 5fr; } }
+  .featured__media { position: relative; }
+  @media (min-width: 60rem) {
+    .featured__media :global(.photo) {
+      position: absolute; inset: 0; height: 100%; aspect-ratio: auto !important;
+    }
+    .featured { min-height: 34rem; }
+  }
+  .featured__text {
+    padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter);
+    display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem;
+  }
+  @media (min-width: 60rem) { .featured__text { padding-inline: 4rem; } }
+  .featured__title { font-size: var(--fs-h2); }
+  .featured__facts {
+    margin: 0.5rem 0 1rem; width: 100%;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1.25rem;
+    border-top: 1px solid #2a4469; padding-top: 1.5rem;
+  }
+  .featured__facts .label { margin-bottom: 0.25rem; }
+  .featured__facts dd { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 1.25rem; color: var(--white); line-height: 1.3; }
+  .projects__list { padding-block: clamp(1.5rem, 4vw, 3rem) 0; }
+  .projects__all { border-top: 1px solid var(--line); padding-top: 2rem; margin: 0; }
 
-  /* Founder */
-  .founder__grid { display: grid; gap: 3rem; align-items: start; }
-  @media (min-width: 56rem) { .founder__grid { grid-template-columns: 5fr 7fr; gap: 5rem; } }
-  .founder__photo { max-width: 28rem; }
-  .founder__role { color: var(--muted); margin: 0.75rem 0 2rem; }
-  .founder__links { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 0.75rem; }
-  .founder__links a:not(.arrow-link) { color: var(--ink); font-weight: 500; }
-  .founder__links .arrow-link { margin-top: 0.5rem; }
+  /* About */
+  .about__grid { display: grid; gap: 3rem; align-items: start; }
+  @media (min-width: 56rem) { .about__grid { grid-template-columns: 5fr 7fr; gap: 5rem; } }
+  .about__photo { max-width: 28rem; }
+  @media (min-width: 56rem) { .about__photo { position: sticky; top: calc(var(--header-h) + 2rem); } }
+  .about__copy { margin-top: 2rem; max-width: 40rem; }
+  .about__copy p:not(.lead) { color: var(--graphite); }
+  .about__sign { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
+  .about__name { font-family: var(--serif); font-weight: 300; font-size: 1.5rem; color: var(--ink); margin: 0; }
+  .about__role { color: var(--muted); margin: 0.25rem 0 1.25rem; }
+  .about__contact { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .about__contact a:not(.arrow-link) { color: var(--ink); font-weight: 500; }
+  .about__career { margin-top: 2.5rem; }
+  .about__career ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.375rem; color: var(--graphite); }
 
   /* Contact */
   .contact__grid { display: grid; gap: 3rem; }
   @media (min-width: 56rem) { .contact__grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; } }
   .contact__text { color: var(--muted-on-ink); margin-top: 1.5rem; max-width: 30rem; }
-  .contact__list { margin: 0; display: grid; gap: 0.5rem; }
-  .contact__list dt.label { margin-bottom: 0.5rem; }
-  .contact__list dd { margin: 0; }
+  .contact__list p { margin: 0 0 0.5rem; }
   .contact__list a {
     font-family: var(--serif); font-weight: 300;
     font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);

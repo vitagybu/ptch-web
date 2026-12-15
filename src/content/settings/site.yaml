@@ -2,12 +2,12 @@
 # Placeholders still to be filled in are marked with the word in capitals (see README).
 person:
   name: Tomáš Partsch
-  phone: "DOPLNIT +420 000 000 000"
-  email: "DOPLNIT tomas@pt-ch.cz"
+  phone: "+420 770 102 340"
+  email: info@ptchgroup.cz
   linkedin: ""
 company:
-  legalName: "DOPLNIT PT.CH s.r.o."
+  legalName: "DOPLNIT s.r.o."
   ico: "DOPLNIT"
   dic: ""
-  address: "DOPLNIT ulice, PSČ Olomouc"
-  register: "DOPLNIT spisová značka, Krajský soud v Ostravě"
+  address: "DOPLNIT sídlo"
+  register: "DOPLNIT spisová značka"

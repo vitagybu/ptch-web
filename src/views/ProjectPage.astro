@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
-import { t, routes, formatDate, mailto, type Lang } from '@/i18n/ui';
+import { t, routes, categories, formatDate, mailto, type Lang } from '@/i18n/ui';
 import { getSettings, getProjects, publishedFacts } from '@/lib/content';
 
 type Project = Awaited<ReturnType<typeof getProjects>>[number];
@@ -13,28 +13,28 @@ const p = project.data;
 const { person } = await getSettings();
 const { Content } = await render(project);
 const facts = publishedFacts(p.facts);
-const showLastStep = p.status.lastStep && !p.status.lastStep.startsWith('DOPLNIT');
+const viz = p.visualizations;
 ---
 <Base
   lang={lang}
-  title={p.seo.title}
-  description={p.seo.description}
-  ogImage={p.seo.ogImage || p.heroImage.src || undefined}
+  title={p.seo?.title ?? `${p.title} | PT.CH`}
+  description={p.seo?.description ?? p.summary}
+  ogImage={p.seo?.ogImage || p.image.src || undefined}
   ogType="article"
   alternates={routes.project(project.slug)}
 >
   <!-- 01 Location, stage and scale -->
   <section class="intro">
-    <div class="wrap intro__grid">
-      <div>
-        <span class="label">{p.type} · {p.phase}</span>
-        <h1>{p.title}</h1>
+    <div class="wrap">
+      <a class="back" href={routes.projects[lang]}>← {l.projectsTitle}</a>
+      <div class="intro__grid">
+        <div>
+          <span class="label">{categories[p.category][lang]}{p.phase && <> · {p.phase}</>}</span>
+          <h1>{p.title}</h1>
+        </div>
+        <p class="lead">{p.summary}</p>
       </div>
-      <p class="lead">{p.summary}</p>
-    </div>
-    {facts.length > 0 && (
-      <div class="wrap">
-        <h2 class="visually-hidden">{l.keyFacts}</h2>
+      {facts.length > 0 && (
         <dl class="facts">
           {facts.map((f) => (
             <div class="facts__item">
@@ -43,42 +43,21 @@ const showLastStep = p.status.lastStep && !p.status.lastStep.startsWith('DOPLNIT
             </div>
           ))}
         </dl>
-      </div>
-    )}
+      )}
+    </div>
   </section>
 
-  {p.heroImage.src && (
-    <Photo src={p.heroImage.src} alt={p.heroImage.alt} lang={lang} ratio="21 / 9" eager class="full-photo" />
-  )}
+  <!-- 02 Photo of the city and visualisations -->
+  <figure class="hero-photo">
+    <Photo src={p.image.src} alt={p.image.alt} lang={lang} ratio="21 / 9" eager />
+    {p.image.caption && <figcaption class="wrap">{p.image.caption}</figcaption>}
+  </figure>
 
-  <!-- 02 The site today and the wider area -->
-  <section class="section site" aria-labelledby="site-title">
+  <section class="section viz" aria-label={l.visualization}>
     <div class="wrap">
-      <h2 id="site-title" class="label">{l.site}</h2>
-      <div class="site__grid">
-        <figure>
-          <Photo src={p.currentPhoto.src} alt={p.currentPhoto.alt} lang={lang} ratio="4 / 3" />
-          {p.currentPhoto.caption && <figcaption>{p.currentPhoto.caption}</figcaption>}
-        </figure>
-        {p.map.src && (
-          <figure>
-            <Photo src={p.map.src} alt={p.map.alt} lang={lang} ratio="4 / 3" />
-            <figcaption>
-              {p.map.caption}
-              {p.map.attribution && (
-                <span class="site__attr">
-                  {' '}
-                  <a href="https://www.openstreetmap.org/copyright" rel="noopener">{p.map.attribution}</a>
-                </span>
-              )}
-            </figcaption>
-          </figure>
-        )}
-      </div>
-
-      {p.visualizations.length > 0 && (
-        <div class="site__grid site__viz">
-          {p.visualizations.map((v) => (
+      {viz.items.length > 0 ? (
+        <div class="viz__grid">
+          {viz.items.map((v) => (
             <figure>
               <Photo src={v.src} alt={v.alt} lang={lang} ratio="16 / 9" />
               <figcaption>
@@ -88,78 +67,99 @@ const showLastStep = p.status.lastStep && !p.status.lastStep.startsWith('DOPLNIT
             </figure>
           ))}
         </div>
-      )}
+      ) : viz.pendingText ? (
+        <div class="viz__pending">
+          <span class="label">{l.visualization}</span>
+          <p>{viz.pendingText}</p>
+        </div>
+      ) : null}
     </div>
   </section>
 
-  <!-- 03 What we are working on now -->
-  <section class="section status" aria-labelledby="status-title">
-    <div class="wrap status__grid">
-      <div>
-        <h2 id="status-title">{p.status.heading}</h2>
-        <p class="status__date">
-          {l.updated} <time datetime={p.status.updated.toISOString().slice(0, 10)}>{formatDate(p.status.updated, lang)}</time>
-        </p>
+  <!-- 03 Partners -->
+  {p.partners.length > 0 && (
+    <section class="section partners" aria-labelledby="partners-title">
+      <div class="wrap partners__grid">
+        <h2 id="partners-title" class="label">{l.partners}</h2>
+        <ul class="partners__list">
+          {p.partners.map((pt) => (
+            <li>
+              <span class="label">{pt.role}</span>
+              {pt.url ? (
+                <a href={pt.url} rel="noopener" class="partner">
+                  {pt.logo ? <img src={pt.logo} alt={pt.name} class="partner__logo" /> : <span class="partner__name">{pt.name}</span>}
+                  <span class="partner__url">{pt.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} ↗</span>
+                </a>
+              ) : (
+                <span class="partner">
+                  {pt.logo ? <img src={pt.logo} alt={pt.name} class="partner__logo" /> : <span class="partner__name">{pt.name}</span>}
+                </span>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
-      <dl class="status__list">
-        {showLastStep && (
-          <div>
-            <dt class="label">{l.lastStep}</dt>
-            <dd>{p.status.lastStep}</dd>
-          </div>
-        )}
-        <div>
-          <dt class="label">{l.openQuestion}</dt>
-          <dd>{p.status.openQuestion}</dd>
-        </div>
-      </dl>
-    </div>
-  </section>
+    </section>
+  )}
 
   <!-- 04 Call to action -->
-  <section class="section cta on-dark" aria-labelledby="cta-title">
-    <div class="wrap cta__grid">
-      <h2 id="cta-title">{p.cta.title}</h2>
-      <div>
-        <div class="cta__note"><Content /></div>
-        <a class="btn" href={mailto(person.email, p.cta.link.emailSubject)}>{p.cta.link.label}</a>
+  {p.cta && (
+    <section class="section cta on-dark" aria-labelledby="cta-title">
+      <div class="wrap cta__grid">
+        <h2 id="cta-title">{p.cta.title}</h2>
+        <div>
+          <div class="cta__note"><Content /></div>
+          <a class="btn" href={mailto(person.email, p.cta.link.emailSubject)}>{p.cta.link.label}</a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+  )}
 </Base>
 
 <style>
-  .intro { padding-block: clamp(2.5rem, 6vw, 6rem) clamp(3rem, 6vw, 5rem); }
+  .intro { padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem); }
+  .back { display: inline-block; margin-bottom: clamp(2rem, 5vw, 3.5rem); font-size: 0.9375rem; font-weight: 500; color: var(--ink); text-decoration: none; }
+  .back:hover { text-decoration: underline; }
   .intro__grid { display: grid; gap: 2rem; }
   @media (min-width: 56rem) { .intro__grid { grid-template-columns: 6fr 6fr; gap: 5rem; align-items: end; } }
 
   .facts {
-    margin: clamp(3rem, 6vw, 4.5rem) 0 0; display: grid; gap: 0;
-    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
     border-top: 1px solid var(--line);
   }
   .facts__item { padding: 1.5rem 1.5rem 0 0; }
   .facts__item .label { margin-bottom: 0.5rem; }
-  .facts dd { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 1.375rem; color: var(--ink); line-height: 1.3; }
+  .facts dd { margin: 0; font-family: var(--serif); font-weight: 300; font-size: 1.5rem; color: var(--ink); line-height: 1.25; }
 
-  :global(.full-photo) { max-height: 75vh; }
-
-  .site { border-top: 1px solid var(--line); }
-  .site__grid { display: grid; gap: 2.5rem; }
-  @media (min-width: 48rem) { .site__grid { grid-template-columns: 1fr 1fr; } }
-  .site__viz { margin-top: 3rem; }
+  .hero-photo { margin: 0; }
+  .hero-photo :global(.photo) { max-height: 75vh; }
+  .hero-photo figcaption { margin-top: 0.75rem; }
   figure { margin: 0; }
-  figcaption { margin-top: 0.75rem; font-size: 0.875rem; color: var(--muted); }
-  figcaption a { color: inherit; }
+  figcaption { font-size: 0.875rem; color: var(--muted); }
+  figcaption strong { font-weight: 500; color: var(--graphite); }
 
-  .status { background: var(--white); border-top: 1px solid var(--line); }
-  .status__grid { display: grid; gap: 2.5rem; }
-  @media (min-width: 56rem) { .status__grid { grid-template-columns: 5fr 7fr; gap: 5rem; } }
-  .status__date { color: var(--muted); margin-top: 1rem; }
-  .status__list { margin: 0; display: grid; gap: 2rem; }
-  .status__list > div { border-top: 1px solid var(--line); padding-top: 1.25rem; }
-  .status__list .label { margin-bottom: 0.5rem; }
-  .status__list dd { margin: 0; font-size: 1.125rem; color: var(--graphite); }
+  .viz__grid { display: grid; gap: 2.5rem; }
+  @media (min-width: 48rem) { .viz__grid { grid-template-columns: 1fr 1fr; } }
+  .viz__grid figcaption { margin-top: 0.75rem; }
+  .viz__pending {
+    border: 1px solid var(--line);
+    padding: clamp(2rem, 5vw, 3.5rem);
+    display: grid; gap: 0.5rem;
+  }
+  .viz__pending .label { margin: 0; }
+  .viz__pending p { font-family: var(--serif); font-weight: 300; font-size: var(--fs-h3); color: var(--ink); margin: 0; }
+
+  .partners { border-top: 1px solid var(--line); }
+  .partners__grid { display: grid; gap: 2rem; }
+  @media (min-width: 56rem) { .partners__grid { grid-template-columns: 5fr 7fr; gap: 5rem; } }
+  .partners__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2rem; }
+  .partners__list .label { margin-bottom: 0.5rem; }
+  .partner { display: inline-flex; flex-direction: column; gap: 0.5rem; text-decoration: none; color: var(--ink); }
+  .partner__name { font-family: var(--serif); font-weight: 300; font-size: var(--fs-h3); line-height: 1.2; }
+  .partner__logo { max-height: 3.5rem; width: auto; }
+  .partner__url { font-size: 0.9375rem; font-weight: 500; border-bottom: 1px solid currentColor; align-self: flex-start; }
+  a.partner:hover .partner__url { border-bottom-width: 2px; }
 
   .cta__grid { display: grid; gap: 2.5rem; }
   @media (min-width: 56rem) { .cta__grid { grid-template-columns: 7fr 5fr; gap: 5rem; align-items: end; } }

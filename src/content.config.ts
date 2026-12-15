@@ -10,6 +10,15 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+/** The four service areas. Labels are in src/i18n/ui.ts (`categories`). */
+export const CATEGORIES = [
+  'development-management',
+  'own-investments',
+  'brokerage',
+  'tenant-representation',
+] as const;
+const category = z.enum(CATEGORIES);
+
 /** An image stored in public/uploads. An empty src renders a placeholder. */
 const image = z.object({
   src: z.string().default(''),
@@ -61,25 +70,38 @@ const home = defineCollection({
       lead: z.string(),
       primaryCta: z.string(),
       secondaryCta: z.string(),
-      image,
+      illustrationAlt: z.string(),
     }),
     services: z.object({
       eyebrow: z.string(),
       title: z.string(),
       items: z.array(
-        z.object({ title: z.string(), text: z.string(), link }),
+        z.object({
+          category,
+          /** Small label above the heading (English name in the Czech version). */
+          kicker: z.string().optional(),
+          title: z.string(),
+          text: z.string(),
+          link,
+        }),
       ),
     }),
-    project: z.object({
+    projects: z.object({
       eyebrow: z.string(),
-      linkLabel: z.string(),
+      title: z.string(),
+      featuredLinkLabel: z.string(),
+      allLinkLabel: z.string(),
     }),
-    founder: z.object({
+    about: z.object({
       eyebrow: z.string(),
+      title: z.string(),
+      /** Paragraphs separated by an empty line. */
+      text: z.string(),
       name: z.string(),
       role: z.string(),
-      bio: z.string(),
       photo: image,
+      careerLabel: z.string(),
+      career: z.array(z.string()).default([]),
       linkedinLabel: z.string(),
     }),
     contact: z.object({
@@ -91,8 +113,10 @@ const home = defineCollection({
 });
 
 /**
- * Projects: src/content/projects/<lang>/<slug>.md
+ * Projects and references: src/content/projects/<lang>/<slug>.md
  * The same slug in both language folders = one project in two languages.
+ * `hasPage: true` gives the project its own detail page; the others are
+ * listed with their key facts on the Projects page.
  */
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
@@ -101,31 +125,42 @@ const projects = defineCollection({
     /** Hidden from the website while true. */
     draft: z.boolean().default(false),
     /** Lower number = shown first. */
-    order: z.number().default(1),
-    type: z.string(),
-    phase: z.string(),
+    order: z.number().default(10),
+    /** Highlighted on the home page and at the top of the Projects page. */
+    featured: z.boolean().default(false),
+    hasPage: z.boolean().default(false),
+    category,
+    status: z.enum(['current', 'completed']),
+    years: z.string(),
+    client: z.string().optional(),
     location: z.string(),
-    scale: z.string(),
+    /** Order-of-magnitude size, e.g. "approx. 150 apartments". */
+    scale: z.string().optional(),
     summary: z.string(),
-    heroImage: image,
-    currentPhoto: image,
-    map: image.extend({ attribution: z.string().optional() }),
-    /** Only facts with verified: true are published. */
+    /** What PT.CH did on the project. */
+    ourRole: z.string().optional(),
+    /** E.g. "Experience of the founder before PT.CH". */
+    note: z.string().optional(),
+    image: image.default({ src: '', alt: '' }),
+
+    // Detail page only
+    phase: z.string().optional(),
     facts: z
       .array(z.object({ label: z.string(), value: z.string(), verified: z.boolean().default(false) }))
       .default([]),
-    status: z.object({
-      heading: z.string(),
-      lastStep: z.string(),
-      openQuestion: z.string(),
-      updated: z.coerce.date(),
-    }),
-    /** Future visualisations; each is labelled and dated on the page. */
+    gallery: z.array(image).default([]),
     visualizations: z
-      .array(image.extend({ date: z.coerce.date() }))
+      .object({
+        /** Shown while there are no visualisations, e.g. "V přípravě". */
+        pendingText: z.string().default(''),
+        items: z.array(image.extend({ date: z.coerce.date() })).default([]),
+      })
+      .default({ pendingText: '', items: [] }),
+    partners: z
+      .array(z.object({ role: z.string(), name: z.string(), url: z.string().default(''), logo: z.string().default('') }))
       .default([]),
-    cta: z.object({ title: z.string(), link }),
-    seo,
+    cta: z.object({ title: z.string(), link }).optional(),
+    seo: seo.optional(),
   }),
 });
 

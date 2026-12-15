@@ -15,6 +15,21 @@ export const ui = {
     navServices: 'Činnosti',
     navProject: 'Projekt',
     navProjects: 'Projekty',
+    illustrationPraha: 'Praha',
+    illustrationOlomouc: 'Olomouc',
+    year: 'Období',
+    client: 'Klient',
+    location: 'Lokalita',
+    scale: 'Rozsah',
+    service: 'Naše služby',
+    ourRole: 'Naše role',
+    statusCurrent: 'Probíhající',
+    statusCompleted: 'Realizované',
+    featured: 'Hlavní projekt',
+    gallery: 'Lokalita',
+    partners: 'Spolupracujeme',
+    projectsLead: 'Současné a realizované projekty PT.CH v oblasti developmentu, investic a průmyslových nemovitostí.',
+    references: 'Další projekty a reference',
     navContact: 'Kontakt',
     menu: 'Menu',
     close: 'Zavřít',
@@ -46,6 +61,21 @@ export const ui = {
     navServices: 'Services',
     navProject: 'Project',
     navProjects: 'Projects',
+    illustrationPraha: 'Prague',
+    illustrationOlomouc: 'Olomouc',
+    year: 'Period',
+    client: 'Client',
+    location: 'Location',
+    scale: 'Scale',
+    service: 'Our service',
+    ourRole: 'Our role',
+    statusCurrent: 'Ongoing',
+    statusCompleted: 'Completed',
+    featured: 'Main project',
+    gallery: 'Location',
+    partners: 'Working with',
+    projectsLead: 'Current and completed PT.CH projects in development, investment and industrial real estate.',
+    references: 'Other projects and references',
     navContact: 'Contact',
     menu: 'Menu',
     close: 'Close',
@@ -73,6 +103,14 @@ export const ui = {
 
 export const t = (lang: Lang) => ui[lang];
 
+/** Names of the four service areas, used on project cards. */
+export const categories = {
+  'development-management': { cs: 'Řízení developerských projektů', en: 'Development Management' },
+  'own-investments': { cs: 'Vlastní investice', en: 'Own Investments' },
+  brokerage: { cs: 'Zprostředkování průmyslových nemovitostí', en: 'Industrial Real Estate Brokerage' },
+  'tenant-representation': { cs: 'Zastupování nájemců a řízení fit-outu', en: 'Tenant Representation & Fit-Out Management' },
+} as const;
+
 /** URL scheme. Keep CZ and EN paths in sync here only. */
 export const routes = {
   home: { cs: '/', en: '/en/' },
@@ -85,6 +123,7 @@ export const routes = {
 export const anchors = {
   about: 'o-nas',
   services: 'cinnosti',
+  projects: 'projekty',
   contact: 'kontakt',
 } as const;
 

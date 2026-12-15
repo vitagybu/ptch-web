@@ -1,45 +1,65 @@
 seo:
-  title: PT.CH – a family investment and development company
-  description: PT.CH manages development projects for investors and for itself, invests in housing and industrial sites, and helps companies find space for their operations.
+  title: PT.CH – a private Czech investment and development company
+  description: PT.CH manages development projects for investors and for itself, invests in housing and industrial sites, brokers industrial real estate and represents tenants.
 hero:
   eyebrow: PT.CH
   title: A family investment and development company
   lead: We manage development projects for investors and for ourselves. We invest in housing and industrial sites and help companies find the right space for their operations.
   primaryCta: Arrange a meeting
-  secondaryCta: Project in Olomouc
-  image:
-    src: ""
-    alt: Project site in Pavlovičky, Olomouc
+  secondaryCta: Our services
+  illustrationAlt: Illustration – map of the Czech Republic connecting Prague and Olomouc, building volumes and growing investment
 services:
-  eyebrow: What we do
-  title: Our services
+  eyebrow: Services
+  title: What we do
   items:
-    - title: Development management
-      text: We represent investors in preparing and managing their projects. We coordinate designers, negotiations with municipalities and the decisions on budget and schedule.
+    - category: development-management
+      title: Development Management
+      text: We represent investors in the preparation and delivery of development projects. We manage each phase of development and coordinate project teams and negotiations with public authorities, with a focus on budget, schedule and investment objectives.
       link:
         label: Enquire about development management
         emailSubject: Development management
-    - title: Own investments
-      text: We invest in our own residential and industrial projects. We also work with landowners and capital partners on developing sites together.
+    - category: own-investments
+      title: Own Investments
+      text: We invest in our own residential and industrial projects. Together with landowners and capital partners, we develop investment opportunities with long-term value potential.
       link:
         label: Propose a partnership
-        emailSubject: Investment and joint site development
-    - title: Industrial real estate
-      text: We find warehouse and production space for companies. We compare locations, technical specifications and lease terms, and support negotiations with landlords.
+        emailSubject: Investment and joint development
+    - category: brokerage
+      title: Industrial Real Estate Brokerage
+      text: We broker the lease and purchase of warehouse and production properties. We identify suitable locations, assess technical and economic parameters and guide clients through the entire selection process.
       link:
-        label: I am looking for space
-        emailSubject: Looking for warehouse or production space
-project:
-  eyebrow: Project
-  linkLabel: Project details
-founder:
-  eyebrow: Who is behind PT.CH
+        label: I am looking for a property
+        emailSubject: Looking for warehouse or production property
+    - category: tenant-representation
+      title: Tenant Representation & Fit-Out Management
+      text: For companies without their own real estate or procurement team, we negotiate commercial and lease terms with developers. We coordinate technical specifications, tenant improvements and turnkey preparation of the property through to handover.
+      link:
+        label: Enquire about tenant representation
+        emailSubject: Tenant representation and fit-out
+projects:
+  eyebrow: Projects
+  title: What we are working on
+  featuredLinkLabel: Project details
+  allLinkLabel: All projects and references
+about:
+  eyebrow: About
+  title: About PT.CH
+  text: |-
+    I founded PT.CH to bring together experience from international strategy consulting, managing large-scale investments, strategic procurement and real estate development in one independent investment and development company.
+
+    Today, PT.CH draws on this experience, our knowledge of the European real estate market and long-standing business relationships, both in our own investments and in representing our partners on the investor and tenant side.
+
+    We believe that good projects come from bringing together the right people, modern technology and a disciplined approach to capital. Our ambition is to build long-term partnerships and deliver projects that stand the test of time and contribute to the quality of the places where we live.
   name: Tomáš Partsch
-  role: founder
-  bio: Tomáš started his career in strategy consulting at Accenture Strategy in the Benelux. At Rohlik Group he led purchasing and later served as Chief Operating Officer of CTP in the Czech Republic. At PT.CH he combines experience in running companies with preparing real estate projects.
+  role: Founder & CEO
   photo:
     src: ""
-    alt: Tomáš Partsch, founder of PT.CH
+    alt: Tomáš Partsch, founder and CEO of PT.CH
+  careerLabel: Previous roles
+  career:
+    - CTP, Czech Republic – Chief Operating Officer
+    - Rohlik Group – Head of Purchasing
+    - Accenture Strategy, Benelux – strategy consulting
   linkedinLabel: LinkedIn profile
 contact:
   eyebrow: Contact

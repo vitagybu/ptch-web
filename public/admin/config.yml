@@ -2,7 +2,6 @@
 # Every save is a Git commit; the hosting then rebuilds the site in ~1 minute.
 # Fields here must match src/content.config.ts.
 
-
 backend:
   name: github
   repo: vitagybu/ptch-web
@@ -64,26 +63,14 @@ collections:
         label: Úvodní text
         widget: text
       - name: primaryCta
-        label: Hlavní tlačítko
+        label: Hlavní tlačítko (vede na kontakt)
         widget: string
       - name: secondaryCta
-        label: Odkaz na projekt
+        label: Druhé tlačítko (vede na činnosti)
         widget: string
-      - name: image
-        label: Fotografie
-        widget: object
-        fields:
-        - name: src
-          label: Obrázek
-          widget: image
-          required: false
-        - name: alt
-          label: Popis pro nevidomé (alt)
-          widget: string
-        - name: caption
-          label: Popisek pod obrázkem
-          widget: string
-          required: false
+      - name: illustrationAlt
+        label: Popis ilustrace pro nevidomé
+        widget: string
     - name: services
       label: 02 Čemu se věnujeme
       widget: object
@@ -98,6 +85,22 @@ collections:
         label: Činnosti
         widget: list
         fields:
+        - name: category
+          label: Oblast
+          widget: select
+          options:
+          - label: Řízení developerských projektů
+            value: development-management
+          - label: Vlastní investice
+            value: own-investments
+          - label: Zprostředkování průmyslových nemovitostí
+            value: brokerage
+          - label: Zastupování nájemců a řízení fit-outu
+            value: tenant-representation
+        - name: kicker
+          label: Malý popisek nad nadpisem (anglický název)
+          widget: string
+          required: false
         - name: title
           label: Název
           widget: string
@@ -115,32 +118,41 @@ collections:
             label: Předmět e-mailu
             widget: string
             required: false
-    - name: project
-      label: 03 Projekt (texty bloku)
+    - name: projects
+      label: 03 Projekty (texty bloku)
       widget: object
       fields:
       - name: eyebrow
         label: Nadtitulek
         widget: string
-      - name: linkLabel
-        label: Text odkazu na detail
+      - name: title
+        label: Titulek
         widget: string
-    - name: founder
-      label: 04 Zakladatel
+      - name: featuredLinkLabel
+        label: Text odkazu na hlavní projekt
+        widget: string
+      - name: allLinkLabel
+        label: Text odkazu na všechny projekty
+        widget: string
+    - name: about
+      label: 04 O PT.CH a zakladatel
       widget: object
       fields:
       - name: eyebrow
         label: Nadtitulek
         widget: string
+      - name: title
+        label: Titulek
+        widget: string
+      - name: text
+        label: Text (odstavce oddělte prázdným řádkem)
+        widget: text
       - name: name
         label: Jméno
         widget: string
       - name: role
-        label: Role
+        label: Funkce
         widget: string
-      - name: bio
-        label: Profil
-        widget: text
       - name: photo
         label: Portrét
         widget: object
@@ -156,6 +168,16 @@ collections:
           label: Popisek pod obrázkem
           widget: string
           required: false
+      - name: careerLabel
+        label: Nadpis předchozího působení
+        widget: string
+      - name: career
+        label: Předchozí působení
+        widget: list
+        field:
+          name: item
+          label: Pozice
+          widget: string
       - name: linkedinLabel
         label: Text odkazu na LinkedIn
         widget: string
@@ -205,26 +227,14 @@ collections:
         label: Úvodní text
         widget: text
       - name: primaryCta
-        label: Hlavní tlačítko
+        label: Hlavní tlačítko (vede na kontakt)
         widget: string
       - name: secondaryCta
-        label: Odkaz na projekt
+        label: Druhé tlačítko (vede na činnosti)
         widget: string
-      - name: image
-        label: Fotografie
-        widget: object
-        fields:
-        - name: src
-          label: Obrázek
-          widget: image
-          required: false
-        - name: alt
-          label: Popis pro nevidomé (alt)
-          widget: string
-        - name: caption
-          label: Popisek pod obrázkem
-          widget: string
-          required: false
+      - name: illustrationAlt
+        label: Popis ilustrace pro nevidomé
+        widget: string
     - name: services
       label: 02 Čemu se věnujeme
       widget: object
@@ -239,6 +249,22 @@ collections:
         label: Činnosti
         widget: list
         fields:
+        - name: category
+          label: Oblast
+          widget: select
+          options:
+          - label: Řízení developerských projektů
+            value: development-management
+          - label: Vlastní investice
+            value: own-investments
+          - label: Zprostředkování průmyslových nemovitostí
+            value: brokerage
+          - label: Zastupování nájemců a řízení fit-outu
+            value: tenant-representation
+        - name: kicker
+          label: Malý popisek nad nadpisem (anglický název)
+          widget: string
+          required: false
         - name: title
           label: Název
           widget: string
@@ -256,32 +282,41 @@ collections:
             label: Předmět e-mailu
             widget: string
             required: false
-    - name: project
-      label: 03 Projekt (texty bloku)
+    - name: projects
+      label: 03 Projekty (texty bloku)
       widget: object
       fields:
       - name: eyebrow
         label: Nadtitulek
         widget: string
-      - name: linkLabel
-        label: Text odkazu na detail
+      - name: title
+        label: Titulek
         widget: string
-    - name: founder
-      label: 04 Zakladatel
+      - name: featuredLinkLabel
+        label: Text odkazu na hlavní projekt
+        widget: string
+      - name: allLinkLabel
+        label: Text odkazu na všechny projekty
+        widget: string
+    - name: about
+      label: 04 O PT.CH a zakladatel
       widget: object
       fields:
       - name: eyebrow
         label: Nadtitulek
         widget: string
+      - name: title
+        label: Titulek
+        widget: string
+      - name: text
+        label: Text (odstavce oddělte prázdným řádkem)
+        widget: text
       - name: name
         label: Jméno
         widget: string
       - name: role
-        label: Role
+        label: Funkce
         widget: string
-      - name: bio
-        label: Profil
-        widget: text
       - name: photo
         label: Portrét
         widget: object
@@ -297,6 +332,16 @@ collections:
           label: Popisek pod obrázkem
           widget: string
           required: false
+      - name: careerLabel
+        label: Nadpis předchozího působení
+        widget: string
+      - name: career
+        label: Předchozí působení
+        widget: list
+        field:
+          name: item
+          label: Pozice
+          widget: string
       - name: linkedinLabel
         label: Text odkazu na LinkedIn
         widget: string
@@ -322,7 +367,7 @@ collections:
   create: true
   i18n: true
   slug: '{{title}}'
-  summary: '{{title}} – {{phase}}'
+  summary: '{{title}} – {{years}}'
   fields:
   - name: title
     label: Název
@@ -336,34 +381,76 @@ collections:
   - name: order
     label: Pořadí
     widget: number
-    default: 1
     value_type: int
+    default: 10
     i18n: duplicate
-  - name: type
-    label: Typ projektu
+  - name: featured
+    label: Hlavní projekt (zvýraznit)
+    widget: boolean
+    default: false
+    i18n: duplicate
+  - name: hasPage
+    label: Má vlastní stránku
+    widget: boolean
+    default: false
+    i18n: duplicate
+  - name: category
+    label: Naše služby (oblast)
+    widget: select
+    options:
+    - label: Řízení developerských projektů
+      value: development-management
+    - label: Vlastní investice
+      value: own-investments
+    - label: Zprostředkování průmyslových nemovitostí
+      value: brokerage
+    - label: Zastupování nájemců a řízení fit-outu
+      value: tenant-representation
+    i18n: duplicate
+  - name: status
+    label: Stav
+    widget: select
+    options:
+    - label: Probíhající
+      value: current
+    - label: Realizovaný
+      value: completed
+    i18n: duplicate
+  - name: years
+    label: Období
     widget: string
     i18n: true
-  - name: phase
-    label: Fáze
+  - name: client
+    label: Klient
     widget: string
+    required: false
     i18n: true
-    hint: Např. V přípravě, Povolování, Výstavba
   - name: location
     label: Lokalita
     widget: string
     i18n: true
   - name: scale
-    label: Řádová velikost
+    label: Rozsah
     widget: string
+    required: false
     i18n: true
   - name: summary
-    label: Úvodní text
+    label: Popis projektu
     widget: text
     i18n: true
-  - name: heroImage
-    label: Úvodní fotografie
-    widget: object
+  - name: ourRole
+    label: Naše role
+    widget: text
+    required: false
     i18n: true
+  - name: note
+    label: Poznámka (např. zkušenost zakladatele)
+    widget: string
+    required: false
+    i18n: true
+  - name: image
+    label: Hlavní fotografie
+    widget: object
     fields:
     - name: src
       label: Obrázek
@@ -376,47 +463,17 @@ collections:
       label: Popisek pod obrázkem
       widget: string
       required: false
-  - name: currentPhoto
-    label: Fotografie dnešního stavu
-    widget: object
     i18n: true
-    fields:
-    - name: src
-      label: Obrázek
-      widget: image
-      required: false
-    - name: alt
-      label: Popis pro nevidomé (alt)
-      widget: string
-    - name: caption
-      label: Popisek pod obrázkem
-      widget: string
-      required: false
-  - name: map
-    label: Mapa okolí
-    widget: object
+  - name: phase
+    label: Fáze (stránka projektu)
+    widget: string
+    required: false
     i18n: true
-    fields:
-    - name: src
-      label: Obrázek mapy
-      widget: image
-      required: false
-    - name: alt
-      label: Popis pro nevidomé (alt)
-      widget: string
-    - name: caption
-      label: Popisek
-      widget: string
-      required: false
-    - name: attribution
-      label: Zdroj mapy
-      widget: string
-      required: false
   - name: facts
-    label: Základní údaje
+    label: Základní údaje (stránka projektu)
     hint: Zveřejní se jen údaje označené jako ověřené.
     widget: list
-    i18n: true
+    required: false
     fields:
     - name: label
       label: Údaj
@@ -428,56 +485,67 @@ collections:
       label: Ověřeno – zveřejnit
       widget: boolean
       default: false
-  - name: status
-    label: Co právě řešíme
-    widget: object
     i18n: true
-    fields:
-    - name: heading
-      label: Titulek
-      widget: string
-    - name: lastStep
-      label: Poslední potvrzený krok
-      widget: text
-    - name: openQuestion
-      label: Otevřená otázka
-      widget: text
-    - name: updated
-      label: Datum aktualizace
-      widget: datetime
-      time_format: false
-      format: YYYY-MM-DD
   - name: visualizations
-    label: Vizualizace (vždy označené a datované)
-    widget: list
-    i18n: true
+    label: Vizualizace (stránka projektu)
+    widget: object
     required: false
     fields:
-    - name: src
-      label: Obrázek
-      widget: image
-    - name: alt
-      label: Popis pro nevidomé (alt)
-      widget: string
-    - name: caption
-      label: Popisek
+    - name: pendingText
+      label: Text, dokud nejsou vizualizace
       widget: string
       required: false
-    - name: date
-      label: Datum vizualizace
-      widget: datetime
-      time_format: false
-      format: YYYY-MM-DD
+    - name: items
+      label: Vizualizace (vždy s datem)
+      widget: list
+      required: false
+      fields:
+      - name: src
+        label: Obrázek
+        widget: image
+      - name: alt
+        label: Popis pro nevidomé (alt)
+        widget: string
+      - name: caption
+        label: Popisek
+        widget: string
+        required: false
+      - name: date
+        label: Datum vizualizace
+        widget: datetime
+        time_format: false
+        format: YYYY-MM-DD
+    i18n: true
+  - name: partners
+    label: Spolupracujeme (stránka projektu)
+    widget: list
+    required: false
+    fields:
+    - name: role
+      label: Role (např. Architekt)
+      widget: string
+    - name: name
+      label: Název
+      widget: string
+    - name: url
+      label: Web
+      widget: string
+      required: false
+    - name: logo
+      label: Logo
+      widget: image
+      required: false
+    i18n: true
   - name: cta
     label: Výzva na konci stránky
     widget: object
-    i18n: true
+    required: false
     fields:
     - name: title
       label: Otázka
       widget: string
     - name: link
-      label: Odkaz
+      label: Odkaz na e-mail
       widget: object
       fields:
       - name: label
@@ -487,11 +555,11 @@ collections:
         label: Předmět e-mailu
         widget: string
         required: false
+    i18n: true
   - name: seo
     label: Vyhledávače a sdílení
     widget: object
     collapsed: true
-    i18n: true
     fields:
     - name: title
       label: Titulek stránky (záložka prohlížeče)
@@ -503,11 +571,13 @@ collections:
       label: Obrázek pro sdílení (1200 × 630)
       widget: image
       required: false
+    i18n: true
+    required: false
   - name: body
     label: Poznámka nad tlačítkem
     widget: markdown
-    i18n: true
     required: false
+    i18n: true
 - name: pages
   label: Textové stránky
   folder: src/content/pages

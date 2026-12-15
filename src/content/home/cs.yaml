@@ -1,45 +1,69 @@
 seo:
-  title: PT.CH – rodinná investiční a developerská společnost
-  description: PT.CH řídí developerské projekty pro investory i pro sebe, investuje do bydlení a průmyslových areálů a pomáhá firmám najít prostory pro jejich provoz.
+  title: PT.CH – soukromá česká investiční a developerská společnost
+  description: PT.CH řídí developerské projekty pro investory i pro sebe, investuje do bydlení a průmyslových areálů, zprostředkovává průmyslové nemovitosti a zastupuje nájemce.
 hero:
   eyebrow: PT.CH
   title: Rodinná investiční a developerská společnost
   lead: Řídíme developerské projekty pro investory i pro sebe. Investujeme do bydlení a průmyslových areálů a pomáháme firmám najít prostory pro jejich provoz.
   primaryCta: Domluvit schůzku
-  secondaryCta: Projekt v Olomouci
-  image:
-    src: ""
-    alt: Lokalita projektu v olomouckých Pavlovičkách
+  secondaryCta: Naše služby
+  illustrationAlt: Ilustrace – mapa České republiky s propojením Prahy a Olomouce, stavební objemy a rostoucí investice
 services:
   eyebrow: Činnosti
   title: Čemu se věnujeme
   items:
-    - title: Řízení developerských projektů
-      text: Zastupujeme investora při přípravě a řízení projektu. Koordinujeme práci projektantů, jednání s obcemi a přípravu rozhodnutí o rozpočtu a harmonogramu.
+    - category: development-management
+      kicker: Development Management
+      title: Řízení developerských projektů
+      text: Zastupujeme investory při přípravě a realizaci developerských projektů. Řídíme jednotlivé fáze developmentu, koordinujeme projektové týmy a jednání s veřejnou správou s důrazem na dodržení rozpočtu, harmonogramu a investičních cílů.
       link:
         label: Poptat řízení projektu
         emailSubject: Řízení developerského projektu
-    - title: Vlastní investice
-      text: Investujeme do vlastních rezidenčních a průmyslových projektů. S vlastníky pozemků a kapitálovými partnery jednáme také o společném rozvoji území.
+    - category: own-investments
+      kicker: Own Investments
+      title: Vlastní investice
+      text: Investujeme do vlastních rezidenčních a průmyslových projektů. Společně s vlastníky pozemků a kapitálovými partnery rozvíjíme investiční příležitosti s potenciálem dlouhodobého zhodnocení.
       link:
         label: Nabídnout spolupráci
-        emailSubject: Investice a společný rozvoj území
-    - title: Průmyslové nemovitosti
-      text: Pro firmy hledáme skladové a výrobní prostory. Porovnáme lokality, technické parametry i podmínky nájmu a pomůžeme s jednáním s pronajímateli.
+        emailSubject: Investice a společný rozvoj
+    - category: brokerage
+      kicker: Industrial Real Estate Brokerage
+      title: Zprostředkování průmyslových nemovitostí
+      text: Zprostředkováváme pronájem a koupi skladových a výrobních nemovitostí. Vyhledáváme vhodné lokality, posuzujeme technické a ekonomické parametry a provázíme klienty celým procesem výběru nemovitosti.
       link:
-        label: Hledám prostory
-        emailSubject: Hledáme skladové nebo výrobní prostory
-project:
-  eyebrow: Projekt
-  linkLabel: Detail projektu
-founder:
-  eyebrow: Kdo za PT.CH stojí
+        label: Hledám nemovitost
+        emailSubject: Hledáme skladovou nebo výrobní nemovitost
+    - category: tenant-representation
+      kicker: Tenant Representation & Fit-Out Management
+      title: Zastupování nájemců a řízení fit-outu
+      text: Pro společnosti bez vlastního realitního či nákupního týmu zajišťujeme vyjednávání obchodních a nájemních podmínek s developery. Koordinujeme technickou specifikaci, realizaci klientských úprav i přípravu nemovitostí na klíč až po jejich předání k užívání.
+      link:
+        label: Poptat zastoupení
+        emailSubject: Zastoupení nájemce a fit-out
+projects:
+  eyebrow: Projekty
+  title: Na čem pracujeme
+  featuredLinkLabel: Detail projektu
+  allLinkLabel: Všechny projekty a reference
+about:
+  eyebrow: O nás
+  title: O PT.CH
+  text: |-
+    PT.CH jsem založil s cílem propojit zkušenosti z mezinárodního strategického poradenství, řízení rozsáhlých investic, strategického nákupu a nemovitostního developmentu pod jednu nezávislou investiční a developerskou společnost.
+
+    Dnes v PT.CH využíváme tyto zkušenosti, znalost evropského realitního trhu a dlouhodobě budované obchodní vztahy při realizaci vlastních investic i zastupování našich partnerů na straně investorů a nájemců.
+
+    Věříme, že kvalitní projekty vznikají spojením správných lidí, moderních technologií a disciplinovaného přístupu ke kapitálu. Naší ambicí je vytvářet dlouhodobá partnerství a realizovat projekty, které obstojí v čase a přispívají ke kvalitě prostředí, ve kterém žijeme.
   name: Tomáš Partsch
-  role: zakladatel
-  bio: Tomáš začínal ve strategickém poradenství v Accenture Strategy v Beneluxu. V Rohlik Group vedl nákup a následně působil jako provozní ředitel CTP v České republice. V PT.CH propojuje zkušenosti s řízením firem a přípravou nemovitostních projektů.
+  role: Zakladatel & CEO
   photo:
     src: ""
-    alt: Tomáš Partsch, zakladatel PT.CH
+    alt: Tomáš Partsch, zakladatel a CEO PT.CH
+  careerLabel: Předchozí působení
+  career:
+    - CTP, Česká republika – provozní ředitel
+    - Rohlik Group – vedení nákupu
+    - Accenture Strategy, Benelux – strategické poradenství
   linkedinLabel: Profil na LinkedIn
 contact:
   eyebrow: Kontakt

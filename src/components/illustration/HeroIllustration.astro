@@ -1,0 +1,97 @@
+---
+/**
+ * Brand illustration for the ink-blue band under the intro.
+ * Themes from the brief: Czech Republic, investment, construction, partnership.
+ * Drawn with straight lines only, in tints of the ink blue (no gradients, no shadows).
+ */
+import { CZ_PATH, CZ_SIZE, CITIES } from './czechia';
+
+interface Props { label: string; cities: { praha: string; olomouc: string } }
+const { label, cities } = Astro.props;
+
+const W = 1600, H = 720;
+const mx = (W - CZ_SIZE.w) / 2 + 40, my = (H - CZ_SIZE.h) / 2;
+const P = { x: mx + CITIES.praha.x, y: my + CITIES.praha.y };
+const O = { x: mx + CITIES.olomouc.x, y: my + CITIES.olomouc.y };
+
+// Construction grid (architectural module of 40 units)
+const step = 40;
+const vLines = Array.from({ length: W / step + 1 }, (_, i) => i * step);
+const hLines = Array.from({ length: H / step + 1 }, (_, i) => i * step);
+
+// Isometric wireframe volume: x,y = front-bottom corner, w,d,h in units
+const iso = (x: number, y: number, w: number, d: number, h: number) => {
+  const dx = d * 0.87, dy = d * 0.5;
+  const a = [x, y], b = [x + w, y], c = [x + w + dx, y - dy], e = [x + dx, y - dy];
+  const up = (p: number[]) => [p[0], p[1] - h];
+  const pts = (...ps: number[][]) => ps.map((p) => p.join(',')).join(' ');
+  return {
+    front: pts(a, b, up(b), up(a)),
+    side: pts(b, c, up(c), up(b)),
+    top: pts(up(a), up(b), up(c), up(e)),
+  };
+};
+// Industrial hall near Prague, residential blocks near Olomouc
+const hall = iso(P.x - 150, P.y + 120, 120, 70, 34);
+const res1 = iso(O.x + 40, O.y + 110, 46, 40, 96);
+const res2 = iso(O.x + 106, O.y + 96, 46, 40, 70);
+const res3 = iso(O.x - 24, O.y + 150, 46, 40, 58);
+
+// Ascending investment line along the bottom-right
+const bars = [40, 56, 50, 72, 88, 84, 108, 128];
+---
+<svg class="ill" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={label} preserveAspectRatio="xMidYMid slice">
+  <g class="grid" aria-hidden="true">
+    {vLines.map((x) => <line x1={x} y1="0" x2={x} y2={H} />)}
+    {hLines.map((y) => <line x1="0" y1={y} x2={W} y2={y} />)}
+  </g>
+
+  <path class="cz" d={CZ_PATH} transform={`translate(${mx} ${my})`} />
+
+  <!-- Partnership: connection Prague – Olomouc -->
+  <line class="link" x1={P.x} y1={P.y} x2={O.x} y2={O.y} />
+
+  <!-- Construction volumes -->
+  {[hall, res1, res2, res3].map((v) => (
+    <g class="vol">
+      <polygon points={v.side} class="vol__side" />
+      <polygon points={v.front} class="vol__front" />
+      <polygon points={v.top} class="vol__top" />
+    </g>
+  ))}
+
+  <!-- Cities -->
+  <g class="city">
+    <circle cx={P.x} cy={P.y} r="7" />
+    <text x={P.x + 18} y={P.y - 14}>{cities.praha}</text>
+  </g>
+  <g class="city">
+    <circle cx={O.x} cy={O.y} r="7" />
+    <text x={O.x + 18} y={O.y - 14}>{cities.olomouc}</text>
+  </g>
+
+  <!-- Investment: long-term growth -->
+  <g class="bars" transform={`translate(${W - 380} ${H - 60})`}>
+    {bars.map((h, i) => <rect x={i * 40} y={-h} width="18" height={h} />)}
+    <line x1="-20" y1="0" x2="320" y2="0" />
+  </g>
+</svg>
+
+<style>
+  .ill { display: block; width: 100%; height: auto; min-height: 16rem; max-height: 34rem; }
+  .grid line { stroke: #1d3559; stroke-width: 1; }
+  .cz { fill: #172f55; stroke: #9fb0c8; stroke-width: 1.5; stroke-linejoin: round; }
+  .link { stroke: #ffffff; stroke-width: 1.25; stroke-dasharray: 6 8; }
+  .vol polygon { stroke: #9fb0c8; stroke-width: 1.25; stroke-linejoin: round; }
+  .vol__front { fill: #13294b; }
+  .vol__side { fill: #1d3559; }
+  .vol__top { fill: #2a4469; }
+  .city circle { fill: #ffffff; }
+  .city text {
+    fill: #ffffff; font: 500 15px var(--sans);
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .bars rect { fill: none; stroke: #9fb0c8; stroke-width: 1.25; }
+  .bars rect:last-of-type { fill: #9fb0c8; }
+  .bars line { stroke: #9fb0c8; stroke-width: 1.25; }
+</style>

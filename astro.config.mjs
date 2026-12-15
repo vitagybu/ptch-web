@@ -12,9 +12,6 @@ export default defineConfig({
   build: { format: 'directory' },
   integrations: [
     sitemap({
-      // The projects overview is linked only once there are 2+ projects.
-      // Remove '/projekty/' and '/en/projects/' from this list at that point.
-      filter: (page) => !['/projekty/', '/en/projects/'].some((p) => page.endsWith(p)),
       i18n: { defaultLocale: 'cs', locales: { cs: 'cs-CZ', en: 'en-GB' } },
     }),
   ],

@@ -33,3 +33,12 @@ export async function getPage(lang: Lang, slug: string) {
 /** Facts shown on the site: only those marked as verified. */
 export const publishedFacts = <T extends { verified: boolean }>(facts: T[]) =>
   facts.filter((f) => f.verified);
+
+/** Splits a text field into paragraphs at empty lines. */
+export const paragraphs = (text: string) =>
+  text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+
+/** Projects that have their own detail page. */
+export async function getProjectPages(lang: Lang) {
+  return (await getProjects(lang)).filter((p) => p.data.hasPage);
+}

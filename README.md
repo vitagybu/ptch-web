@@ -48,14 +48,18 @@ public/
 
 ## Rules baked into the code (from the brief)
 
-- **Navigation**: “Projekt” links straight to the only published project. When a second project is published,
-  it automatically becomes “Projekty” and links to the overview (`src/components/Header.astro`).
-  Then remove the overview paths from the sitemap filter in `astro.config.mjs`.
+- **Projects**: each project is one Markdown file per language. `featured: true` highlights it on the home
+  page and the Projects page; `hasPage: true` gives it its own detail page (currently only Olomouc).
+  The rest are listed as references with period, client, location, scale and service.
+  “Projekty” in the navigation leads to the overview (`src/views/ProjectsPage.astro`).
+- **Illustration** under the intro (`src/components/illustration/`) is a line drawing of Czechia
+  (OpenStreetMap outline) in ink-blue tints: Prague–Olomouc connection, building volumes, growth bars.
 - **Facts** on a project page are published only when marked `verified: true` (brief: verify homes, area,
   access before publishing).
-- **Visualisations** are always rendered with the label “Vizualizace” and their date.
+- **Visualisations** are always rendered with the label “Vizualizace” and their date; until there are any, the
+  `pendingText` box (“Vizualizace v přípravě”) is shown.
 - **Placeholders**: any value containing `DOPLNIT` triggers a build warning. An empty image `src` renders a
-  neutral placeholder; the “last confirmed step” is hidden while it contains `DOPLNIT`.
+  neutral placeholder.
 - **Brand**: no gradients, shadows, rounded corners or pills. Crimson only for the logo dot and link arrows on
   white. Contrast pairs are documented in `global.css` and meet WCAG AA.
 - **Contact**: no form in v1; service links open e-mail with a pre-filled subject.

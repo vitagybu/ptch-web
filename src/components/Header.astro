@@ -12,15 +12,9 @@ const { lang, alternates } = Astro.props;
 const l = t(lang);
 const home = routes.home[lang];
 
-// "Projekt" leads straight to the only public project. As soon as a second
-// project is published, the item becomes "Projekty" with an overview page.
+// "Projekty" leads to the overview of current and completed projects.
 const projects = await getProjects(lang);
-const projectItem =
-  projects.length > 1
-    ? { label: l.navProjects, href: routes.projects[lang] }
-    : projects.length === 1
-      ? { label: l.navProject, href: routes.project(projects[0].slug)[lang] }
-      : null;
+const projectItem = projects.length ? { label: l.navProjects, href: routes.projects[lang] } : null;
 
 const items = [
   { label: l.navAbout, href: `${home}#${anchors.about}` },
@@ -45,7 +39,7 @@ const current = Astro.url.pathname;
       <ul class="header__list">
         {items.map((item) => (
           <li>
-            <a href={item.href} aria-current={item.href === current ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={current.startsWith(item.href) && item.href !== home ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
       </ul>

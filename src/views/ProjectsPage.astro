@@ -1,8 +1,9 @@
 ---
-// Overview of projects. Linked from the navigation only once two or more
-// projects are published (see components/Header.astro).
+// Overview of current and completed projects: the highlighted project on top,
+// then all other projects and references with their key facts.
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
+import ProjectEntry from '@/components/ProjectEntry.astro';
 import { t, routes, type Lang } from '@/i18n/ui';
 import { getProjects } from '@/lib/content';
 
@@ -10,31 +11,63 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const l = t(lang);
 const projects = await getProjects(lang);
+const featured = projects.filter((p) => p.data.featured);
+const rest = projects.filter((p) => !p.data.featured);
+const groups = [
+  { title: l.statusCurrent, items: rest.filter((p) => p.data.status === 'current') },
+  { title: l.statusCompleted, items: rest.filter((p) => p.data.status === 'completed') },
+].filter((g) => g.items.length > 0);
 ---
-<Base lang={lang} title={`${l.projectsTitle} | PT.CH`} description={l.projectsTitle} alternates={routes.projects} noindex={projects.length < 2}>
-  <section class="section">
+<Base lang={lang} title={`${l.projectsTitle} | PT.CH`} description={l.projectsLead} alternates={routes.projects}>
+  <section class="intro">
     <div class="wrap">
+      <span class="label">PT.CH</span>
       <h1>{l.projectsTitle}</h1>
-      <ul class="list">
-        {projects.map((p) => (
-          <li>
-            <a href={routes.project(p.slug)[lang]}>
-              <Photo src={p.data.heroImage.src || p.data.map.src} alt="" lang={lang} ratio="16 / 9" />
-              <span class="label">{p.data.type} · {p.data.phase}</span>
-              <h2>{p.data.title}</h2>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <p class="lead intro__lead">{l.projectsLead}</p>
     </div>
   </section>
+
+  {featured.map((p) => (
+    <section class="wrap featured" aria-label={l.featured}>
+      <a class="card" href={p.data.hasPage ? routes.project(p.slug)[lang] : undefined}>
+        <Photo src={p.data.image.src} alt={p.data.image.alt} lang={lang} ratio="16 / 9" />
+        <div class="card__text">
+          <span class="label">{l.featured} · {p.data.phase}</span>
+          <h2 class="card__title">{p.data.title}</h2>
+          <p>{p.data.summary}</p>
+          <span class="arrow-link">{p.data.location} · {p.data.scale}</span>
+        </div>
+      </a>
+    </section>
+  ))}
+
+  {groups.map((g) => (
+    <section class="section group" aria-labelledby={`g-${g.title}`}>
+      <div class="wrap">
+        <h2 id={`g-${g.title}`} class="group__title">{g.title}</h2>
+        {g.items.map((p) => <ProjectEntry lang={lang} project={p} />)}
+      </div>
+    </section>
+  ))}
 </Base>
 
 <style>
-  h1 { font-size: var(--fs-h2); }
-  .list { list-style: none; padding: 0; margin: 3rem 0 0; display: grid; gap: 3rem; grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr)); }
-  .list a { text-decoration: none; display: grid; gap: 1rem; }
-  .list .label { margin: 0.5rem 0 0; }
-  .list h2 { font-size: var(--fs-h3); }
-  .list a:hover h2 { text-decoration: underline; text-decoration-thickness: 1px; }
+  .intro { padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 5vw, 4rem); }
+  .intro__lead { margin-top: 1.5rem; max-width: 40rem; }
+
+  .card {
+    display: grid; text-decoration: none; color: inherit;
+    border: 1px solid var(--line);
+  }
+  @media (min-width: 60rem) { .card { grid-template-columns: 7fr 5fr; } }
+  .card > :global(.photo) { height: 100%; }
+  @media (min-width: 60rem) { .card > :global(.photo) { aspect-ratio: auto !important; min-height: 26rem; } }
+  .card__text { padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
+  .card__text .label { margin: 0; }
+  .card__title { font-size: var(--fs-h2); }
+  .card:hover .card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+
+  .group { padding-top: clamp(3.5rem, 7vw, 6rem); }
+  .group + .group { padding-top: 0; }
+  .group__title { font-size: var(--fs-h3); margin-bottom: 1.5rem; }
 </style>

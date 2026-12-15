@@ -38,10 +38,12 @@ Doporučuji vytvořit účty na firemní e-mail, ideálně sdílený typu `web@�
 
 | Co | Kde v administraci |
 |---|---|
-| Fáze projektu, „Co právě řešíme“, datum aktualizace | Projekty → Olomouc–Pavlovičky |
-| Zveřejnit ověřený údaj (počet bytů, výměra) | Projekty → Základní údaje → zaškrtnout „Ověřeno – zveřejnit“ |
-| Fotografie (portrét, lokalita) | u příslušného pole „Obrázek“ → nahrát. Fotky se samy zmenší a převedou do WebP. |
-| Vizualizace | Projekty → Vizualizace → přidat obrázek a **datum** (web ji vždy označí jako vizualizaci) |
+| Fáze, rozsah a údaje projektu Olomouc | Projekty → Olomouc – Rezidenční projekt |
+| Zveřejnit / skrýt údaj | Projekty → Základní údaje → „Ověřeno – zveřejnit“ |
+| Fotografie (portrét, Olomouc) | u příslušného pole „Obrázek“ → nahrát. Fotky se samy zmenší a převedou do WebP. |
+| Vizualizace | Projekty → Olomouc → Vizualizace → přidat obrázek a **datum** (do té doby se zobrazí „v přípravě“) |
+| Logo architekta | Projekty → Olomouc → Spolupracujeme → Logo |
+| Nová reference | Projekty → New → vyplnit období, klienta, lokalitu, oblast služeb, stav |
 | Texty hlavní stránky | Hlavní stránka – česky / anglicky |
 | Telefon, e-mail, LinkedIn, IČO, sídlo | Kontakty a firemní údaje |
 | Skrýt projekt | Projekty → „Skrýt na webu (koncept)“ |
@@ -51,17 +53,16 @@ Uložení (**Save**) = zveřejnění, web se aktualizuje asi do 1–2 minut. Ka�
 
 Popis obrázku („alt“) vyplňujte vždy – čte ho software pro nevidomé a vyhledávače.
 
-## 4. Druhý projekt
+## 4. Další projekt s vlastní stránkou
 
-V administraci *Projekty → New*. Jakmile budou zveřejněné dva projekty, položka „Projekt“ v menu se sama
-změní na „Projekty“ s přehledem. Vývojář pak jen povolí přehled v mapě webu (1 řádek, popsáno v README).
+V administraci *Projekty → New* a zaškrtnout „Má vlastní stránku“. Zvýraznění na hlavní stránce řídí
+„Hlavní projekt“ (zvýrazněný by měl být vždy jen jeden).
 
 ## 5. Před spuštěním (kontrolní seznam z briefu)
 
-- [ ] Telefon, e-mail, firemní údaje (obchodní firma, IČO, sídlo, spisová značka) – vše s „DOPLNIT“
-- [ ] Portrét, fotografie lokality (úvod, projekt, dnešní stav)
-- [ ] Poslední potvrzený krok projektu
-- [ ] Ověřit dopravní napojení, počet bytů a výměru → teprve pak zaškrtnout „Ověřeno“
+- [ ] Firemní údaje (obchodní firma, IČO, sídlo, spisová značka) – vše s „DOPLNIT“
+- [ ] Portrét a fotografie Olomouce (park s dominantou města)
+- [ ] Logo a adresa webu architekta (Artera) – ověřit odkaz artera.cz
 - [ ] Odkaz na LinkedIn
 - [ ] Právní kontrola textu Ochrana osobních údajů
 - [ ] Kontrola anglických textů rodilým mluvčím (pracovní překlad)
