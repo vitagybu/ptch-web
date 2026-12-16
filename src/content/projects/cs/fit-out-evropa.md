@@ -1,5 +1,5 @@
 ---
-title: Fit-out pěti lokalit e‑commerce společnosti
+title: Nové provozy pro e‑commerce společnost v pěti zemích
 order: 4
 category: tenant-representation
 status: completed
@@ -7,7 +7,7 @@ years: 2022–2025
 client: E-commerce společnost
 location: Česko, Německo, Rakousko, Maďarsko, Rumunsko
 scale: Celkem přes 100 000 m²
-summary: Vyjednání nájemních podmínek a řízení fit-outu pro pět lokalit e-commerce společnosti napříč Evropou.
-ourRole: Vyjednávání s developery, koordinace technické specifikace a řízení klientských úprav až po předání.
+summary: Vyhledání vhodných nemovitostí v pěti lokalitách napříč Evropou, vyjednání nájemních smluv a řízení fit-outu až po zahájení provozu.
+ourRole: Vyhledání a výběr nemovitosti v dané lokalitě, vyjednání nájemní smlouvy, řízení a koordinace fit-outu až po předání.
 note: Zkušenost zakladatele před založením PT.CH
 ---
