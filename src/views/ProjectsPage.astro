@@ -3,6 +3,7 @@
 // then all other projects and references with their key facts.
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
+import PhotoSlides from '@/components/PhotoSlides.astro';
 import ProjectEntry from '@/components/ProjectEntry.astro';
 import { t, routes, type Lang } from '@/i18n/ui';
 import { getProjects } from '@/lib/content';
@@ -30,7 +31,7 @@ const groups = [
   {featured.map((p) => (
     <section class="wrap featured" aria-label={l.featured}>
       <a class="card" href={p.data.hasPage ? routes.project(p.slug)[lang] : undefined}>
-        <Photo src={p.data.image.src} alt={p.data.image.alt} lang={lang} ratio="16 / 9" />
+        <PhotoSlides images={[p.data.image, ...p.data.gallery]} lang={lang} ratio="16 / 9" />
         <div class="card__text">
           <span class="label">{l.featured} · {p.data.phase}</span>
           <h2 class="card__title">{p.data.title}</h2>

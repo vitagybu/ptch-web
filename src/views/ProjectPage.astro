@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
+import PhotoSlides from '@/components/PhotoSlides.astro';
 import { t, routes, categories, formatDate, mailto, type Lang } from '@/i18n/ui';
 import { getSettings, getProjects, publishedFacts } from '@/lib/content';
 
@@ -49,7 +50,7 @@ const viz = p.visualizations;
 
   <!-- 02 Photo of the city and visualisations -->
   <figure class="hero-photo">
-    <Photo src={p.image.src} alt={p.image.alt} lang={lang} ratio="21 / 9" eager />
+    <PhotoSlides images={[p.image, ...p.gallery]} lang={lang} ratio="21 / 9" eager />
     {p.image.caption && <figcaption class="wrap">{p.image.caption}</figcaption>}
   </figure>
 

@@ -12,9 +12,16 @@ location: Olomouc
 scale: Přibližně 150 bytů
 summary: V Olomouci momentálně připravujeme projekt pro přibližně 150 bytů. V této fázi připravujeme projekt a plánujeme výstavbu v letech 2028–2030.
 image:
-  src: ""
-  alt: Olomouc – park s dominantou města
+  src: /uploads/olomouc-horni-namesti-letecky.webp
+  alt: Horní náměstí v Olomouci z ptačí perspektivy
   caption: Olomouc
+gallery:
+  - src: /uploads/olomouc-barevna-ulice.webp
+    alt: Barevné domy v ulici olomouckého centra
+  - src: /uploads/olomouc-sloup-noc.webp
+    alt: Sloup Nejsvětější Trojice v noci
+  - src: /uploads/olomouc-ulice-tramvaj.webp
+    alt: Olomoucká ulice s věží katedrály
 phase: V přípravě
 facts:
   - label: Lokalita

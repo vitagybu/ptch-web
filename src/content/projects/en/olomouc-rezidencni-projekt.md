@@ -12,9 +12,16 @@ location: Olomouc
 scale: Approx. 150 apartments
 summary: In Olomouc we are currently preparing a project of approximately 150 apartments. At this stage we are preparing the project, with construction planned for 2028–2030.
 image:
-  src: ""
-  alt: Olomouc – park with a view of the city's landmark
+  src: /uploads/olomouc-horni-namesti-letecky.webp
+  alt: Aerial view of the Upper Square in Olomouc
   caption: Olomouc
+gallery:
+  - src: /uploads/olomouc-barevna-ulice.webp
+    alt: Colourful houses in a street in central Olomouc
+  - src: /uploads/olomouc-sloup-noc.webp
+    alt: The Holy Trinity Column at night
+  - src: /uploads/olomouc-ulice-tramvaj.webp
+    alt: Olomouc street with the cathedral spire
 phase: In preparation
 facts:
   - label: Location

@@ -516,6 +516,20 @@ collections:
       widget: string
       required: false
     i18n: true
+  - name: gallery
+    label: Další fotografie (střídají se s hlavní)
+    hint: Na hlavní stránce i na stránce projektu se fotografie plynule střídají každých 6 s.
+    widget: list
+    required: false
+    i18n: true
+    fields:
+    - name: src
+      label: Obrázek
+      widget: image
+    - name: alt
+      label: Popis pro nevidomé (alt)
+      widget: string
+      required: false
   - name: phase
     label: Fáze (stránka projektu)
     widget: string

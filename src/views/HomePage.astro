@@ -1,6 +1,7 @@
 ---
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
+import PhotoSlides from '@/components/PhotoSlides.astro';
 import ProjectEntry from '@/components/ProjectEntry.astro';
 import HeroBackdrop from '@/components/hero/HeroBackdrop.astro';
 import { t, routes, anchors, tel, mailto, type Lang } from '@/i18n/ui';
@@ -77,7 +78,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       {featured && (
         <div class="featured on-dark">
           <div class="featured__media">
-            <Photo src={featured.data.image.src} alt={featured.data.image.alt} lang={lang} ratio="4 / 3" />
+            <PhotoSlides images={[featured.data.image, ...featured.data.gallery]} lang={lang} ratio="4 / 3" />
           </div>
           <div class="featured__text">
             <span class="label">{l.featured} · {featured.data.phase}</span>

@@ -1,0 +1,58 @@
+---
+/**
+ * One photo, or several cross-fading every 6 s (main project photo + gallery).
+ * The wrapper carries the `photo` class, so page styles that size `.photo`
+ * apply to the whole slideshow. Reduced motion shows the first photo only.
+ */
+import Photo from './Photo.astro';
+import type { Lang } from '@/i18n/ui';
+
+interface Props {
+  images: { src: string; alt: string }[];
+  lang: Lang;
+  ratio?: string;
+  eager?: boolean;
+}
+const { lang, ratio = '4 / 3', eager = false } = Astro.props;
+const images = Astro.props.images.filter((i) => i.src);
+const first = Astro.props.images[0] ?? { src: '', alt: '' };
+---
+{images.length < 2 ? (
+  <Photo src={images[0]?.src ?? ''} alt={images[0]?.alt ?? first.alt} lang={lang} ratio={ratio} eager={eager} />
+) : (
+  <div class="photo slides" style={`aspect-ratio:${ratio}`} data-slides>
+    {images.map((img, i) => (
+      <img
+        class:list={['slides__img', { 'is-active': i === 0 }]}
+        src={img.src}
+        alt={i === 0 ? img.alt : ''}
+        loading={i === 0 && eager ? 'eager' : 'lazy'}
+        decoding="async"
+      />
+    ))}
+  </div>
+)}
+
+<script>
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLElement>('[data-slides]').forEach((root) => {
+      const imgs = root.querySelectorAll<HTMLImageElement>('.slides__img');
+      let i = 0;
+      setInterval(() => {
+        if (document.hidden) return;
+        imgs[i].classList.remove('is-active');
+        i = (i + 1) % imgs.length;
+        imgs[i].classList.add('is-active');
+      }, 6000);
+    });
+  }
+</script>
+
+<style>
+  .slides { position: relative; width: 100%; overflow: hidden; background: var(--photo-bg); }
+  .slides__img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    opacity: 0; transition: opacity 1.4s ease;
+  }
+  .slides__img.is-active { opacity: 1; }
+</style>
