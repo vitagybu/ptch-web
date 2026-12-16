@@ -12,15 +12,17 @@ interface Props {
   lang: Lang;
   ratio?: string;
   eager?: boolean;
+  /** Cover the photos with ink blue; they show through at 10 %. */
+  tint?: boolean;
 }
-const { lang, ratio = '4 / 3', eager = false } = Astro.props;
+const { lang, ratio = '4 / 3', eager = false, tint = false } = Astro.props;
 const images = Astro.props.images.filter((i) => i.src);
 const first = Astro.props.images[0] ?? { src: '', alt: '' };
 ---
-{images.length < 2 ? (
+{images.length === 0 || (images.length === 1 && !tint) ? (
   <Photo src={images[0]?.src ?? ''} alt={images[0]?.alt ?? first.alt} lang={lang} ratio={ratio} eager={eager} />
 ) : (
-  <div class="photo slides" style={`aspect-ratio:${ratio}`} data-slides>
+  <div class:list={['photo', 'slides', { 'slides--tint': tint }]} style={`aspect-ratio:${ratio}`} data-slides>
     {images.map((img, i) => (
       <img
         class:list={['slides__img', { 'is-active': i === 0 }]}
@@ -37,6 +39,7 @@ const first = Astro.props.images[0] ?? { src: '', alt: '' };
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll<HTMLElement>('[data-slides]').forEach((root) => {
       const imgs = root.querySelectorAll<HTMLImageElement>('.slides__img');
+      if (imgs.length < 2) return;
       let i = 0;
       setInterval(() => {
         if (document.hidden) return;
@@ -55,4 +58,6 @@ const first = Astro.props.images[0] ?? { src: '', alt: '' };
     opacity: 0; transition: opacity 1.4s ease;
   }
   .slides__img.is-active { opacity: 1; }
+  .slides--tint { background: var(--ink); }
+  .slides--tint .slides__img.is-active { opacity: 0.1; }
 </style>

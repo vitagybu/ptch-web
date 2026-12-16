@@ -78,7 +78,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
       {featured && (
         <div class="featured on-dark">
           <div class="featured__media">
-            <PhotoSlides images={[featured.data.image, ...featured.data.gallery]} lang={lang} ratio="4 / 3" />
+            <PhotoSlides images={[featured.data.image, ...featured.data.gallery]} lang={lang} ratio="4 / 3" tint />
           </div>
           <div class="featured__text">
             <span class="label">{l.featured} · {featured.data.phase}</span>
