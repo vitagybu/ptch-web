@@ -59,13 +59,10 @@ const Tag = href ? 'a' : 'div';
   .card { min-width: 0; }
   .card__inner {
     display: flex; flex-direction: column; height: 100%;
-    border: 1px solid var(--line); background: var(--white);
     color: inherit; text-decoration: none;
-    transition: border-color 0.15s;
   }
   a.card__inner:active { opacity: 0.92; }
   @media (hover: hover) and (pointer: fine) {
-    a.card__inner:hover { border-color: #a9b3c2; }
     a.card__inner:hover .card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
     a.card__inner:hover .card__more::after { transform: translateX(0.25rem); }
   }
@@ -78,31 +75,29 @@ const Tag = href ? 'a' : 'div';
     padding: 1.125rem 1.25rem;
   }
   .card__media--photo, .card__media--ink { background: var(--ink); color: var(--white); }
-  .card__media--stone { background: var(--stone); color: var(--ink); border-bottom: 1px solid var(--line); }
+  .card__media--stone { background: var(--stone); color: var(--ink); }
   .card__photo {
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover; opacity: 0.1;
   }
   .card__top, .card__plate { position: relative; }
   .card__top { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-  .card__stage {
-    font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase;
-    border: 1px solid currentColor; padding: 0.25rem 0.5625rem;
+  .card__stage { font-size: 0.875rem; font-weight: 500; }
+  .card__stage::before {
+    content: ''; display: inline-block; width: 0.5rem; height: 0.5rem; margin-right: 0.5rem;
+    background: var(--crimson); vertical-align: 0.05em;
   }
   .card__count { font-size: 0.75rem; letter-spacing: 0.04em; opacity: 0.8; }
   .card__plate { max-width: 85%; }
   .card__figure {
-    font-family: var(--serif); font-weight: 300; line-height: 1.1; letter-spacing: -0.01em;
+    font-family: var(--serif); font-weight: 500; line-height: 1.1; letter-spacing: -0.01em;
     font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); margin: 0 0 0.375rem;
     font-variant-numeric: tabular-nums;
   }
-  .card__sub {
-    font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; margin: 0;
-    color: var(--muted-on-ink);
-  }
+  .card__sub { font-size: 0.875rem; margin: 0; color: var(--muted-on-ink); }
   .card__media--stone .card__sub { color: var(--muted); }
 
-  .card__body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 1.5rem 1.375rem; min-width: 0; }
+  .card__body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem 0 0.5rem; min-width: 0; }
   .card__title { font-size: clamp(1.375rem, 1.25rem + 0.4vw, 1.5rem); line-height: 1.22; margin-bottom: 0.75rem; }
   .card__summary { font-size: 0.9375rem; line-height: 1.6; color: var(--graphite); margin: 0 0 1.25rem; }
   .card__facts {
@@ -111,8 +106,7 @@ const Tag = href ? 'a' : 'div';
   }
   .card__facts div { min-width: 0; }
   .card__facts dt {
-    font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
-    margin-bottom: 0.125rem;
+    font-size: 0.8125rem; color: var(--muted); margin-bottom: 0.125rem;
   }
   .card__facts dd { margin: 0; font-size: 0.9375rem; font-weight: 500; color: var(--graphite); overflow-wrap: break-word; font-variant-numeric: tabular-nums; }
   .card__note { font-size: 0.8125rem; color: var(--muted); margin: 0.875rem 0 0; }

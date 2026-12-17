@@ -216,7 +216,7 @@ const { hero, services, about, contact } = home;
   }
   .hero__lead { max-width: 34rem; margin: clamp(1.5rem, 3vw, 2rem) 0 0; }
   .hero__title { font-size: clamp(2.375rem, 1.5rem + 2.8vw, 4rem); max-width: 18ch; }
-  @media (min-width: 64rem) { .hero__lead { max-width: 32rem; } .hero__title { max-width: 20ch; } }
+  @media (min-width: 64rem) { .hero__lead { max-width: 32rem; } .hero__title { max-width: 24ch; } }
   .hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
   .btn--ghost { background: transparent; color: var(--white); border-color: rgba(255, 255, 255, 0.5); }
   @media (hover: hover) and (pointer: fine) {
@@ -224,7 +224,7 @@ const { hero, services, about, contact } = home;
   }
 
   /* Projects */
-  .projects__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .projects__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3.5rem 2rem; }
   .projects__foot { margin-top: 2rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
   .projects__foot .arrow-link { margin-left: auto; }
   .projects__swipe { display: none; font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -264,7 +264,7 @@ const { hero, services, about, contact } = home;
   .about__copy { margin-top: 2rem; max-width: 40rem; }
   .about__copy p:not(.lead) { color: var(--graphite); }
   .about__sign { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
-  .about__name { font-family: var(--serif); font-weight: 300; font-size: 1.5rem; color: var(--ink); margin: 0; }
+  .about__name { font-family: var(--serif); font-weight: 500; font-size: 1.5rem; color: var(--ink); margin: 0; }
   .about__role { color: var(--muted); margin: 0.25rem 0 1.25rem; }
   .about__contact { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
   .about__contact a:not(.arrow-link) { color: var(--ink); font-weight: 500; }
@@ -290,7 +290,7 @@ const { hero, services, about, contact } = home;
   }
   .partners__logo { display: flex; align-items: center; flex: 1; }
   .partners__logo img { max-height: 3.5rem; max-width: 12rem; width: auto; height: auto; object-fit: contain; }
-  .partners__name { font-family: var(--serif); font-weight: 300; font-size: 1.75rem; line-height: 1.15; color: var(--ink); }
+  .partners__name { font-family: var(--serif); font-weight: 500; font-size: 1.75rem; line-height: 1.15; color: var(--ink); }
   .partners__role { font-size: 0.875rem; color: var(--muted); }
   a.partners__link .partners__role::after { content: ' →'; color: var(--muted); }
 

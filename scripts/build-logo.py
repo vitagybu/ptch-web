@@ -1,18 +1,18 @@
-"""Generates the Partsch logotype from Source Serif 4 Semibold outlines:
+"""Generates the Partsch logotype from Inter Semibold outlines (the typeface of the whole site, as in the original PT·CH logotype):
   public/logo.svg       "Partsch." in ink blue, the full stop in crimson
   public/logo-white.svg the same in white (full stop stays crimson), for dark backgrounds
-  public/favicon.svg    serif "P." (Semibold) in white on an ink-blue square
+  public/favicon.svg    "P." (Inter Semibold) in white on an ink-blue square
 Re-run only if the logotype changes: python3 scripts/build-logo.py (needs: pip install fonttools brotli).
 The text is converted to outlines, so the logo looks the same without the font installed."""
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 
-f = TTFont('node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2')
+f = TTFont('node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2')
 gs = f.getGlyphSet(); cmap = f.getBestCmap(); hm = f['hmtx']
 INK, CRIMSON, WHITE = '#13294B', '#B3202E', '#FFFFFF'
 UPM = f['head'].unitsPerEm
-TRACK = -0.008 * UPM  # slight tightening, as in the headings on the site
+TRACK = -0.02 * UPM  # slight tightening, as in the headings on the site
 
 
 def glyph(ch):
@@ -52,7 +52,7 @@ open('public/logo.svg', 'w').write(wordmark(INK))
 open('public/logo-white.svg', 'w').write(wordmark(WHITE))
 
 # Favicon: "P." centred on the ink square, in the Semibold cut so it stays legible at 16 px.
-f = TTFont('node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2')
+f = TTFont('node_modules/@fontsource/inter/files/inter-latin-600-normal.woff2')
 gs = f.getGlyphSet(); cmap = f.getBestCmap(); hm = f['hmtx']
 parts, (x0, y0, x1, y1) = setline('P.')
 S = 2048

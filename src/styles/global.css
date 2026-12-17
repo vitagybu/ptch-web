@@ -3,12 +3,12 @@
  * Brand rules (brief, section 04): no gradients, shadows, rounded corners,
  * pill labels or decoration. Crimson only in details on white, max ~5 % of area.
  */
-@import '@fontsource/source-serif-4/latin-300.css';
-@import '@fontsource/source-serif-4/latin-ext-300.css';
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-ext-400.css';
 @import '@fontsource/inter/latin-500.css';
 @import '@fontsource/inter/latin-ext-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-ext-600.css';
 
 :root {
   /* Palette */
@@ -27,7 +27,9 @@
   --stone: #f5f3ee;        /* warm light background of the services band */
 
   /* Type */
-  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  /* One typeface for everything, as in the original PT·CH logotype. `--serif` is kept as the
+     name of the display font so components need no change. */
+  --serif: 'Inter', Helvetica, Arial, sans-serif;
   --sans: 'Inter', Helvetica, Arial, sans-serif;
   --fs-display: clamp(2.375rem, 1.6rem + 3.6vw, 5rem); /* 38 → 80 px */
   --fs-h2: clamp(2rem, 1.5rem + 2vw, 3.25rem);
@@ -67,17 +69,17 @@ img { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3 {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 600;
   color: var(--ink);
-  letter-spacing: -0.012em;
-  line-height: 1.1;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
   margin: 0;
   text-wrap: balance;
   hyphens: manual;
 }
 h1 { font-size: var(--fs-display); }
 h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); line-height: 1.2; }
+h3 { font-size: var(--fs-h3); line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 
@@ -121,7 +123,8 @@ a, button, .btn { -webkit-tap-highlight-color: transparent; touch-action: manipu
 
 .lead {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
+  letter-spacing: -0.01em;
   font-size: var(--fs-lead);
   line-height: 1.5;
   color: var(--ink);
