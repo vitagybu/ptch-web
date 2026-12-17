@@ -66,7 +66,7 @@ V administraci *Projekty → New* a zaškrtnout „Má vlastní stránku“. Zv�
 
 - [ ] Firemní údaje (obchodní firma, IČO, sídlo, spisová značka) – vše s „DOPLNIT“
 - [ ] Portrét a fotografie Olomouce (park s dominantou města)
-- [ ] Logo Space Brokers (SVG/PNG) – nahrát v Hlavní stránka → 03b Partneři
+- [ ] Loga partnerů jsou převedená z obrázků; ostřejší verze (SVG) od partnerů lze nahrát v Hlavní stránka → 03b Partneři
 - [ ] Odkaz na LinkedIn
 - [ ] Právní kontrola textu Ochrana osobních údajů
 - [ ] Kontrola anglických textů rodilým mluvčím (pracovní překlad)

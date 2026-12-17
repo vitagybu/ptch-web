@@ -62,7 +62,7 @@ partners:
     - name: Space Brokers
       role: Průmyslové nemovitosti
       url: https://www.space-brokers.cz/
-      logo: ""
+      logo: /uploads/partneri/space-brokers.png
     - name: Artera Atelier
       role: Architektura
       url: https://www.arteraatelier.cz/
