@@ -32,7 +32,7 @@ const groups = [
       <a class="card" href={p.data.hasPage ? routes.project(p.slug)[lang] : undefined}>
         <PhotoSlides images={[p.data.image, ...p.data.gallery]} lang={lang} ratio="16 / 9" />
         <div class="card__text">
-          <span class="label">{l.featured} · {p.data.phase}</span>
+          <span class="label">{l.featured}{p.data.phase && ` ${p.data.phase.toLowerCase()}`}</span>
           <h2 class="card__title">{p.data.title}</h2>
           <p>{p.data.summary}</p>
           <span class="arrow-link">{p.data.location} · {p.data.scale}</span>

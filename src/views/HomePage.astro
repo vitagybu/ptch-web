@@ -66,7 +66,7 @@ const others = projects.filter((p) => !ownProjects.includes(p));
           <PhotoSlides images={[p.data.image, ...p.data.gallery]} lang={lang} ratio="4 / 3" tint />
         </div>
         <div class="featured__text">
-          <span class="label">{l.featured}{p.data.phase && ` · ${p.data.phase}`}</span>
+          <span class="label">{l.featured}{p.data.phase && ` ${p.data.phase.toLowerCase()}`}</span>
           <h3 class="featured__title">{p.data.title}</h3>
           <p class="lead">{p.data.summary}</p>
           <dl class="featured__facts">
