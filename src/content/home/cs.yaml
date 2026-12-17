@@ -61,12 +61,12 @@ partners:
   items:
     - name: Space Brokers
       role: Průmyslové nemovitosti
-      url: ""
+      url: https://www.space-brokers.cz/
       logo: ""
     - name: Artera Atelier
       role: Architektura
       url: https://www.arteraatelier.cz/
-      logo: ""
+      logo: /uploads/partneri/artera-atelier.png
 about:
   eyebrow: O nás
   title: O PT.CH
