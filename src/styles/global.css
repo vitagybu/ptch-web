@@ -3,18 +3,18 @@
  * Brand rules (brief, section 04): no gradients, shadows, rounded corners,
  * pill labels or decoration. Crimson only in details on white, max ~5 % of area.
  */
+@import '@fontsource/source-serif-4/latin-300.css';
+@import '@fontsource/source-serif-4/latin-ext-300.css';
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-ext-400.css';
 @import '@fontsource/inter/latin-500.css';
 @import '@fontsource/inter/latin-ext-500.css';
-@import '@fontsource/inter/latin-600.css';
-@import '@fontsource/inter/latin-ext-600.css';
 
 :root {
   /* Palette */
   --ink: #13294b;          /* nav, intro, headings, primary buttons (~30 %) */
   --green: #0d5a37;        /* sustainability, documented savings, certifications (~8 %) */
-  --crimson: #b3202e;      /* dot, arrow, one link or number on white (max 5 %) */
+  --crimson: #9c493b;      /* rust of the logo square: arrow, small marks on white (max 5 %) */
   --white: #ffffff;        /* backgrounds, text on dark (~55 %) */
   --graphite: #1c1f24;     /* body text on white */
 
@@ -27,9 +27,7 @@
   --stone: #f5f3ee;        /* warm light background of the services band */
 
   /* Type */
-  /* One typeface for everything, as in the original PT·CH logotype. `--serif` is kept as the
-     name of the display font so components need no change. */
-  --serif: 'Inter', Helvetica, Arial, sans-serif;
+  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', Helvetica, Arial, sans-serif;
   --fs-display: clamp(2.375rem, 1.6rem + 3.6vw, 5rem); /* 38 → 80 px */
   --fs-h2: clamp(2rem, 1.5rem + 2vw, 3.25rem);
@@ -69,17 +67,17 @@ img { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3 {
   font-family: var(--serif);
-  font-weight: 600;
+  font-weight: 300;
   color: var(--ink);
-  letter-spacing: -0.03em;
-  line-height: 1.08;
+  letter-spacing: -0.012em;
+  line-height: 1.1;
   margin: 0;
   text-wrap: balance;
   hyphens: manual;
 }
 h1 { font-size: var(--fs-display); }
 h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); line-height: 1.2; font-weight: 500; letter-spacing: -0.015em; }
+h3 { font-size: var(--fs-h3); line-height: 1.2; }
 p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 
@@ -123,8 +121,7 @@ a, button, .btn { -webkit-tap-highlight-color: transparent; touch-action: manipu
 
 .lead {
   font-family: var(--serif);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-weight: 300;
   font-size: var(--fs-lead);
   line-height: 1.5;
   color: var(--ink);
