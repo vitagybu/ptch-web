@@ -46,6 +46,7 @@ Doporučuji vytvořit účty na firemní e-mail, ideálně sdílený typu `web@�
 | Nová reference | Projekty → New → vyplnit období, klienta, lokalitu, oblast služeb, stav |
 | Fotografie v pozadí úvodu (střídají se pod modrou) | Hlavní stránka → 01 Úvodní obrazovka → Fotografie v pozadí úvodu. První je hlavní (např. Olomouc). Nahrajte v české i v anglické verzi. |
 | Více fotek u projektu (střídají se) | Projekty → projekt → Další fotografie (střídají se s hlavní). |
+| Partneři a jejich loga | Hlavní stránka → 03b Partneři. Bez loga se zobrazí název firmy. |
 | Tři principy pod nadpisem | Hlavní stránka → 01 Úvodní obrazovka → Principy. |
 | Texty hlavní stránky | Hlavní stránka – česky / anglicky |
 | Telefon, e-mail, LinkedIn, IČO, sídlo | Kontakty a firemní údaje |
@@ -65,7 +66,7 @@ V administraci *Projekty → New* a zaškrtnout „Má vlastní stránku“. Zv�
 
 - [ ] Firemní údaje (obchodní firma, IČO, sídlo, spisová značka) – vše s „DOPLNIT“
 - [ ] Portrét a fotografie Olomouce (park s dominantou města)
-- [ ] Logo architekta (Artera Atelier) – web arteraatelier.cz je ověřený
+- [ ] Loga partnerů Space Brokers a Artera Atelier (SVG/PNG) a web Space Brokers
 - [ ] Odkaz na LinkedIn
 - [ ] Právní kontrola textu Ochrana osobních údajů
 - [ ] Kontrola anglických textů rodilým mluvčím (pracovní překlad)

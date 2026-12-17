@@ -153,6 +153,38 @@ collections:
       - name: allLinkLabel
         label: Text odkazu na všechny projekty
         widget: string
+    - name: partners
+      label: 03b Partneři
+      widget: object
+      required: false
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: title
+        label: Titulek
+        widget: string
+      - name: items
+        label: Partneři
+        widget: list
+        required: false
+        fields:
+        - name: name
+          label: Název firmy
+          widget: string
+        - name: role
+          label: Obor (krátce, nepovinné)
+          widget: string
+          required: false
+        - name: url
+          label: Web (nepovinné)
+          widget: string
+          required: false
+        - name: logo
+          label: Logo (SVG nebo PNG s průhledným pozadím)
+          hint: Bez loga se zobrazí název firmy.
+          widget: image
+          required: false
     - name: about
       label: 04 O PT.CH a zakladatel
       widget: object
@@ -350,6 +382,38 @@ collections:
       - name: allLinkLabel
         label: Text odkazu na všechny projekty
         widget: string
+    - name: partners
+      label: 03b Partneři
+      widget: object
+      required: false
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: title
+        label: Titulek
+        widget: string
+      - name: items
+        label: Partneři
+        widget: list
+        required: false
+        fields:
+        - name: name
+          label: Název firmy
+          widget: string
+        - name: role
+          label: Obor (krátce, nepovinné)
+          widget: string
+          required: false
+        - name: url
+          label: Web (nepovinné)
+          widget: string
+          required: false
+        - name: logo
+          label: Logo (SVG nebo PNG s průhledným pozadím)
+          hint: Bez loga se zobrazí název firmy.
+          widget: image
+          required: false
     - name: about
       label: 04 O PT.CH a zakladatel
       widget: object

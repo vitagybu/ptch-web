@@ -55,6 +55,18 @@ projects:
   title: Na čem pracujeme
   featuredLinkLabel: Detail projektu
   allLinkLabel: Vybrané projekty a reference
+partners:
+  eyebrow: Partneři
+  title: S kým spolupracujeme
+  items:
+    - name: Space Brokers
+      role: Průmyslové nemovitosti
+      url: ""
+      logo: ""
+    - name: Artera Atelier
+      role: Architektura
+      url: https://www.arteraatelier.cz/
+      logo: ""
 about:
   eyebrow: O nás
   title: O PT.CH

@@ -96,6 +96,23 @@ const home = defineCollection({
       featuredLinkLabel: z.string(),
       allLinkLabel: z.string(),
     }),
+    /** Partner companies with logos (logo optional: the name is shown instead). */
+    partners: z
+      .object({
+        eyebrow: z.string(),
+        title: z.string(),
+        items: z
+          .array(
+            z.object({
+              name: z.string(),
+              role: z.string().default(''),
+              url: z.string().default(''),
+              logo: z.string().default(''),
+            }),
+          )
+          .default([]),
+      })
+      .optional(),
     about: z.object({
       eyebrow: z.string(),
       title: z.string(),

@@ -51,6 +51,18 @@ projects:
   title: What we are working on
   featuredLinkLabel: Project details
   allLinkLabel: Selected projects and references
+partners:
+  eyebrow: Partners
+  title: Who we work with
+  items:
+    - name: Space Brokers
+      role: Industrial real estate
+      url: ""
+      logo: ""
+    - name: Artera Atelier
+      role: Architecture
+      url: https://www.arteraatelier.cz/
+      logo: ""
 about:
   eyebrow: About
   title: About PT.CH
