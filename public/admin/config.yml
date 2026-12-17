@@ -127,14 +127,14 @@ collections:
           label: Popis
           widget: text
         - name: link
-          label: Odkaz na e-mail
+          label: Odkaz na kontaktní formulář
           widget: object
           fields:
           - name: label
             label: Text odkazu
             widget: string
           - name: emailSubject
-            label: Předmět e-mailu
+            label: Téma zprávy (předvyplní se ve formuláři)
             widget: string
             required: false
     - name: projects
@@ -324,14 +324,14 @@ collections:
           label: Popis
           widget: text
         - name: link
-          label: Odkaz na e-mail
+          label: Odkaz na kontaktní formulář
           widget: object
           fields:
           - name: label
             label: Text odkazu
             widget: string
           - name: emailSubject
-            label: Předmět e-mailu
+            label: Téma zprávy (předvyplní se ve formuláři)
             widget: string
             required: false
     - name: projects
@@ -611,14 +611,14 @@ collections:
       label: Otázka
       widget: string
     - name: link
-      label: Odkaz na e-mail
+      label: Odkaz na kontaktní formulář
       widget: object
       fields:
       - name: label
         label: Text odkazu
         widget: string
       - name: emailSubject
-        label: Předmět e-mailu
+        label: Téma zprávy (předvyplní se ve formuláři)
         widget: string
         required: false
     i18n: true
@@ -692,6 +692,7 @@ collections:
       - name: email
         label: E-mail
         widget: string
+        hint: Zobrazí se jednou jako text v sekci Kontakt. Kam chodí zprávy z formuláře, se nastavuje v Cloudflare (proměnná CONTACT_TO).
       - name: linkedin
         label: Odkaz na LinkedIn
         widget: string

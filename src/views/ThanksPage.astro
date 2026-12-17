@@ -1,0 +1,22 @@
+---
+/** Shown after the contact form is sent without JavaScript. Not indexed. */
+import Base from '@/layouts/Base.astro';
+import { t, routes, type Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = t(lang);
+---
+<Base lang={lang} title={`${l.thanksTitle} | PT.CH`} description={l.thanksText} alternates={routes.thanks} noindex>
+  <section class="section">
+    <div class="wrap">
+      <h1>{l.thanksTitle}</h1>
+      <p class="lead thanks__text">{l.thanksText}</p>
+      <a class="arrow-link" href={routes.home[lang]}>{l.backHome}</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thanks__text { margin: 2rem 0 2.5rem; max-width: 36rem; }
+</style>

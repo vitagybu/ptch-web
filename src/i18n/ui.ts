@@ -48,6 +48,20 @@ export const ui = {
     dic: 'DIČ',
     backHome: 'Zpět na hlavní stránku',
     projectsTitle: 'Projekty',
+    formTopic: 'Téma',
+    formName: 'Jméno a příjmení',
+    formCompany: 'Firma',
+    formOptional: '(nepovinné)',
+    formEmail: 'E-mail',
+    formMessage: 'Zpráva',
+    formSubmit: 'Odeslat zprávu',
+    formSending: 'Odesílám…',
+    formPrivacy: 'Údaje z formuláře použijeme jen k odpovědi na vaši zprávu. Více v sekci',
+    formSuccess: 'Děkujeme, zpráva byla odeslána. Ozveme se vám co nejdříve.',
+    formInvalid: 'Vyplňte prosím jméno, platný e-mail a zprávu.',
+    formError: 'Zprávu se nepodařilo odeslat. Zkuste to prosím za chvíli znovu.',
+    thanksTitle: 'Děkujeme za zprávu',
+    thanksText: 'Zpráva byla odeslána. Ozveme se vám co nejdříve.',
     notFoundTitle: 'Stránka nenalezena',
     notFoundText: 'Tato stránka neexistuje nebo byla přesunuta.',
   },
@@ -92,6 +106,20 @@ export const ui = {
     dic: 'VAT ID',
     backHome: 'Back to home page',
     projectsTitle: 'Projects',
+    formTopic: 'Topic',
+    formName: 'Full name',
+    formCompany: 'Company',
+    formOptional: '(optional)',
+    formEmail: 'E-mail',
+    formMessage: 'Message',
+    formSubmit: 'Send message',
+    formSending: 'Sending…',
+    formPrivacy: 'We use the details from this form only to reply to your message. See our',
+    formSuccess: 'Thank you, your message has been sent. We will get back to you soon.',
+    formInvalid: 'Please fill in your name, a valid e-mail address and a message.',
+    formError: 'Your message could not be sent. Please try again in a moment.',
+    thanksTitle: 'Thank you for your message',
+    thanksText: 'Your message has been sent. We will get back to you soon.',
     notFoundTitle: 'Page not found',
     notFoundText: 'This page does not exist or has been moved.',
   },
@@ -113,6 +141,7 @@ export const routes = {
   projects: { cs: '/projekty/', en: '/en/projects/' },
   project: (slug: string) => ({ cs: `/projekty/${slug}/`, en: `/en/projects/${slug}/` }),
   privacy: { cs: '/ochrana-soukromi/', en: '/en/privacy/' },
+  thanks: { cs: '/dekujeme/', en: '/en/thank-you/' },
 } as const;
 
 /** Section anchors on the home page (stable in both languages). */
@@ -131,9 +160,10 @@ export function formatDate(date: Date, lang: Lang) {
   }).format(date);
 }
 
-/** mailto: link with a pre-filled subject. */
-export function mailto(email: string, subject?: string) {
-  return subject ? `mailto:${email}?subject=${encodeURIComponent(subject)}` : `mailto:${email}`;
+/** Link to the contact form with the topic pre-filled (read by ContactForm). */
+export function contactLink(lang: Lang, topic?: string) {
+  const q = topic ? `?tema=${encodeURIComponent(topic)}` : '';
+  return `${routes.home[lang]}${q}#${anchors.contact}`;
 }
 
 /** tel: link from a human-formatted number. */

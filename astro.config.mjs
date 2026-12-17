@@ -13,6 +13,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'cs', locales: { cs: 'cs-CZ', en: 'en-GB' } },
+      filter: (page) => !/\/(dekujeme|thank-you)\/$/.test(page),
     }),
   ],
 });

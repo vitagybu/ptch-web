@@ -1,7 +1,7 @@
 ---
 title: Ochrana osobních údajů
 description: Jak PT.CH nakládá s osobními údaji návštěvníků webu a těch, kdo nás kontaktují.
-updated: 2026-12-14
+updated: 2026-12-17
 ---
 
 > Pracovní znění. Před spuštěním nechte text zkontrolovat a doplňte firemní údaje.
@@ -16,7 +16,9 @@ Web nepoužívá analytické ani reklamní cookies a neukládá do vašeho zař�
 
 ## Když nás kontaktujete
 
-Pokud nám zavoláte nebo napíšete, zpracováváme vaše jméno, kontaktní údaje a obsah komunikace, abychom mohli odpovědět a případně jednat o spolupráci. Údaje uchováváme jen po dobu nezbytnou pro tento účel.
+Pokud nám napíšete přes kontaktní formulář nebo e-mailem, zpracováváme vaše jméno, název firmy, e-mailovou adresu a obsah zprávy, abychom mohli odpovědět a případně jednat o spolupráci. Právním základem je náš oprávněný zájem odpovědět na váš dotaz, případně jednání o smlouvě. Údaje uchováváme jen po dobu nezbytnou pro tento účel.
+
+Zprávy z formuláře se ukládají pouze v naší e-mailové schránce. K jejich doručení používáme poskytovatele e-mailových služeb Resend, který údaje zpracovává jen pro odeslání zprávy.
 
 ## Vaše práva
 

@@ -69,8 +69,24 @@ V administraci *Projekty → New* a zaškrtnout „Má vlastní stránku“. Zv�
 - [ ] Odkaz na LinkedIn
 - [ ] Právní kontrola textu Ochrana osobních údajů
 - [ ] Kontrola anglických textů rodilým mluvčím (pracovní překlad)
-- [ ] Náhled při sdílení (vložit odkaz do LinkedIn Post Inspector), mobilní zobrazení, klikací telefon a e-mail
+- [ ] Kontaktní formulář: nastavit odesílání (níže) a poslat zkušební zprávu
+- [ ] Náhled při sdílení (vložit odkaz do LinkedIn Post Inspector), mobilní zobrazení
 - [ ] Finální logo/favicon od designéra nahradí `public/logo.svg` a `public/favicon.svg`
+
+### Nastavení kontaktního formuláře (jednorázově, cca 15 minut)
+
+Zprávy z formuláře odesílá služba Resend (zdarma do 3 000 e-mailů měsíčně) na adresu info@ptchgroup.cz.
+
+1. Založte účet na resend.com.
+2. *Domains → Add Domain* → `pt-ch.cz`. Resend nabídne automatické přidání DNS záznamů do Cloudflare
+   (nebo je zkopírujte do Cloudflare → DNS ručně). Počkejte, až bude doména „Verified“.
+3. *API Keys → Create API Key* (oprávnění „Sending access“). Klíč zkopírujte.
+4. Cloudflare → Workers & Pages → `ptch-web` → *Settings → Variables and Secrets → Add*:
+   název `RESEND_API_KEY`, typ *Secret*, hodnota = klíč. Uložte a v *Deployments* spusťte nové nasazení
+   (*Retry deployment*).
+5. Pošlete z webu zkušební zprávu. Odpověď na ni půjde rovnou odesílateli.
+
+Jiný příjemce: přidejte proměnnou `CONTACT_TO` (např. jiný e-mail) a znovu nasaďte.
 
 ## 6. Předání profesionálovi
 

@@ -1,0 +1,135 @@
+---
+/**
+ * Contact form on ink blue. Sends to /api/contact (functions/api/contact.js),
+ * which e-mails the message to the company address. Links with
+ * data-topic="…" (services, project CTA via ?tema=…) pre-fill the topic.
+ */
+import { t, routes, type Lang } from '@/i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const l = t(lang);
+---
+<form class="cform" action="/api/contact" method="post" data-contact-form novalidate>
+  <input type="hidden" name="lang" value={lang} />
+  <input type="hidden" name="subject" value="" data-topic-input />
+  <input type="hidden" name="t" value="" />
+  <div class="cform__trap" aria-hidden="true">
+    <label>Web <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <p class="cform__topic" data-topic-line hidden>
+    <span class="label">{l.formTopic}</span> <span data-topic-text></span>
+  </p>
+
+  <div class="cform__row">
+    <label class="cform__field">
+      <span class="cform__label">{l.formName}</span>
+      <input type="text" name="name" required maxlength="100" autocomplete="name" />
+    </label>
+    <label class="cform__field">
+      <span class="cform__label">{l.formCompany} <span class="cform__opt">{l.formOptional}</span></span>
+      <input type="text" name="company" maxlength="150" autocomplete="organization" />
+    </label>
+  </div>
+  <label class="cform__field">
+    <span class="cform__label">{l.formEmail}</span>
+    <input type="email" name="email" required maxlength="200" autocomplete="email" />
+  </label>
+  <label class="cform__field">
+    <span class="cform__label">{l.formMessage}</span>
+    <textarea name="message" required maxlength="5000" rows="5"></textarea>
+  </label>
+
+  <div class="cform__foot">
+    <button class="btn" type="submit" data-label={l.formSubmit} data-sending={l.formSending}>{l.formSubmit}</button>
+    <p class="cform__privacy">
+      {l.formPrivacy} <a href={routes.privacy[lang]}>{l.privacy}</a>.
+    </p>
+  </div>
+  <p class="cform__status" role="status" aria-live="polite" data-status
+    data-ok={l.formSuccess} data-invalid={l.formInvalid} data-error={l.formError}></p>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const topicInput = form.querySelector<HTMLInputElement>('[data-topic-input]')!;
+    const topicLine = form.querySelector<HTMLElement>('[data-topic-line]')!;
+    const topicText = form.querySelector<HTMLElement>('[data-topic-text]')!;
+    (form.elements.namedItem('t') as HTMLInputElement).value = String(Date.now());
+
+    const setTopic = (topic: string) => {
+      topicInput.value = topic;
+      topicText.textContent = topic;
+      topicLine.hidden = !topic;
+    };
+    const fromUrl = new URLSearchParams(location.search).get('tema');
+    if (fromUrl) setTopic(fromUrl.slice(0, 150));
+    document.querySelectorAll<HTMLAnchorElement>('a[data-topic]').forEach((a) =>
+      a.addEventListener('click', () => setTopic(a.dataset.topic || '')),
+    );
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.dataset.state = '';
+      if (!form.checkValidity()) {
+        status.textContent = status.dataset.invalid!;
+        status.dataset.state = 'error';
+        form.querySelector<HTMLElement>(':invalid')?.focus();
+        return;
+      }
+      button.disabled = true;
+      button.textContent = button.dataset.sending!;
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' },
+        });
+        const data = await res.json().catch(() => ({ ok: false, error: 'send' }));
+        if (data.ok) {
+          form.reset();
+          setTopic('');
+          status.textContent = status.dataset.ok!;
+          status.dataset.state = 'ok';
+        } else {
+          status.textContent = data.error === 'invalid' ? status.dataset.invalid! : status.dataset.error!;
+          status.dataset.state = 'error';
+        }
+      } catch {
+        status.textContent = status.dataset.error!;
+        status.dataset.state = 'error';
+      } finally {
+        button.disabled = false;
+        button.textContent = button.dataset.label!;
+      }
+    });
+  });
+</script>
+
+<style>
+  .cform { display: grid; gap: 1.5rem; }
+  .cform__row { display: grid; gap: 1.5rem; }
+  @media (min-width: 40rem) { .cform__row { grid-template-columns: 1fr 1fr; } }
+  .cform__field { display: grid; gap: 0.5rem; }
+  .cform__label { font-size: 0.9375rem; font-weight: 500; color: var(--white); }
+  .cform__opt { font-weight: 400; color: var(--muted-on-ink); }
+  .cform input, .cform textarea {
+    width: 100%; font: inherit; color: var(--white);
+    background: transparent; border: 0; border-bottom: 1px solid var(--muted-on-ink);
+    border-radius: 0; padding: 0.5rem 0; resize: vertical;
+  }
+  .cform textarea { border: 1px solid var(--muted-on-ink); padding: 0.75rem; min-height: 8rem; }
+  .cform input:hover, .cform textarea:hover { border-color: var(--white); }
+  .cform input:focus-visible, .cform textarea:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; border-color: var(--white); }
+  .cform__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .cform__topic { margin: 0; color: var(--white); }
+  .cform__topic .label { display: inline; margin-right: 0.5rem; }
+  .cform__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 0.5rem; }
+  .cform__foot .btn:disabled { opacity: 0.7; cursor: progress; }
+  .cform__privacy { margin: 0; flex: 1 1 16rem; font-size: 0.875rem; color: var(--muted-on-ink); }
+  .cform__privacy a { color: var(--white); }
+  .cform__status { margin: 0; min-height: 1.5em; color: var(--white); }
+  .cform__status[data-state='ok'] { padding-left: 1rem; border-left: 2px solid var(--white); }
+  .cform__status[data-state='error'] { padding-left: 1rem; border-left: 2px solid var(--muted-on-ink); }
+</style>

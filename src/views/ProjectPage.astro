@@ -3,15 +3,14 @@ import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
 import PhotoSlides from '@/components/PhotoSlides.astro';
-import { t, routes, categories, formatDate, mailto, type Lang } from '@/i18n/ui';
-import { getSettings, getProjects, publishedFacts } from '@/lib/content';
+import { t, routes, categories, formatDate, contactLink, type Lang } from '@/i18n/ui';
+import { getProjects, publishedFacts } from '@/lib/content';
 
 type Project = Awaited<ReturnType<typeof getProjects>>[number];
 interface Props { lang: Lang; project: Project }
 const { lang, project } = Astro.props;
 const l = t(lang);
 const p = project.data;
-const { person } = await getSettings();
 const { Content } = await render(project);
 const facts = publishedFacts(p.facts);
 const viz = p.visualizations;
@@ -110,7 +109,7 @@ const viz = p.visualizations;
         <h2 id="cta-title">{p.cta.title}</h2>
         <div>
           <div class="cta__note"><Content /></div>
-          <a class="btn" href={mailto(person.email, p.cta.link.emailSubject)}>{p.cta.link.label}</a>
+          <a class="btn" href={contactLink(lang, p.cta.link.emailSubject || p.title)}>{p.cta.link.label}</a>
         </div>
       </div>
     </section>

@@ -4,7 +4,8 @@ import Photo from '@/components/Photo.astro';
 import PhotoSlides from '@/components/PhotoSlides.astro';
 import ProjectEntry from '@/components/ProjectEntry.astro';
 import HeroBackdrop from '@/components/hero/HeroBackdrop.astro';
-import { t, routes, anchors, tel, mailto, type Lang } from '@/i18n/ui';
+import { t, routes, anchors, tel, type Lang } from '@/i18n/ui';
+import ContactForm from '@/components/ContactForm.astro';
 import { getHome, getProjects, getSettings, paragraphs } from '@/lib/content';
 
 interface Props { lang: Lang }
@@ -59,7 +60,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
             </div>
             <div class="services__body">
               <p>{item.text}</p>
-              <a class="arrow-link" href={mailto(person.email, item.link.emailSubject)}>{item.link.label}</a>
+              <a class="arrow-link" href={`#${anchors.contact}`} data-topic={item.link.emailSubject || item.title}>{item.link.label}</a>
             </div>
           </li>
         ))}
@@ -128,7 +129,6 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
           <p class="about__role">{about.role}</p>
           <ul class="about__contact">
             {person.phone && <li><a href={tel(person.phone)}>{person.phone}</a></li>}
-            <li><a href={mailto(person.email)}>{person.email}</a></li>
             {person.linkedin && (
               <li><a class="arrow-link" href={person.linkedin} rel="noopener">{about.linkedinLabel}</a></li>
             )}
@@ -152,11 +152,12 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
         <span class="label">{contact.eyebrow}</span>
         <h2 id="contact-title">{contact.title}</h2>
         {contact.text && <p class="contact__text">{contact.text}</p>}
+        <ul class="contact__list">
+          {person.phone && <li><span class="visually-hidden">{l.phone}: </span><a href={tel(person.phone)}>{person.phone}</a></li>}
+          <li><span class="label">{l.email}</span> {person.email}</li>
+        </ul>
       </div>
-      <div class="contact__list">
-        {person.phone && <p><span class="visually-hidden">{l.phone}: </span><a href={tel(person.phone)}>{person.phone}</a></p>}
-        <p><span class="visually-hidden">{l.email}: </span><a href={mailto(person.email)}>{person.email}</a></p>
-      </div>
+      <ContactForm lang={lang} />
     </div>
   </section>
 </Base>
@@ -252,14 +253,9 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   /* Contact */
   .contact { position: relative; overflow: hidden; }
   .contact__grid { position: relative; display: grid; gap: 3rem; }
-  @media (min-width: 56rem) { .contact__grid { grid-template-columns: 1fr 1fr; gap: 5rem; align-items: end; } }
+  @media (min-width: 56rem) { .contact__grid { grid-template-columns: 5fr 7fr; gap: 5rem; align-items: start; } }
   .contact__text { color: var(--muted-on-ink); margin-top: 1.5rem; max-width: 30rem; }
-  .contact__list p { margin: 0 0 0.5rem; }
-  .contact__list a {
-    font-family: var(--serif); font-weight: 300;
-    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
-    color: var(--white); text-decoration: none; border-bottom: 1px solid var(--muted-on-ink);
-    overflow-wrap: anywhere;
-  }
-  .contact__list a:hover { border-bottom-color: var(--white); }
+  .contact__list { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 0.5rem; color: var(--white); overflow-wrap: anywhere; }
+  .contact__list .label { display: block; margin-bottom: 0.25rem; }
+  .contact__list a { color: var(--white); }
 </style>

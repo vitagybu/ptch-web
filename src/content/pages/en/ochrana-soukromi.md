@@ -1,7 +1,7 @@
 ---
 title: Privacy policy
 description: How PT.CH handles the personal data of website visitors and of people who contact us.
-updated: 2026-12-14
+updated: 2026-12-17
 ---
 
 > Working draft. Have the text reviewed and complete the company details before launch.
@@ -16,7 +16,9 @@ The website uses no analytics or advertising cookies and stores no tracking data
 
 ## When you contact us
 
-If you call or write to us, we process your name, contact details and the content of our communication in order to reply and, where relevant, to discuss cooperation. We keep the data only as long as necessary for that purpose.
+If you write to us through the contact form or by e-mail, we process your name, company name, e-mail address and the content of your message in order to reply and, where relevant, to discuss cooperation. The legal basis is our legitimate interest in answering your enquiry or, where applicable, steps prior to entering into a contract. We keep the data only as long as necessary for that purpose.
+
+Messages from the form are stored only in our e-mail inbox. They are delivered through the e-mail service provider Resend, which processes the data solely to send the message.
 
 ## Your rights
 

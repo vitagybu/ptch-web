@@ -85,6 +85,21 @@ Add the locale to `languages`/`ui`/`routes` in `src/i18n/ui.ts`, create `src/con
 - `public/_headers` sets security and caching headers.
 - In `public/admin/config.yml` set `backend.repo` and `site_url`.
 
+### Contact form
+
+`functions/api/contact.js` is a Cloudflare Pages Function (deployed automatically with the site) that
+validates the form, drops spam (hidden field + minimum fill-in time) and e-mails the message through
+[Resend](https://resend.com) with the visitor's address as Reply-To. Pages → Settings → Variables and Secrets:
+
+| Name | Value |
+| --- | --- |
+| `RESEND_API_KEY` | API key from Resend (secret, required) |
+| `CONTACT_TO` | recipient, default `info@ptchgroup.cz` |
+| `CONTACT_FROM` | sender, default `Web PT.CH <web@pt-ch.cz>`; its domain must be verified in Resend |
+
+Without JavaScript the form posts normally and the function redirects to `/dekujeme/` or `/en/thank-you/`.
+Links with `data-topic` and URLs with `?tema=` pre-fill the topic (`contactLink()` in `src/i18n/ui.ts`).
+
 ## Editor login
 
 Sveltia CMS signs in to GitHub. For a single editor the simplest option is **“Sign in with token”**
