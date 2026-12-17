@@ -8,7 +8,13 @@ hero:
   primaryCta: Vybrané projekty
   secondaryCta: Kontakt
   principles: []
-  slides: []
+  slides:
+    - src: /uploads/olomouc-horni-namesti-letecky.webp
+      alt: Horní náměstí v Olomouci z ptačí perspektivy
+    - src: /uploads/olomouc-barevna-ulice.webp
+      alt: Barevné domy v ulici olomouckého centra
+    - src: /uploads/olomouc-sloup-noc.webp
+      alt: Sloup Nejsvětější Trojice v noci
 services:
   eyebrow: Činnosti
   title: Čemu se věnujeme
@@ -61,3 +67,6 @@ contact:
   eyebrow: Kontakt
   title: Domluvme si schůzku
   text: Zvažujete rozvoj pozemku, společnou investici, řízení developerského projektu nebo nové průmyslové prostory? Napište nám pár slov, ozveme se.
+  photo:
+    src: /uploads/olomouc-ulice-tramvaj.webp
+    alt: Olomoucká ulice za soumraku

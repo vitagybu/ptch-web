@@ -8,7 +8,13 @@ hero:
   primaryCta: Selected projects
   secondaryCta: Contact
   principles: []
-  slides: []
+  slides:
+    - src: /uploads/olomouc-horni-namesti-letecky.webp
+      alt: Aerial view of the Upper Square in Olomouc
+    - src: /uploads/olomouc-barevna-ulice.webp
+      alt: Colourful houses in a street in central Olomouc
+    - src: /uploads/olomouc-sloup-noc.webp
+      alt: The Holy Trinity Column at night
 services:
   eyebrow: Services
   title: What we do
@@ -61,3 +67,6 @@ contact:
   eyebrow: Contact
   title: Let's arrange a meeting
   text: Considering developing a plot of land, a joint investment, development management or new industrial premises? Send us a few words and we will get back to you.
+  photo:
+    src: /uploads/olomouc-ulice-tramvaj.webp
+    alt: Olomouc street at dusk
