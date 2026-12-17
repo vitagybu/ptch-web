@@ -1,4 +1,4 @@
-"""Generates the Partsch logotype from Source Serif 4 Light outlines:
+"""Generates the Partsch logotype from Source Serif 4 Semibold outlines:
   public/logo.svg       "Partsch." in ink blue, the full stop in crimson
   public/logo-white.svg the same in white (full stop stays crimson), for dark backgrounds
   public/favicon.svg    serif "P." (Semibold) in white on an ink-blue square
@@ -8,11 +8,11 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 
-f = TTFont('node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-300-normal.woff2')
+f = TTFont('node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2')
 gs = f.getGlyphSet(); cmap = f.getBestCmap(); hm = f['hmtx']
 INK, CRIMSON, WHITE = '#13294B', '#B3202E', '#FFFFFF'
 UPM = f['head'].unitsPerEm
-TRACK = -0.012 * UPM  # same slight tightening as the headings on the site
+TRACK = -0.008 * UPM  # slight tightening, as in the headings on the site
 
 
 def glyph(ch):

@@ -3,7 +3,8 @@ import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
 import ProjectCard from '@/components/ProjectCard.astro';
 import HeroBackdrop from '@/components/hero/HeroBackdrop.astro';
-import { t, routes, anchors, tel, type Lang } from '@/i18n/ui';
+import { BRAND, t, routes, anchors, tel, type Lang } from '@/i18n/ui';
+import Logo from '@/components/Logo.astro';
 import ContactForm from '@/components/ContactForm.astro';
 import { getHome, getProjects, getSettings, paragraphs } from '@/lib/content';
 
@@ -118,7 +119,11 @@ const { hero, services, about, contact } = home;
       </div>
       <div class="about__text">
         <span class="label">{about.eyebrow}</span>
-        <h2 id="about-title">{about.title}</h2>
+        <h2 id="about-title" class="about__title">
+          {about.title.split(BRAND).map((part, i) => (
+            <>{i > 0 && <Logo class="about__logo" />}{part}</>
+          ))}
+        </h2>
         <div class="about__copy">
           {paragraphs(about.text).map((para, i) => <p class={i === 0 ? 'lead' : undefined}>{para}</p>)}
         </div>
@@ -254,6 +259,8 @@ const { hero, services, about, contact } = home;
   @media (min-width: 56rem) { .about__grid { grid-template-columns: 5fr 7fr; gap: 5rem; } }
   .about__photo { max-width: 28rem; }
   @media (min-width: 56rem) { .about__photo { position: sticky; top: calc(var(--header-h) + 2rem); } }
+  /* The company name in the heading is shown as the logo (same height as the capitals). */
+  .about__title :global(.about__logo) { height: 0.74em; vertical-align: -0.02em; }
   .about__copy { margin-top: 2rem; max-width: 40rem; }
   .about__copy p:not(.lead) { color: var(--graphite); }
   .about__sign { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
