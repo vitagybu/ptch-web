@@ -100,6 +100,11 @@ collections:
       - name: title
         label: Titulek
         widget: string
+      - name: otherLabel
+        label: Nadpis před dalšími činnostmi (2.–4.)
+        hint: První činnost je hlavní; před druhou se zobrazí tento nadpis. Prázdné = nezobrazí se.
+        widget: string
+        required: false
       - name: items
         label: Činnosti
         widget: list
@@ -329,6 +334,11 @@ collections:
       - name: title
         label: Titulek
         widget: string
+      - name: otherLabel
+        label: Nadpis před dalšími činnostmi (2.–4.)
+        hint: První činnost je hlavní; před druhou se zobrazí tento nadpis. Prázdné = nezobrazí se.
+        widget: string
+        required: false
       - name: items
         label: Činnosti
         widget: list

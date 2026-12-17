@@ -1,10 +1,10 @@
 seo:
   title: PT.CH – soukromá česká investiční a developerská společnost
-  description: PT.CH řídí developerské projekty pro investory i pro sebe, investuje do bydlení a průmyslových areálů, zprostředkovává průmyslové nemovitosti a zastupuje nájemce.
+  description: PT.CH buduje vlastní portfolio rezidenčních a průmyslových developerských projektů. Pro investory a firmy také řídí developerské projekty, zprostředkovává průmyslové nemovitosti a zastupuje nájemce.
 hero:
   eyebrow: PT.CH
   title: Soukromá investiční a developerská společnost
-  lead: Řídíme developerské projekty pro investory i pro sebe. Investujeme do bydlení a průmyslových areálů a pomáháme firmám najít prostory pro jejich provoz.
+  lead: Budujeme vlastní portfolio rezidenčních a průmyslových projektů – od výběru pozemku po dokončenou stavbu. Své zkušenosti nabízíme také investorům a firmám.
   primaryCta: Domluvit schůzku
   secondaryCta: Naše služby
   principles:
@@ -21,7 +21,15 @@ hero:
 services:
   eyebrow: Činnosti
   title: Čemu se věnujeme
+  otherLabel: Další činnosti
   items:
+    - category: own-investments
+      kicker: Own Investments
+      title: Vlastní investice a development
+      text: Hlavní náplní PT.CH je budování vlastních developerských projektů. Vyhledáváme pozemky, připravujeme a realizujeme rezidenční a průmyslové projekty a společně s vlastníky pozemků a kapitálovými partnery tak budujeme portfolio s potenciálem dlouhodobého zhodnocení. Klíčovým projektem je dnes rezidenční projekt v Olomouci.
+      link:
+        label: Nabídnout spolupráci
+        emailSubject: Investice a společný rozvoj
     - category: development-management
       kicker: Development Management
       title: Řízení developerských projektů
@@ -29,13 +37,6 @@ services:
       link:
         label: Poptat řízení projektu
         emailSubject: Řízení developerského projektu
-    - category: own-investments
-      kicker: Own Investments
-      title: Vlastní investice
-      text: Investujeme do vlastních rezidenčních a průmyslových projektů. Společně s vlastníky pozemků a kapitálovými partnery rozvíjíme investiční příležitosti s potenciálem dlouhodobého zhodnocení.
-      link:
-        label: Nabídnout spolupráci
-        emailSubject: Investice a společný rozvoj
     - category: brokerage
       kicker: Industrial Real Estate Brokerage
       title: Zprostředkování průmyslových nemovitostí
@@ -73,7 +74,7 @@ about:
   text: |-
     PT.CH jsem založil s cílem propojit zkušenosti z mezinárodního strategického poradenství, řízení rozsáhlých investic, strategického nákupu a nemovitostního developmentu pod jednu nezávislou investiční a developerskou společnost.
 
-    Dnes v PT.CH využíváme tyto zkušenosti, znalost evropského realitního trhu a dlouhodobě budované obchodní vztahy při realizaci vlastních investic i zastupování našich partnerů na straně investorů a nájemců.
+    Dnes v PT.CH využíváme tyto zkušenosti, znalost evropského realitního trhu a dlouhodobě budované obchodní vztahy především při budování vlastního portfolia developerských projektů. Vedle toho zastupujeme naše partnery na straně investorů a nájemců.
 
     Věříme, že kvalitní projekty vznikají spojením správných lidí, moderních technologií a disciplinovaného přístupu ke kapitálu. Naší ambicí je vytvářet dlouhodobá partnerství a realizovat projekty, které obstojí v čase a přispívají ke kvalitě prostředí, ve kterém žijeme.
   name: Tomáš Partsch

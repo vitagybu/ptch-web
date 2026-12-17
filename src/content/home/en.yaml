@@ -1,10 +1,10 @@
 seo:
   title: PT.CH – a private Czech investment and development company
-  description: PT.CH manages development projects for investors and for itself, invests in housing and industrial sites, brokers industrial real estate and represents tenants.
+  description: PT.CH builds its own portfolio of residential and industrial development projects. For investors and companies it also manages development projects, brokers industrial real estate and represents tenants.
 hero:
   eyebrow: PT.CH
   title: A private investment and development company
-  lead: We manage development projects for investors and for ourselves. We invest in housing and industrial sites and help companies find the right space for their operations.
+  lead: We build our own portfolio of residential and industrial projects – from choosing the land to the finished building. We also offer our experience to investors and companies.
   primaryCta: Arrange a meeting
   secondaryCta: Our services
   principles:
@@ -21,19 +21,20 @@ hero:
 services:
   eyebrow: Services
   title: What we do
+  otherLabel: Other services
   items:
+    - category: own-investments
+      title: Own Investments and Development
+      text: Building our own development projects is the core of PT.CH. We source land, prepare and deliver residential and industrial projects and, together with landowners and capital partners, build a portfolio with long-term value potential. Our key project today is a residential development in Olomouc.
+      link:
+        label: Propose a partnership
+        emailSubject: Investment and joint development
     - category: development-management
       title: Development Management
       text: We represent investors in the preparation and delivery of development projects. We manage each phase of development and coordinate project teams and negotiations with public authorities, with a focus on budget, schedule and investment objectives.
       link:
         label: Enquire about development management
         emailSubject: Development management
-    - category: own-investments
-      title: Own Investments
-      text: We invest in our own residential and industrial projects. Together with landowners and capital partners, we develop investment opportunities with long-term value potential.
-      link:
-        label: Propose a partnership
-        emailSubject: Investment and joint development
     - category: brokerage
       title: Industrial Real Estate Brokerage
       text: We broker the lease and purchase of warehouse and production properties. We identify suitable locations, assess technical and economic parameters and guide clients through the entire selection process.
@@ -69,7 +70,7 @@ about:
   text: |-
     I founded PT.CH to bring together experience from international strategy consulting, managing large-scale investments, strategic procurement and real estate development in one independent investment and development company.
 
-    Today, PT.CH draws on this experience, our knowledge of the European real estate market and long-standing business relationships, both in our own investments and in representing our partners on the investor and tenant side.
+    Today, PT.CH draws on this experience, our knowledge of the European real estate market and long-standing business relationships above all in building its own portfolio of development projects. Alongside this, we represent our partners on the investor and tenant side.
 
     We believe that good projects come from bringing together the right people, modern technology and a disciplined approach to capital. Our ambition is to build long-term partnerships and deliver projects that stand the test of time and contribute to the quality of the places where we live.
   name: Tomáš Partsch

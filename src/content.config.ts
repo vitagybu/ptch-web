@@ -79,6 +79,8 @@ const home = defineCollection({
     services: z.object({
       eyebrow: z.string(),
       title: z.string(),
+      /** Label shown before the second item: the first item is the main activity. */
+      otherLabel: z.string().optional(),
       items: z.array(
         z.object({
           category,
