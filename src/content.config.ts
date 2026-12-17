@@ -161,9 +161,9 @@ const projects = defineCollection({
     /** Order-of-magnitude size, e.g. "approx. 150 apartments". */
     scale: z.string().optional(),
     summary: z.string(),
-    /** What PT.CH did on the project. */
+    /** What the company did on the project. */
     ourRole: z.string().optional(),
-    /** E.g. "Experience of the founder before PT.CH". */
+    /** E.g. "Experience of the founder before the company". */
     note: z.string().optional(),
     image: image.default({ src: '', alt: '' }),
 

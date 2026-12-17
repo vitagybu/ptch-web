@@ -4,7 +4,7 @@
  * (https://resend.com). Settings (Cloudflare Pages → Settings → Variables):
  *   RESEND_API_KEY  secret, required
  *   CONTACT_TO      default info@ptchgroup.cz
- *   CONTACT_FROM    default "Web PT.CH <web@pt-ch.cz>" (domain verified in Resend)
+ *   CONTACT_FROM    default "Web Partsch <web@pt-ch.cz>" (domain verified in Resend)
  * Answers JSON to the page script; without JavaScript it redirects to the
  * thank-you page.
  */
@@ -60,7 +60,7 @@ export async function onRequestPost({ request, env }) {
     method: 'POST',
     headers: { Authorization: `Bearer ${env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      from: env.CONTACT_FROM || 'Web PT.CH <web@pt-ch.cz>',
+      from: env.CONTACT_FROM || 'Web Partsch <web@pt-ch.cz>',
       to: [env.CONTACT_TO || 'info@ptchgroup.cz'],
       reply_to: data.email,
       subject: `Zpráva z webu${data.subject ? `: ${data.subject}` : ''} – ${data.name}`,
@@ -82,7 +82,7 @@ function reply(request, json, lang, ok, error) {
     });
   }
   if (ok) return Response.redirect(new URL(THANKS[lang], request.url).href, 303);
-  return new Response(`<!doctype html><meta charset="utf-8"><title>PT.CH</title><p>${FAIL[lang]}</p>`, {
+  return new Response(`<!doctype html><meta charset="utf-8"><title>Partsch</title><p>${FAIL[lang]}</p>`, {
     status: 400,
     headers: { 'Content-Type': 'text/html; charset=utf-8' },
   });

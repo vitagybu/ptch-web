@@ -4,7 +4,7 @@
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
 import ProjectEntry from '@/components/ProjectEntry.astro';
-import { t, routes, type Lang } from '@/i18n/ui';
+import { BRAND, t, routes, type Lang } from '@/i18n/ui';
 import { getProjects } from '@/lib/content';
 
 interface Props { lang: Lang }
@@ -18,10 +18,10 @@ const groups = [
   { title: l.statusCompleted, items: rest.filter((p) => p.data.status === 'completed') },
 ].filter((g) => g.items.length > 0);
 ---
-<Base lang={lang} title={`${l.projectsTitle} | PT.CH`} description={l.projectsLead} alternates={routes.projects}>
+<Base lang={lang} title={`${l.projectsTitle} | ${BRAND}`} description={l.projectsLead} alternates={routes.projects}>
   <section class="intro">
     <div class="wrap">
-      <span class="label">PT.CH</span>
+      <span class="label">{BRAND}</span>
       <h1>{l.projectsTitle}</h1>
       <p class="lead intro__lead">{l.projectsLead}</p>
     </div>

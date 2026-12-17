@@ -7,7 +7,7 @@ hasPage: true
 category: own-investments
 status: current
 years: Výstavba 2028–2030
-client: Vlastní investice PT.CH
+client: Vlastní investice Partsch
 location: Olomouc
 scale: Přibližně 150 bytů
 summary: V Olomouci momentálně připravujeme projekt pro přibližně 150 bytů. V této fázi připravujeme projekt a plánujeme výstavbu v letech 2028–2030.
@@ -50,8 +50,8 @@ cta:
     label: Domluvit jednání o projektu
     emailSubject: Olomouc – Rezidenční projekt
 seo:
-  title: Olomouc – Rezidenční projekt v přípravě | PT.CH
-  description: PT.CH připravuje v Olomouci rezidenční projekt pro přibližně 150 bytů s plánovanou výstavbou v letech 2028–2030.
+  title: Olomouc – Rezidenční projekt v přípravě | Partsch
+  description: Partsch připravuje v Olomouci rezidenční projekt pro přibližně 150 bytů s plánovanou výstavbou v letech 2028–2030.
 ---
 
 Ekonomiku projektu, strukturu financování a podmínky případného odkupu sdílíme individuálně.

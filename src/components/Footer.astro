@@ -1,6 +1,6 @@
 ---
 import Logo from './Logo.astro';
-import { t, routes, tel, type Lang } from '@/i18n/ui';
+import { BRAND, t, routes, tel, type Lang } from '@/i18n/ui';
 import { getSettings } from '@/lib/content';
 
 interface Props { lang: Lang }
@@ -12,7 +12,7 @@ const year = new Date().getFullYear();
 <footer class="footer">
   <div class="wrap footer__grid">
     <div>
-      <a href={routes.home[lang]} class="footer__logo" aria-label="PT.CH"><Logo /></a>
+      <a href={routes.home[lang]} class="footer__logo" aria-label={BRAND}><Logo /></a>
     </div>
     <div>
       {person.phone && <p><a href={tel(person.phone)}>{person.phone}</a></p>}
@@ -28,7 +28,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="footer__meta">
       <a href={routes.privacy[lang]}>{l.privacy}</a>
-      <span>© {year} PT.CH</span>
+      <span>© {year} {BRAND}</span>
     </div>
   </div>
 </footer>
@@ -37,7 +37,7 @@ const year = new Date().getFullYear();
   .footer { border-top: 1px solid var(--line); padding-block: 3.5rem; font-size: 0.9375rem; color: var(--muted); }
   .footer__grid { display: grid; gap: 2rem; grid-template-columns: 1fr; }
   @media (min-width: 48rem) { .footer__grid { grid-template-columns: 1.2fr 1fr 1.3fr 1fr; } }
-  .footer__logo { display: block; height: 1.125rem; }
+  .footer__logo { display: block; height: 1.5rem; }
   .footer__logo :global(.logo) { height: 100%; }
   .footer__name { color: var(--graphite); font-weight: 500; margin-bottom: 0.25rem; }
   .footer a { color: var(--graphite); }

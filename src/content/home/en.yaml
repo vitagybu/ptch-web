@@ -1,8 +1,8 @@
 seo:
-  title: PT.CH – a private Czech investment and development company
-  description: PT.CH builds its own portfolio of residential and industrial development projects. For investors and companies it also manages development projects, brokers industrial real estate and represents tenants.
+  title: Partsch – a private Czech investment and development company
+  description: Partsch builds its own portfolio of residential and industrial development projects. For investors and companies it also manages development projects, brokers industrial real estate and represents tenants.
 hero:
-  eyebrow: PT.CH
+  eyebrow: Partsch
   title: A private investment and development company
   lead: We build our own portfolio of residential and industrial projects – from choosing the land to the finished building. We also offer our experience to investors and companies.
   primaryCta: Selected projects
@@ -14,7 +14,7 @@ services:
   title: What we do
   pillars:
     - title: Own Investments and Development
-      text: Building our own portfolio is the core of PT.CH. We source land and prepare and deliver residential and industrial projects – on our own and together with landowners and capital partners. We also offer the experience from our own projects to investors, managing their developments.
+      text: Building our own portfolio is the core of Partsch. We source land and prepare and deliver residential and industrial projects – on our own and together with landowners and capital partners. We also offer the experience from our own projects to investors, managing their developments.
       items:
         - Own and joint investments
         - Development management for investors
@@ -42,18 +42,18 @@ partners:
       logo: /uploads/partneri/artera-atelier.png
 about:
   eyebrow: About
-  title: About PT.CH
+  title: About Partsch
   text: |-
-    I founded PT.CH to bring together experience from international strategy consulting, managing large-scale investments, strategic procurement and real estate development in one independent investment and development company.
+    I founded Partsch to bring together experience from international strategy consulting, managing large-scale investments, strategic procurement and real estate development in one independent investment and development company.
 
-    Today, PT.CH draws on this experience, our knowledge of the European real estate market and long-standing business relationships above all in building its own portfolio of development projects. Alongside this, we represent our partners on the investor and tenant side.
+    Today, Partsch draws on this experience, our knowledge of the European real estate market and long-standing business relationships above all in building its own portfolio of development projects. Alongside this, we represent our partners on the investor and tenant side.
 
     We believe that good projects come from bringing together the right people, modern technology and a disciplined approach to capital. Our ambition is to build long-term partnerships and deliver projects that stand the test of time and contribute to the quality of the places where we live.
   name: Tomáš Partsch
   role: Founder & CEO
   photo:
     src: ""
-    alt: Tomáš Partsch, founder and CEO of PT.CH
+    alt: Tomáš Partsch, founder and CEO of Partsch
   careerLabel: Previous roles
   career: []
   linkedinLabel: LinkedIn profile

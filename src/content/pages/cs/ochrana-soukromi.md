@@ -1,6 +1,6 @@
 ---
 title: Ochrana osobních údajů
-description: Jak PT.CH nakládá s osobními údaji návštěvníků webu a těch, kdo nás kontaktují.
+description: Jak Partsch nakládá s osobními údaji návštěvníků webu a těch, kdo nás kontaktují.
 updated: 2026-12-17
 ---
 

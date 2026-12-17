@@ -1,7 +1,7 @@
 ---
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
-import { t, formatDate, type Lang } from '@/i18n/ui';
+import { BRAND, t, formatDate, type Lang } from '@/i18n/ui';
 import { getPage } from '@/lib/content';
 
 interface Props { lang: Lang; slug: string; alternates: Record<Lang, string> }
@@ -9,7 +9,7 @@ const { lang, slug, alternates } = Astro.props;
 const page = await getPage(lang, slug);
 const { Content } = await render(page);
 ---
-<Base lang={lang} title={`${page.data.title} | PT.CH`} description={page.data.description} alternates={alternates}>
+<Base lang={lang} title={`${page.data.title} | ${BRAND}`} description={page.data.description} alternates={alternates}>
   <article class="section">
     <div class="wrap">
       <h1>{page.data.title}</h1>

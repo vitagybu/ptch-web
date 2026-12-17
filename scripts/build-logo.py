@@ -1,30 +1,69 @@
-"""Generates public/logo.svg and public/favicon.svg from Inter Medium outlines.
-Re-run only if the logotype changes: python3 scripts/build-logo.py (needs: pip install fonttools)."""
+"""Generates the Partsch logotype from Source Serif 4 Light outlines:
+  public/logo.svg       "Partsch." in ink blue, the full stop in crimson
+  public/logo-white.svg the same in white (full stop stays crimson), for dark backgrounds
+  public/favicon.svg    serif "P." (Semibold) in white on an ink-blue square
+Re-run only if the logotype changes: python3 scripts/build-logo.py (needs: pip install fonttools brotli).
+The text is converted to outlines, so the logo looks the same without the font installed."""
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
-f = TTFont('node_modules/@fontsource/inter/files/inter-latin-500-normal.woff')
-gs = f.getGlyphSet(); cmap = f.getBestCmap(); upm = f['head'].unitsPerEm
-cap = f['OS/2'].sCapHeight; hm = f['hmtx']
-INK, CRIMSON = '#13294B', '#B3202E'
+from fontTools.pens.boundsPen import BoundsPen
+
+f = TTFont('node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-300-normal.woff2')
+gs = f.getGlyphSet(); cmap = f.getBestCmap(); hm = f['hmtx']
+INK, CRIMSON, WHITE = '#13294B', '#B3202E', '#FFFFFF'
+UPM = f['head'].unitsPerEm
+TRACK = -0.012 * UPM  # same slight tightening as the headings on the site
+
+
 def glyph(ch):
-    n = cmap[ord(ch)]; p = SVGPathPen(gs); gs[n].draw(p); return p.getCommands(), hm[n][0]
-track = -0.01 * upm; gap = 0.066 * upm; r = 0.11 * upm
-x = 0; parts = []
-for ch in 'PT':
-    d, adv = glyph(ch); parts.append((x, d)); x += adv + track
-x += gap; dot_cx = x + r; x += 2 * r + gap
-for ch in 'CH':
-    d, adv = glyph(ch); parts.append((x, d)); x += adv + track
-paths = ''.join(f'<path transform="translate({px:.0f} 0)" d="{d}"/>' for px, d in parts)
-pad = 0
-svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-cap} {x:.0f} {cap}" role="img" aria-label="PT.CH">'
-       f'<g transform="scale(1 -1)" fill="{INK}">{paths}</g>'
-       f'<circle cx="{dot_cx:.0f}" cy="{-cap/2:.0f}" r="{r:.0f}" fill="{CRIMSON}"/></svg>\n')
-open('public/logo.svg', 'w').write(svg)
-# favicon: "PT" in white on ink square
-d1, a1 = glyph('P'); d2, a2 = glyph('T'); w = a1 + a2 + track; s = 2048
-fx = (s - w) / 2; fy = (s + cap) / 2
-fav = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s} {s}"><rect width="{s}" height="{s}" fill="{INK}"/>'
-       f'<g transform="translate({fx:.0f} {fy:.0f}) scale(1 -1)" fill="#fff"><path d="{d1}"/><path transform="translate({a1+track:.0f} 0)" d="{d2}"/></g></svg>\n')
+    name = cmap[ord(ch)]
+    pen = SVGPathPen(gs); gs[name].draw(pen)
+    bounds = BoundsPen(gs); gs[name].draw(bounds)
+    return pen.getCommands(), hm[name][0], bounds.bounds
+
+
+def setline(text):
+    """Returns positioned paths, total advance and the ink bounds of a word."""
+    x, parts = 0.0, []
+    x0 = y0 = float('inf'); x1 = y1 = float('-inf')
+    for i, ch in enumerate(text):
+        d, adv, b = glyph(ch)
+        parts.append((x, d, ch))
+        if b:
+            x0, y0 = min(x0, x + b[0]), min(y0, b[1])
+            x1, y1 = max(x1, x + b[2]), max(y1, b[3])
+        x += adv + (TRACK if i < len(text) - 1 else 0)
+    return parts, (x0, y0, x1, y1)
+
+
+def wordmark(color):
+    parts, (x0, y0, x1, y1) = setline('Partsch.')
+    pad = 0.02 * UPM
+    w, h = x1 - x0 + 2 * pad, y1 - y0 + 2 * pad
+    paths = ''.join(
+        f'<path transform="translate({px - x0 + pad:.0f} 0)" fill="{CRIMSON if ch == "." else color}" d="{d}"/>'
+        for px, d, ch in parts
+    )
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="Partsch">'
+            f'<g transform="translate(0 {y1 + pad:.0f}) scale(1 -1)">{paths}</g></svg>\n')
+
+
+open('public/logo.svg', 'w').write(wordmark(INK))
+open('public/logo-white.svg', 'w').write(wordmark(WHITE))
+
+# Favicon: "P." centred on the ink square, in the Semibold cut so it stays legible at 16 px.
+f = TTFont('node_modules/@fontsource/source-serif-4/files/source-serif-4-latin-600-normal.woff2')
+gs = f.getGlyphSet(); cmap = f.getBestCmap(); hm = f['hmtx']
+parts, (x0, y0, x1, y1) = setline('P.')
+S = 2048
+scale = (S * 0.62) / (y1 - y0)
+gw, gh = (x1 - x0) * scale, (y1 - y0) * scale
+tx, ty = (S - gw) / 2 - x0 * scale, (S + gh) / 2 + y0 * scale
+paths = ''.join(
+    f'<path transform="translate({px:.0f} 0)" fill="{CRIMSON if ch == "." else WHITE}" d="{d}"/>'
+    for px, d, ch in parts
+)
+fav = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}"><rect width="{S}" height="{S}" fill="{INK}"/>'
+       f'<g transform="translate({tx:.0f} {ty:.0f}) scale({scale:.4f} {-scale:.4f})">{paths}</g></svg>\n')
 open('public/favicon.svg', 'w').write(fav)
-print('logo width units', round(x))
+print('ok')

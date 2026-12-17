@@ -7,7 +7,7 @@ hasPage: true
 category: own-investments
 status: current
 years: Construction 2028–2030
-client: PT.CH own investment
+client: Partsch own investment
 location: Olomouc
 scale: Approx. 150 apartments
 summary: In Olomouc we are currently preparing a project of approximately 150 apartments. At this stage we are preparing the project, with construction planned for 2028–2030.
@@ -50,8 +50,8 @@ cta:
     label: Arrange a project meeting
     emailSubject: Olomouc – Residential Project
 seo:
-  title: Olomouc – Residential Project in preparation | PT.CH
-  description: PT.CH is preparing a residential project of approximately 150 apartments in Olomouc, with construction planned for 2028–2030.
+  title: Olomouc – Residential Project in preparation | Partsch
+  description: Partsch is preparing a residential project of approximately 150 apartments in Olomouc, with construction planned for 2028–2030.
 ---
 
 We share the project economics, financing structure and the terms of a possible acquisition individually.

@@ -171,7 +171,7 @@ collections:
           widget: image
           required: false
     - name: about
-      label: 05 O PT.CH a zakladatel
+      label: 05 O společnosti a zakladatel
       widget: object
       fields:
       - name: eyebrow
@@ -385,7 +385,7 @@ collections:
           widget: image
           required: false
     - name: about
-      label: 05 O PT.CH a zakladatel
+      label: 05 O společnosti a zakladatel
       widget: object
       fields:
       - name: eyebrow
