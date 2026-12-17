@@ -24,6 +24,7 @@
   --muted: #6a707a;        /* 4.99:1 on white */
   --muted-on-ink: #9fb0c8; /* 6.58:1 on ink */
   --muted-on-green: #9ccbb0; /* 4.57:1 on green */
+  --stone: #f5f3ee;        /* warm light background of the services band */
 
   /* Type */
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -81,7 +82,14 @@ p { margin: 0 0 1em; }
 p:last-child { margin-bottom: 0; }
 
 a { color: inherit; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
-a:hover { text-decoration-thickness: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  a:hover { text-decoration-thickness: 2px; }
+}
+
+/* Touch: no grey flash, no double-tap zoom delay, a short press feedback. */
+a, button, .btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn:active, button:active { opacity: 0.88; }
+.selectable { user-select: text; overflow-wrap: anywhere; }
 
 :focus-visible {
   outline: 2px solid var(--ink);
@@ -136,9 +144,11 @@ a:hover { text-decoration-thickness: 2px; }
   text-decoration: none;
   transition: background-color 0.15s, color 0.15s;
 }
-.btn:hover { background: var(--white); color: var(--ink); }
 .on-dark .btn { background: var(--white); color: var(--ink); border-color: var(--white); }
-.on-dark .btn:hover { background: var(--ink); color: var(--white); }
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { background: var(--white); color: var(--ink); }
+  .on-dark .btn:hover { background: var(--ink); color: var(--white); }
+}
 
 /* Text link with arrow. Arrow is crimson on white, light blue on dark. */
 .arrow-link {
@@ -152,7 +162,9 @@ a:hover { text-decoration-thickness: 2px; }
   padding-bottom: 0.15rem;
 }
 .arrow-link::after { content: '→'; color: var(--crimson); transition: transform 0.15s; }
-.arrow-link:hover::after { transform: translateX(0.25rem); }
+@media (hover: hover) and (pointer: fine) {
+  .arrow-link:hover::after { transform: translateX(0.25rem); }
+}
 .on-dark .arrow-link { color: var(--white); }
 .on-dark .arrow-link::after { color: var(--muted-on-ink); }
 
@@ -185,22 +197,6 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* Secondary button: outlined ink on white */
 .btn--secondary { background: var(--white); color: var(--ink); }
-.btn--secondary:hover { background: var(--ink); color: var(--white); }
-
-/*
- * Quiet entrance of content rows while scrolling. Pure CSS, only in browsers
- * that support scroll-driven animations and only without reduced motion.
- */
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .reveal {
-      animation: reveal linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 40%;
-    }
-    @keyframes reveal {
-      from { opacity: 0; transform: translateY(1.5rem); }
-      to { opacity: 1; transform: none; }
-    }
-  }
+@media (hover: hover) and (pointer: fine) {
+  .btn--secondary:hover { background: var(--ink); color: var(--white); }
 }

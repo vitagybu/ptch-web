@@ -2,7 +2,7 @@
 // Overview of current and completed projects: the highlighted project on top,
 // then all other projects and references with their key facts.
 import Base from '@/layouts/Base.astro';
-import PhotoSlides from '@/components/PhotoSlides.astro';
+import Photo from '@/components/Photo.astro';
 import ProjectEntry from '@/components/ProjectEntry.astro';
 import { t, routes, type Lang } from '@/i18n/ui';
 import { getProjects } from '@/lib/content';
@@ -30,7 +30,7 @@ const groups = [
   {featured.map((p) => (
     <section class="wrap featured" aria-label={l.featured}>
       <a class="card" href={p.data.hasPage ? routes.project(p.slug)[lang] : undefined}>
-        <PhotoSlides images={[p.data.image, ...p.data.gallery]} lang={lang} ratio="16 / 9" />
+        <Photo src={p.data.image.src} alt={p.data.image.alt} lang={lang} ratio="16 / 9" />
         <div class="card__text">
           <span class="label">{l.featured}{p.data.phase && ` ${p.data.phase.toLowerCase()}`}</span>
           <h2 class="card__title">{p.data.title}</h2>
@@ -65,7 +65,7 @@ const groups = [
   .card__text { padding: clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; }
   .card__text .label { margin: 0; }
   .card__title { font-size: var(--fs-h2); }
-  .card:hover .card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+  @media (hover: hover) and (pointer: fine) { .card:hover .card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; } }
 
   .group { padding-top: clamp(3.5rem, 7vw, 6rem); }
   .group + .group { padding-top: 0; }

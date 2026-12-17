@@ -44,10 +44,11 @@ Doporučuji vytvořit účty na firemní e-mail, ideálně sdílený typu `web@�
 | Vizualizace | Projekty → Olomouc → Vizualizace → přidat obrázek a **datum** (do té doby se zobrazí „v přípravě“) |
 | Logo architekta | Projekty → Olomouc → Spolupracujeme → Logo |
 | Nová reference | Projekty → New → vyplnit období, klienta, lokalitu, oblast služeb, stav |
-| Fotografie v pozadí úvodu (střídají se pod modrou) | Hlavní stránka → 01 Úvodní obrazovka → Fotografie v pozadí úvodu. První je hlavní (např. Olomouc). Nahrajte v české i v anglické verzi. |
-| Více fotek u projektu (střídají se) | Projekty → projekt → Další fotografie (střídají se s hlavní). |
-| Partneři a jejich loga | Hlavní stránka → 03b Partneři. Bez loga se zobrazí název firmy. |
-| Tři principy pod nadpisem | Hlavní stránka → 01 Úvodní obrazovka → Principy. |
+| Karty projektů na hlavní stránce | Vznikají samy ze sekce Projekty (pořadí = „Pořadí“). Bez fotky se zobrazí modrá (probíhající) nebo béžová (realizované) plocha s rozsahem a lokalitou; s fotkou se zobrazí první fotka pod modrou. |
+| Více fotek u projektu | Projekty → projekt → Další fotografie. Na kartě je jen první fotka a počet, celá galerie je na stránce projektu. |
+| Činnosti (dvě oblasti vedle sebe) | Hlavní stránka → 03 Čemu se věnujeme → Oblasti. Každá má název, popis a seznam činností. |
+| Partneři a jejich loga | Hlavní stránka → 04 Partneři. Bez loga se zobrazí název firmy. |
+| Fotografie nebo principy v úvodu (nepovinné) | Hlavní stránka → 01 Úvodní obrazovka. Prázdné = čistý modrý úvod (doporučeno). |
 | Texty hlavní stránky | Hlavní stránka – česky / anglicky |
 | Telefon, e-mail, LinkedIn, IČO, sídlo | Kontakty a firemní údaje |
 | Skrýt projekt | Projekty → „Skrýt na webu (koncept)“ |
@@ -56,6 +57,10 @@ Každá jazyková verze má svou záložku – po změně češtiny nezapomeňte
 Uložení (**Save**) = zveřejnění, web se aktualizuje asi do 1–2 minut. Každá změna se dá na GitHubu vrátit.
 
 Popis obrázku („alt“) vyplňujte vždy – čte ho software pro nevidomé a vyhledávače.
+
+Česká typografie se řeší sama: při sestavení webu se za jednopísmenné předložky a spojky
+(a, i, k, o, s, u, v, z) a do čísel s jednotkou („45 000 m²“) vloží nezlomitelná mezera.
+Pište běžné mezery.
 
 ## 4. Další projekt s vlastní stránkou
 
@@ -66,7 +71,7 @@ V administraci *Projekty → New* a zaškrtnout „Má vlastní stránku“. Zv�
 
 - [ ] Firemní údaje (obchodní firma, IČO, sídlo, spisová značka) – vše s „DOPLNIT“
 - [ ] Portrét a fotografie Olomouce (park s dominantou města)
-- [ ] Loga partnerů jsou převedená z obrázků; ostřejší verze (SVG) od partnerů lze nahrát v Hlavní stránka → 03b Partneři
+- [ ] Loga partnerů jsou převedená z obrázků; ostřejší verze (SVG) od partnerů lze nahrát v Hlavní stránka → 04 Partneři
 - [ ] Odkaz na LinkedIn
 - [ ] Právní kontrola textu Ochrana osobních údajů
 - [ ] Kontrola anglických textů rodilým mluvčím (pracovní překlad)

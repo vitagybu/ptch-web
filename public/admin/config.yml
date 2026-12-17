@@ -63,14 +63,14 @@ collections:
         label: Úvodní text
         widget: text
       - name: primaryCta
-        label: Hlavní tlačítko (vede na kontakt)
+        label: Hlavní tlačítko (vede na projekty)
         widget: string
       - name: secondaryCta
-        label: Druhé tlačítko (vede na činnosti)
+        label: Druhé tlačítko (vede na kontakt)
         widget: string
       - name: principles
         label: Principy (zobrazí se pod nadpisem)
-        hint: Krátké fráze, ideálně tři. Prázdné = nezobrazí se.
+        hint: Krátké fráze. Prázdné = nezobrazí se (doporučeno, úvod má být stručný).
         widget: list
         required: false
         field:
@@ -78,8 +78,8 @@ collections:
           label: Princip
           widget: string
       - name: slides
-        label: Fotografie v pozadí úvodu (střídají se pod modrou)
-        hint: První fotografie je hlavní (např. Olomouc). Dále ilustrativní fotografie staveb a bydlení. Na šířku, ideálně 2400 px.
+        label: Fotografie v pozadí úvodu (nepovinné, pod modrou)
+        hint: Prázdné = čistě modrý úvod (doporučeno). Více fotografií se pomalu střídá. Na šířku, ideálně 2400 px.
         widget: list
         required: false
         fields:
@@ -90,60 +90,8 @@ collections:
           label: Popis (nepovinné)
           widget: string
           required: false
-    - name: services
-      label: 02 Čemu se věnujeme
-      widget: object
-      fields:
-      - name: eyebrow
-        label: Nadtitulek
-        widget: string
-      - name: title
-        label: Titulek
-        widget: string
-      - name: otherLabel
-        label: Nadpis před dalšími činnostmi (2.–4.)
-        hint: První činnost je hlavní; před druhou se zobrazí tento nadpis. Prázdné = nezobrazí se.
-        widget: string
-        required: false
-      - name: items
-        label: Činnosti
-        widget: list
-        fields:
-        - name: category
-          label: Oblast
-          widget: select
-          options:
-          - label: Řízení developerských projektů
-            value: development-management
-          - label: Vlastní investice
-            value: own-investments
-          - label: Zprostředkování průmyslových nemovitostí
-            value: brokerage
-          - label: Zastupování nájemců a řízení fit-outu
-            value: tenant-representation
-        - name: kicker
-          label: Malý popisek nad nadpisem (anglický název)
-          widget: string
-          required: false
-        - name: title
-          label: Název
-          widget: string
-        - name: text
-          label: Popis
-          widget: text
-        - name: link
-          label: Odkaz na kontaktní formulář
-          widget: object
-          fields:
-          - name: label
-            label: Text odkazu
-            widget: string
-          - name: emailSubject
-            label: Téma zprávy (předvyplní se ve formuláři)
-            widget: string
-            required: false
     - name: projects
-      label: 03 Projekty (texty bloku)
+      label: 02 Projekty (texty bloku)
       widget: object
       fields:
       - name: eyebrow
@@ -153,13 +101,45 @@ collections:
         label: Titulek
         widget: string
       - name: featuredLinkLabel
-        label: Text odkazu na hlavní projekt
+        label: Text odkazu na detail projektu (na kartě)
         widget: string
       - name: allLinkLabel
-        label: Text odkazu na všechny projekty
+        label: Text odkazu na stránku Projekty
         widget: string
+    - name: services
+      label: 03 Čemu se věnujeme
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: title
+        label: Titulek
+        widget: string
+      - name: pillars
+        label: Oblasti (zobrazí se vedle sebe, ideálně dvě)
+        widget: list
+        fields:
+        - name: title
+          label: Název oblasti
+          widget: string
+        - name: text
+          label: Popis
+          widget: text
+        - name: items
+          label: Jednotlivé činnosti (jeden řádek = jedna činnost)
+          widget: list
+          required: false
+          field:
+            name: item
+            label: Činnost
+            widget: string
+      - name: note
+        label: Poznámka pod oblastmi (nepovinné)
+        widget: text
+        required: false
     - name: partners
-      label: 03b Partneři
+      label: 04 Partneři
       widget: object
       required: false
       fields:
@@ -191,7 +171,7 @@ collections:
           widget: image
           required: false
     - name: about
-      label: 04 O PT.CH a zakladatel
+      label: 05 O PT.CH a zakladatel
       widget: object
       fields:
       - name: eyebrow
@@ -238,7 +218,7 @@ collections:
         label: Text odkazu na LinkedIn
         widget: string
     - name: contact
-      label: 05 Kontakt
+      label: 06 Kontakt
       widget: object
       fields:
       - name: eyebrow
@@ -297,14 +277,14 @@ collections:
         label: Úvodní text
         widget: text
       - name: primaryCta
-        label: Hlavní tlačítko (vede na kontakt)
+        label: Hlavní tlačítko (vede na projekty)
         widget: string
       - name: secondaryCta
-        label: Druhé tlačítko (vede na činnosti)
+        label: Druhé tlačítko (vede na kontakt)
         widget: string
       - name: principles
         label: Principy (zobrazí se pod nadpisem)
-        hint: Krátké fráze, ideálně tři. Prázdné = nezobrazí se.
+        hint: Krátké fráze. Prázdné = nezobrazí se (doporučeno, úvod má být stručný).
         widget: list
         required: false
         field:
@@ -312,8 +292,8 @@ collections:
           label: Princip
           widget: string
       - name: slides
-        label: Fotografie v pozadí úvodu (střídají se pod modrou)
-        hint: První fotografie je hlavní (např. Olomouc). Dále ilustrativní fotografie staveb a bydlení. Na šířku, ideálně 2400 px.
+        label: Fotografie v pozadí úvodu (nepovinné, pod modrou)
+        hint: Prázdné = čistě modrý úvod (doporučeno). Více fotografií se pomalu střídá. Na šířku, ideálně 2400 px.
         widget: list
         required: false
         fields:
@@ -324,60 +304,8 @@ collections:
           label: Popis (nepovinné)
           widget: string
           required: false
-    - name: services
-      label: 02 Čemu se věnujeme
-      widget: object
-      fields:
-      - name: eyebrow
-        label: Nadtitulek
-        widget: string
-      - name: title
-        label: Titulek
-        widget: string
-      - name: otherLabel
-        label: Nadpis před dalšími činnostmi (2.–4.)
-        hint: První činnost je hlavní; před druhou se zobrazí tento nadpis. Prázdné = nezobrazí se.
-        widget: string
-        required: false
-      - name: items
-        label: Činnosti
-        widget: list
-        fields:
-        - name: category
-          label: Oblast
-          widget: select
-          options:
-          - label: Řízení developerských projektů
-            value: development-management
-          - label: Vlastní investice
-            value: own-investments
-          - label: Zprostředkování průmyslových nemovitostí
-            value: brokerage
-          - label: Zastupování nájemců a řízení fit-outu
-            value: tenant-representation
-        - name: kicker
-          label: Malý popisek nad nadpisem (anglický název)
-          widget: string
-          required: false
-        - name: title
-          label: Název
-          widget: string
-        - name: text
-          label: Popis
-          widget: text
-        - name: link
-          label: Odkaz na kontaktní formulář
-          widget: object
-          fields:
-          - name: label
-            label: Text odkazu
-            widget: string
-          - name: emailSubject
-            label: Téma zprávy (předvyplní se ve formuláři)
-            widget: string
-            required: false
     - name: projects
-      label: 03 Projekty (texty bloku)
+      label: 02 Projekty (texty bloku)
       widget: object
       fields:
       - name: eyebrow
@@ -387,13 +315,45 @@ collections:
         label: Titulek
         widget: string
       - name: featuredLinkLabel
-        label: Text odkazu na hlavní projekt
+        label: Text odkazu na detail projektu (na kartě)
         widget: string
       - name: allLinkLabel
-        label: Text odkazu na všechny projekty
+        label: Text odkazu na stránku Projekty
         widget: string
+    - name: services
+      label: 03 Čemu se věnujeme
+      widget: object
+      fields:
+      - name: eyebrow
+        label: Nadtitulek
+        widget: string
+      - name: title
+        label: Titulek
+        widget: string
+      - name: pillars
+        label: Oblasti (zobrazí se vedle sebe, ideálně dvě)
+        widget: list
+        fields:
+        - name: title
+          label: Název oblasti
+          widget: string
+        - name: text
+          label: Popis
+          widget: text
+        - name: items
+          label: Jednotlivé činnosti (jeden řádek = jedna činnost)
+          widget: list
+          required: false
+          field:
+            name: item
+            label: Činnost
+            widget: string
+      - name: note
+        label: Poznámka pod oblastmi (nepovinné)
+        widget: text
+        required: false
     - name: partners
-      label: 03b Partneři
+      label: 04 Partneři
       widget: object
       required: false
       fields:
@@ -425,7 +385,7 @@ collections:
           widget: image
           required: false
     - name: about
-      label: 04 O PT.CH a zakladatel
+      label: 05 O PT.CH a zakladatel
       widget: object
       fields:
       - name: eyebrow
@@ -472,7 +432,7 @@ collections:
         label: Text odkazu na LinkedIn
         widget: string
     - name: contact
-      label: 05 Kontakt
+      label: 06 Kontakt
       widget: object
       fields:
       - name: eyebrow

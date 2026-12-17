@@ -34,7 +34,7 @@ const l = t(lang);
   </div>
   <label class="cform__field">
     <span class="cform__label">{l.formEmail}</span>
-    <input type="email" name="email" required maxlength="200" autocomplete="email" />
+    <input type="email" name="email" required maxlength="200" autocomplete="email" inputmode="email" />
   </label>
   <label class="cform__field">
     <span class="cform__label">{l.formMessage}</span>
@@ -115,12 +115,12 @@ const l = t(lang);
   .cform__label { font-size: 0.9375rem; font-weight: 500; color: var(--white); }
   .cform__opt { font-weight: 400; color: var(--muted-on-ink); }
   .cform input, .cform textarea {
-    width: 100%; font: inherit; color: var(--white);
+    width: 100%; font: inherit; font-size: max(1rem, 16px); color: var(--white);
     background: transparent; border: 0; border-bottom: 1px solid var(--muted-on-ink);
     border-radius: 0; padding: 0.5rem 0; resize: vertical;
   }
   .cform textarea { border: 1px solid var(--muted-on-ink); padding: 0.75rem; min-height: 8rem; }
-  .cform input:hover, .cform textarea:hover { border-color: var(--white); }
+  @media (hover: hover) and (pointer: fine) { .cform input:hover, .cform textarea:hover { border-color: var(--white); } }
   .cform input:focus-visible, .cform textarea:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; border-color: var(--white); }
   .cform__trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
   .cform__topic { margin: 0; color: var(--white); }

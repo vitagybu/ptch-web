@@ -28,7 +28,7 @@ const image = z.object({
 
 const link = z.object({
   label: z.string(),
-  /** Subject pre-filled in the visitor's e-mail program. */
+  /** Topic pre-filled in the contact form. */
   emailSubject: z.string().optional(),
 });
 
@@ -71,26 +71,25 @@ const home = defineCollection({
       lead: z.string(),
       primaryCta: z.string(),
       secondaryCta: z.string(),
-      /** Company principles shown under the title, e.g. three short phrases. */
+      /** Company principles shown under the title (optional, empty = hidden). */
       principles: z.array(z.string()).default([]),
-      /** Photos cross-fading under the ink-blue intro. */
+      /** Photos under the ink-blue intro (optional, empty = plain ink blue). */
       slides: z.array(z.object({ src: z.string(), alt: z.string().default('') })).default([]),
     }),
+    /** What we do: two groups of services side by side, no buttons. */
     services: z.object({
       eyebrow: z.string(),
       title: z.string(),
-      /** Label shown before the second item: the first item is the main activity. */
-      otherLabel: z.string().optional(),
-      items: z.array(
+      pillars: z.array(
         z.object({
-          category,
-          /** Small label above the heading (English name in the Czech version). */
-          kicker: z.string().optional(),
           title: z.string(),
           text: z.string(),
-          link,
+          /** The individual services of the group, one line each. */
+          items: z.array(z.string()).default([]),
         }),
       ),
+      /** Short sentence under both groups (optional). */
+      note: z.string().optional(),
     }),
     projects: z.object({
       eyebrow: z.string(),

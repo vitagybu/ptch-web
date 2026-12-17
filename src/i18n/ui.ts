@@ -24,7 +24,7 @@ export const ui = {
     statusCurrent: 'Probíhající',
     statusCompleted: 'Realizované',
     featured: 'Projekty',
-    gallery: 'Lokalita',
+    gallery: 'Fotografie',
     partners: 'Spolupracujeme',
     projectsLead: 'Současné a realizované projekty PT.CH v oblasti developmentu, investic a průmyslových nemovitostí.',
     references: 'Další projekty a reference',
@@ -64,6 +64,9 @@ export const ui = {
     thanksText: 'Zpráva byla odeslána. Ozveme se vám co nejdříve.',
     notFoundTitle: 'Stránka nenalezena',
     notFoundText: 'Tato stránka neexistuje nebo byla přesunuta.',
+    swipe: 'Posunout',
+    copy: 'Kopírovat',
+    copied: 'Zkopírováno',
   },
   en: {
     htmlLang: 'en',
@@ -82,7 +85,7 @@ export const ui = {
     statusCurrent: 'Ongoing',
     statusCompleted: 'Completed',
     featured: 'Projects',
-    gallery: 'Location',
+    gallery: 'Photos',
     partners: 'Working with',
     projectsLead: 'Current and completed PT.CH projects in development, investment and industrial real estate.',
     references: 'Other projects and references',
@@ -122,10 +125,19 @@ export const ui = {
     thanksText: 'Your message has been sent. We will get back to you soon.',
     notFoundTitle: 'Page not found',
     notFoundText: 'This page does not exist or has been moved.',
+    swipe: 'Swipe',
+    copy: 'Copy',
+    copied: 'Copied',
   },
 } as const;
 
 export const t = (lang: Lang) => ui[lang];
+
+/** "3 fotografie", "6 fotografií", "1 photo", "4 photos". */
+export const photoCount = (n: number, lang: Lang) =>
+  lang === 'cs'
+    ? `${n} ${n === 1 ? 'fotografie' : n < 5 ? 'fotografie' : 'fotografií'}`
+    : `${n} ${n === 1 ? 'photo' : 'photos'}`;
 
 /** Names of the four service areas, used on project cards. */
 export const categories = {

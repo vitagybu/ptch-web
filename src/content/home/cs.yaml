@@ -5,57 +5,29 @@ hero:
   eyebrow: PT.CH
   title: Soukromá investiční a developerská společnost
   lead: Budujeme vlastní portfolio rezidenčních a průmyslových projektů – od výběru pozemku po dokončenou stavbu. Své zkušenosti nabízíme také investorům a firmám.
-  primaryCta: Domluvit schůzku
-  secondaryCta: Naše služby
-  principles:
-    - Udržitelné projekty
-    - Inovativní přístup
-    - Partnerství a komunita
-  slides:
-    - src: /uploads/olomouc-horni-namesti-letecky.webp
-      alt: Horní náměstí v Olomouci z ptačí perspektivy
-    - src: /uploads/olomouc-barevna-ulice.webp
-      alt: Barevné domy v ulici olomouckého centra
-    - src: /uploads/olomouc-sloup-noc.webp
-      alt: Sloup Nejsvětější Trojice v noci
+  primaryCta: Vybrané projekty
+  secondaryCta: Kontakt
+  principles: []
+  slides: []
 services:
   eyebrow: Činnosti
   title: Čemu se věnujeme
-  otherLabel: Další činnosti
-  items:
-    - category: own-investments
-      kicker: Own Investments
-      title: Vlastní investice a development
-      text: Hlavní náplní PT.CH je budování vlastních developerských projektů. Vyhledáváme pozemky, připravujeme a realizujeme rezidenční a průmyslové projekty a společně s vlastníky pozemků a kapitálovými partnery tak budujeme portfolio s potenciálem dlouhodobého zhodnocení. Klíčovým projektem je dnes rezidenční projekt v Olomouci.
-      link:
-        label: Nabídnout spolupráci
-        emailSubject: Investice a společný rozvoj
-    - category: development-management
-      kicker: Development Management
-      title: Řízení developerských projektů
-      text: Zastupujeme investory při přípravě a realizaci developerských projektů. Řídíme jednotlivé fáze developmentu, koordinujeme projektové týmy a jednání s veřejnou správou s důrazem na dodržení rozpočtu, harmonogramu a investičních cílů.
-      link:
-        label: Poptat řízení projektu
-        emailSubject: Řízení developerského projektu
-    - category: brokerage
-      kicker: Industrial Real Estate Brokerage
-      title: Zprostředkování průmyslových nemovitostí
-      text: Zprostředkováváme pronájem a koupi skladových a výrobních nemovitostí. Vyhledáváme vhodné lokality, posuzujeme technické a ekonomické parametry a provázíme klienty celým procesem výběru nemovitosti.
-      link:
-        label: Hledám nemovitost
-        emailSubject: Hledáme skladovou nebo výrobní nemovitost
-    - category: tenant-representation
-      kicker: Tenant Representation & Fit-Out Management
-      title: Zastupování nájemců a řízení fit-outu
-      text: Pro společnosti bez vlastního realitního či nákupního týmu zajišťujeme vyjednávání obchodních a nájemních podmínek s developery. Koordinujeme technickou specifikaci, realizaci klientských úprav i přípravu nemovitostí na klíč až po jejich předání k užívání.
-      link:
-        label: Poptat zastoupení
-        emailSubject: Zastoupení nájemce a fit-out
+  pillars:
+    - title: Vlastní investice a development
+      text: Hlavní náplní PT.CH je budování vlastního portfolia. Vyhledáváme pozemky, připravujeme a realizujeme rezidenční a průmyslové projekty – samostatně i společně s vlastníky pozemků a kapitálovými partnery. Zkušenosti z vlastních projektů nabízíme také investorům při řízení jejich developmentu.
+      items:
+        - Vlastní a společné investice
+        - Řízení developerských projektů pro investory
+    - title: Průmyslové nemovitosti a nájemci
+      text: Zprostředkováváme pronájem a koupi skladových a výrobních nemovitostí. Firmám bez vlastního realitního týmu vyjednáváme obchodní a nájemní podmínky a řídíme klientské úpravy a fit-out až po předání k užívání.
+      items:
+        - Zprostředkování průmyslových nemovitostí
+        - Zastupování nájemců a řízení fit-outu
 projects:
   eyebrow: Projekty
-  title: Další projekty a reference
+  title: Vybrané projekty a reference
   featuredLinkLabel: Detail projektu
-  allLinkLabel: Vybrané projekty a reference
+  allLinkLabel: Přehled projektů
 partners:
   eyebrow: Partneři
   title: S kým spolupracujeme
@@ -88,6 +60,4 @@ about:
 contact:
   eyebrow: Kontakt
   title: Domluvme si schůzku
-  photo:
-    src: /uploads/olomouc-ulice-tramvaj.webp
-    alt: Olomoucká ulice za soumraku
+  text: Zvažujete rozvoj pozemku, společnou investici, řízení developerského projektu nebo nové průmyslové prostory? Napište nám pár slov, ozveme se.

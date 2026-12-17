@@ -5,53 +5,29 @@ hero:
   eyebrow: PT.CH
   title: A private investment and development company
   lead: We build our own portfolio of residential and industrial projects – from choosing the land to the finished building. We also offer our experience to investors and companies.
-  primaryCta: Arrange a meeting
-  secondaryCta: Our services
-  principles:
-    - Sustainable projects
-    - Innovative approach
-    - Partnership and community
-  slides:
-    - src: /uploads/olomouc-horni-namesti-letecky.webp
-      alt: Aerial view of the Upper Square in Olomouc
-    - src: /uploads/olomouc-barevna-ulice.webp
-      alt: Colourful houses in a street in central Olomouc
-    - src: /uploads/olomouc-sloup-noc.webp
-      alt: The Holy Trinity Column at night
+  primaryCta: Selected projects
+  secondaryCta: Contact
+  principles: []
+  slides: []
 services:
   eyebrow: Services
   title: What we do
-  otherLabel: Other services
-  items:
-    - category: own-investments
-      title: Own Investments and Development
-      text: Building our own development projects is the core of PT.CH. We source land, prepare and deliver residential and industrial projects and, together with landowners and capital partners, build a portfolio with long-term value potential. Our key project today is a residential development in Olomouc.
-      link:
-        label: Propose a partnership
-        emailSubject: Investment and joint development
-    - category: development-management
-      title: Development Management
-      text: We represent investors in the preparation and delivery of development projects. We manage each phase of development and coordinate project teams and negotiations with public authorities, with a focus on budget, schedule and investment objectives.
-      link:
-        label: Enquire about development management
-        emailSubject: Development management
-    - category: brokerage
-      title: Industrial Real Estate Brokerage
-      text: We broker the lease and purchase of warehouse and production properties. We identify suitable locations, assess technical and economic parameters and guide clients through the entire selection process.
-      link:
-        label: I am looking for a property
-        emailSubject: Looking for warehouse or production property
-    - category: tenant-representation
-      title: Tenant Representation & Fit-Out Management
-      text: For companies without their own real estate or procurement team, we negotiate commercial and lease terms with developers. We coordinate technical specifications, tenant improvements and turnkey preparation of the property through to handover.
-      link:
-        label: Enquire about tenant representation
-        emailSubject: Tenant representation and fit-out
+  pillars:
+    - title: Own Investments and Development
+      text: Building our own portfolio is the core of PT.CH. We source land and prepare and deliver residential and industrial projects – on our own and together with landowners and capital partners. We also offer the experience from our own projects to investors, managing their developments.
+      items:
+        - Own and joint investments
+        - Development management for investors
+    - title: Industrial Real Estate and Tenants
+      text: We broker the lease and purchase of warehouse and production properties. For companies without their own real estate team we negotiate commercial and lease terms and manage tenant improvements and fit-out through to handover.
+      items:
+        - Industrial real estate brokerage
+        - Tenant representation and fit-out management
 projects:
   eyebrow: Projects
-  title: Other projects and references
+  title: Selected projects and references
   featuredLinkLabel: Project details
-  allLinkLabel: Selected projects and references
+  allLinkLabel: Project overview
 partners:
   eyebrow: Partners
   title: Who we work with
@@ -84,6 +60,4 @@ about:
 contact:
   eyebrow: Contact
   title: Let's arrange a meeting
-  photo:
-    src: /uploads/olomouc-ulice-tramvaj.webp
-    alt: Olomouc street at dusk
+  text: Considering developing a plot of land, a joint investment, development management or new industrial premises? Send us a few words and we will get back to you.

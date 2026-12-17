@@ -12,16 +12,16 @@ const { lang, alternates } = Astro.props;
 const l = t(lang);
 const home = routes.home[lang];
 
-// "Projekty" leads to the overview of current and completed projects.
+// Same order as the sections of the home page.
 const projects = await getProjects(lang);
-const projectItem = projects.length ? { label: l.navProjects, href: routes.projects[lang] } : null;
-
 const items = [
-  { label: l.navAbout, href: `${home}#${anchors.about}` },
+  ...(projects.length ? [{ label: l.navProjects, href: `${home}#${anchors.projects}` }] : []),
   { label: l.navServices, href: `${home}#${anchors.services}` },
-  ...(projectItem ? [projectItem] : []),
+  { label: l.navAbout, href: `${home}#${anchors.about}` },
   { label: l.navContact, href: `${home}#${anchors.contact}` },
 ];
+// "Projekty" is also marked as current on the projects overview and detail pages.
+const projectsPath = routes.projects[lang];
 const current = Astro.url.pathname;
 ---
 <header class="header">
@@ -39,7 +39,7 @@ const current = Astro.url.pathname;
       <ul class="header__list">
         {items.map((item) => (
           <li>
-            <a href={item.href} aria-current={current.startsWith(item.href) && item.href !== home ? 'page' : undefined}>{item.label}</a>
+            <a href={item.href} aria-current={item.label === l.navProjects && current.startsWith(projectsPath) ? 'page' : undefined}>{item.label}</a>
           </li>
         ))}
       </ul>
@@ -99,9 +99,12 @@ const current = Astro.url.pathname;
     font-size: 0.9375rem; font-weight: 500; color: var(--ink); text-decoration: none;
     padding-block: 0.5rem; display: inline-block;
   }
-  .header__nav a:hover, .header__nav a[aria-current='page'] { text-decoration: underline; }
+  .header__nav a[aria-current='page'] { text-decoration: underline; }
   .header__lang a { color: var(--muted); }
-  .header__lang a:hover { color: var(--ink); }
+  @media (hover: hover) and (pointer: fine) {
+    .header__nav a:hover { text-decoration: underline; }
+    .header__lang a:hover { color: var(--ink); }
+  }
 
   .header__toggle {
     display: none;

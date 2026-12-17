@@ -2,7 +2,6 @@
 import { render } from 'astro:content';
 import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
-import PhotoSlides from '@/components/PhotoSlides.astro';
 import { t, routes, categories, formatDate, contactLink, type Lang } from '@/i18n/ui';
 import { getProjects, publishedFacts } from '@/lib/content';
 
@@ -14,6 +13,7 @@ const p = project.data;
 const { Content } = await render(project);
 const facts = publishedFacts(p.facts);
 const viz = p.visualizations;
+const gallery = p.gallery.filter((g) => g.src);
 ---
 <Base
   lang={lang}
@@ -49,10 +49,27 @@ const viz = p.visualizations;
 
   <!-- 02 Photo of the city and visualisations -->
   <figure class="hero-photo">
-    <PhotoSlides images={[p.image, ...p.gallery]} lang={lang} ratio="21 / 9" eager />
+    <Photo src={p.image.src} alt={p.image.alt} lang={lang} ratio="21 / 9" eager />
     {p.image.caption && <figcaption class="wrap">{p.image.caption}</figcaption>}
   </figure>
 
+  <!-- Gallery: a still grid, shown only when there are more photos -->
+  {gallery.length > 0 && (
+    <section class="section gallery" aria-label={l.gallery}>
+      <ul class="wrap gallery__grid">
+        {gallery.map((g) => (
+          <li>
+            <figure>
+              <Photo src={g.src} alt={g.alt} lang={lang} ratio="16 / 10" />
+              {g.caption && <figcaption>{g.caption}</figcaption>}
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {(viz.items.length > 0 || viz.pendingText) && (
   <section class="section viz" aria-label={l.visualization}>
     <div class="wrap">
       {viz.items.length > 0 ? (
@@ -75,6 +92,7 @@ const viz = p.visualizations;
       ) : null}
     </div>
   </section>
+  )}
 
   <!-- 03 Partners -->
   {p.partners.length > 0 && (
@@ -119,7 +137,7 @@ const viz = p.visualizations;
 <style>
   .intro { padding-block: clamp(2rem, 5vw, 4rem) clamp(3rem, 6vw, 5rem); }
   .back { display: inline-block; margin-bottom: clamp(2rem, 5vw, 3.5rem); font-size: 0.9375rem; font-weight: 500; color: var(--ink); text-decoration: none; }
-  .back:hover { text-decoration: underline; }
+  @media (hover: hover) and (pointer: fine) { .back:hover { text-decoration: underline; } }
   .intro__grid { display: grid; gap: 2rem; }
   @media (min-width: 56rem) { .intro__grid { grid-template-columns: 6fr 6fr; gap: 5rem; align-items: end; } }
 
@@ -139,6 +157,11 @@ const viz = p.visualizations;
   figcaption { font-size: 0.875rem; color: var(--muted); }
   figcaption strong { font-weight: 500; color: var(--graphite); }
 
+  .gallery { padding-bottom: 0; }
+  .gallery__grid { list-style: none; margin-block: 0; display: grid; gap: 1.5rem; }
+  @media (min-width: 40rem) { .gallery__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .gallery__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .gallery figcaption { margin-top: 0.5rem; }
   .viz__grid { display: grid; gap: 2.5rem; }
   @media (min-width: 48rem) { .viz__grid { grid-template-columns: 1fr 1fr; } }
   .viz__grid figcaption { margin-top: 0.75rem; }
