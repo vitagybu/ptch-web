@@ -49,7 +49,7 @@ services:
         emailSubject: Tenant representation and fit-out
 projects:
   eyebrow: Projects
-  title: What we are working on
+  title: Other projects and references
   featuredLinkLabel: Project details
   allLinkLabel: Selected projects and references
 partners:

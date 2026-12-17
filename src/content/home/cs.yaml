@@ -53,7 +53,7 @@ services:
         emailSubject: Zastoupení nájemce a fit-out
 projects:
   eyebrow: Projekty
-  title: Na čem pracujeme
+  title: Další projekty a reference
   featuredLinkLabel: Detail projektu
   allLinkLabel: Vybrané projekty a reference
 partners:

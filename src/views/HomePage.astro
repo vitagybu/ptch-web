@@ -3,6 +3,7 @@ import Base from '@/layouts/Base.astro';
 import Photo from '@/components/Photo.astro';
 import PhotoSlides from '@/components/PhotoSlides.astro';
 import ProjectEntry from '@/components/ProjectEntry.astro';
+import ServiceItem from '@/components/ServiceItem.astro';
 import HeroBackdrop from '@/components/hero/HeroBackdrop.astro';
 import { t, routes, anchors, tel, type Lang } from '@/i18n/ui';
 import ContactForm from '@/components/ContactForm.astro';
@@ -14,10 +15,14 @@ const l = t(lang);
 const home = await getHome(lang);
 const { person } = await getSettings();
 const projects = await getProjects(lang);
-const featured = projects.find((p) => p.data.featured);
-const others = projects.filter((p) => p !== featured);
 const { hero, services, about, contact } = home;
-const pad = (n: number) => String(n + 1).padStart(2, '0');
+// The first service is the main activity (own investments and development);
+// its current projects are shown right under it, the other services follow.
+const [mainService, ...otherServices] = services.items;
+const ownProjects = projects.filter(
+  (p) => p.data.category === (mainService?.category ?? 'own-investments') && p.data.status === 'current',
+);
+const others = projects.filter((p) => !ownProjects.includes(p));
 ---
 <Base
   lang={lang}
@@ -43,7 +48,7 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
     </div>
   </section>
 
-  <!-- 02 Services: four rows divided by a fine line, each with a pre-filled e-mail -->
+  <!-- 02 Services: the main activity, its current projects, then the other services -->
   <section class="section services" id={anchors.services} aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head">
@@ -51,69 +56,60 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
         <h2 id="services-title">{services.title}</h2>
       </div>
       <ol class="services__list">
-        {services.items.map((item, i) => (
-          <>
-          {i === 1 && services.otherLabel && (
-            <li class="services__divider" aria-hidden="true"><span class="label">{services.otherLabel}</span></li>
-          )}
-          <li class:list={['services__item', 'reveal', { 'services__item--main': i === 0 }]}>
-            <span class="services__num" aria-hidden="true">{pad(i)}</span>
-            <div class="services__head">
-              {item.kicker && <span class="label services__kicker" lang="en">{item.kicker}</span>}
-              <h3>{item.title}</h3>
-            </div>
-            <div class="services__body">
-              <p>{item.text}</p>
-              <a class="arrow-link" href={`#${anchors.contact}`} data-topic={item.link.emailSubject || item.title}>{item.link.label}</a>
-            </div>
-          </li>
-          </>
-        ))}
+        {mainService && <ServiceItem item={mainService} index={0} main />}
       </ol>
     </div>
+
+    {ownProjects.map((p) => (
+      <div class="featured on-dark">
+        <div class="featured__media">
+          <PhotoSlides images={[p.data.image, ...p.data.gallery]} lang={lang} ratio="4 / 3" tint />
+        </div>
+        <div class="featured__text">
+          <span class="label">{l.featured}{p.data.phase && ` · ${p.data.phase}`}</span>
+          <h3 class="featured__title">{p.data.title}</h3>
+          <p class="lead">{p.data.summary}</p>
+          <dl class="featured__facts">
+            {[
+              { label: l.location, value: p.data.location },
+              { label: l.scale, value: p.data.scale },
+              { label: l.year, value: p.data.years },
+            ].filter((f) => f.value).map((f) => (
+              <div><dt class="label">{f.label}</dt><dd>{f.value}</dd></div>
+            ))}
+          </dl>
+          {p.data.hasPage && (
+            <a class="btn" href={routes.project(p.slug)[lang]}>{home.projects.featuredLinkLabel}</a>
+          )}
+        </div>
+      </div>
+    ))}
+
+    {otherServices.length > 0 && (
+      <div class="wrap">
+        <ol class="services__list services__list--other" start="2">
+          {services.otherLabel && (
+            <li class="services__divider" aria-hidden="true"><span class="label">{services.otherLabel}</span></li>
+          )}
+          {otherServices.map((item, i) => <ServiceItem item={item} index={i + 1} />)}
+        </ol>
+      </div>
+    )}
   </section>
 
-  <!-- 03 Projects, full width -->
-  {projects.length > 0 && (
+  <!-- 03 Other projects and references -->
+  {others.length > 0 && (
     <section class="projects" id={anchors.projects} aria-labelledby="projects-title">
       <div class="wrap section-head">
         <span class="label">{home.projects.eyebrow}</span>
         <h2 id="projects-title">{home.projects.title}</h2>
       </div>
-
-      {featured && (
-        <div class="featured on-dark">
-          <div class="featured__media">
-            <PhotoSlides images={[featured.data.image, ...featured.data.gallery]} lang={lang} ratio="4 / 3" tint />
-          </div>
-          <div class="featured__text">
-            <span class="label">{l.featured} · {featured.data.phase}</span>
-            <h3 class="featured__title">{featured.data.title}</h3>
-            <p class="lead">{featured.data.summary}</p>
-            <dl class="featured__facts">
-              {[
-                { label: l.location, value: featured.data.location },
-                { label: l.scale, value: featured.data.scale },
-                { label: l.year, value: featured.data.years },
-              ].filter((f) => f.value).map((f) => (
-                <div><dt class="label">{f.label}</dt><dd>{f.value}</dd></div>
-              ))}
-            </dl>
-            {featured.data.hasPage && (
-              <a class="btn" href={routes.project(featured.slug)[lang]}>{home.projects.featuredLinkLabel}</a>
-            )}
-          </div>
-        </div>
-      )}
-
-      {others.length > 0 && (
-        <div class="wrap projects__list">
-          <p class="projects__all">
-            <a class="arrow-link" href={routes.projects[lang]}>{home.projects.allLinkLabel}</a>
-          </p>
-          {others.map((p) => <ProjectEntry lang={lang} project={p} />)}
-        </div>
-      )}
+      <div class="wrap projects__list">
+        <p class="projects__all">
+          <a class="arrow-link" href={routes.projects[lang]}>{home.projects.allLinkLabel}</a>
+        </p>
+        {others.map((p) => <ProjectEntry lang={lang} project={p} />)}
+      </div>
     </section>
   )}
 
@@ -226,24 +222,10 @@ const pad = (n: number) => String(n + 1).padStart(2, '0');
   .btn--ghost { background: transparent; color: var(--white); border-color: var(--white); }
   .btn--ghost:hover { background: var(--white); color: var(--ink); }
 
-  /* Services */
+  /* Services (rows: components/ServiceItem.astro) */
   .services__list { list-style: none; margin: 0; padding: 0; }
-  .services__item {
-    display: grid; gap: 0.75rem 2rem;
-    padding-block: 2.5rem;
-    border-top: 1px solid var(--line);
-  }
-  .services__item:last-child { border-bottom: 1px solid var(--line); }
-  .services__item--main h3 { font-size: var(--fs-h2); }
-  .services__item--main .services__body p { color: var(--ink); }
-  .services__divider { padding: clamp(2.5rem, 5vw, 4rem) 0 0; border-top: 1px solid var(--line); }
-  .services__divider + .services__item { border-top: 0; }
-  .services__num { font-family: var(--serif); font-weight: 300; font-size: 1.25rem; color: var(--muted); line-height: 1.4; }
-  .services__kicker { margin-bottom: 0.625rem; }
-  .services__body p { max-width: 38rem; margin-bottom: 1.25rem; }
-  @media (min-width: 56rem) {
-    .services__item { grid-template-columns: 4rem 5fr 7fr; align-items: baseline; }
-  }
+  .services__divider { padding-top: clamp(2.5rem, 5vw, 4rem); }
+  .services__divider + :global(.services__item) { border-top: 0; }
 
   /* Projects */
   .projects { padding-top: var(--section); }

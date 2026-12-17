@@ -1,0 +1,39 @@
+---
+/** One row of the services list on the home page. */
+import { anchors } from '@/i18n/ui';
+
+interface Props {
+  item: { kicker?: string; title: string; text: string; link: { label: string; emailSubject?: string } };
+  index: number;
+  main?: boolean;
+}
+const { item, index, main = false } = Astro.props;
+---
+<li class:list={['services__item', 'reveal', { 'services__item--main': main }]}>
+  <span class="services__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+  <div class="services__head">
+    {item.kicker && <span class="label services__kicker" lang="en">{item.kicker}</span>}
+    <h3>{item.title}</h3>
+  </div>
+  <div class="services__body">
+    <p>{item.text}</p>
+    <a class="arrow-link" href={`#${anchors.contact}`} data-topic={item.link.emailSubject || item.title}>{item.link.label}</a>
+  </div>
+</li>
+
+<style>
+  .services__item {
+    display: grid; gap: 0.75rem 2rem;
+    padding-block: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .services__item:last-child { border-bottom: 1px solid var(--line); }
+  .services__item--main h3 { font-size: var(--fs-h2); }
+  .services__item--main .services__body p { color: var(--ink); }
+  .services__num { font-family: var(--serif); font-weight: 300; font-size: 1.25rem; color: var(--muted); line-height: 1.4; }
+  .services__kicker { margin-bottom: 0.625rem; }
+  .services__body p { max-width: 38rem; margin-bottom: 1.25rem; }
+  @media (min-width: 56rem) {
+    .services__item { grid-template-columns: 4rem 5fr 7fr; align-items: baseline; }
+  }
+</style>
