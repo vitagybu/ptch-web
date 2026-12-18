@@ -1,8 +1,8 @@
 """Generates the Partsch logo from Montserrat Medium outlines, matching the logo artwork
 supplied by the owner (spaced capitals PARTSCH and a square full stop):
-  public/logo.svg        ink-blue letters, rust square
-  public/logo-white.svg  white letters, rust square (dark backgrounds)
-  public/favicon.svg     white "P" with the rust square on an ink-blue square
+  public/logo.svg        ink-blue letters, crimson square (brand crimson #B3202E)
+  public/logo-white.svg  white letters, crimson square (brand crimson #B3202E) (dark backgrounds)
+  public/favicon.svg     white "P" with the crimson square (brand crimson #B3202E) on an ink-blue square
 Letter positions are measured from the supplied artwork (left edge of each letter in px at
 a cap height of 43 px), so the spacing is the same as in the original.
 Re-run only if the logo changes: python3 scripts/build-logo.py (needs: pip install fonttools brotli)."""
@@ -10,7 +10,7 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 
-INK, RUST, WHITE = '#13294B', '#9C493B', '#FFFFFF'
+INK, CRIMSON, WHITE = '#13294B', '#B3202E', '#FFFFFF'
 f = TTFont('node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2')
 gs = f.getGlyphSet(); cmap = f.getBestCmap()
 CAP = f['OS/2'].sCapHeight
@@ -48,7 +48,7 @@ def logo(color):
     h = top - bottom
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="Partsch">'
             f'<g transform="translate(0 {top:.0f}) scale(1 -1)">{paths}'
-            f'<rect x="{sx:.0f}" y="0" width="{s:.0f}" height="{s:.0f}" fill="{RUST}"/></g></svg>\n')
+            f'<rect x="{sx:.0f}" y="0" width="{s:.0f}" height="{s:.0f}" fill="{CRIMSON}"/></g></svg>\n')
 
 
 open('public/logo.svg', 'w').write(logo(INK))
@@ -65,6 +65,6 @@ tx = (S - w * scale) / 2 - x0 * scale
 ty = (S + CAP * scale) / 2
 fav = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {S} {S}"><rect width="{S}" height="{S}" fill="{INK}"/>'
        f'<g transform="translate({tx:.0f} {ty:.0f}) scale({scale:.4f} {-scale:.4f})">'
-       f'<path fill="{WHITE}" d="{d}"/><rect x="{x1 + gap:.0f}" y="0" width="{s:.0f}" height="{s:.0f}" fill="{RUST}"/></g></svg>\n')
+       f'<path fill="{WHITE}" d="{d}"/><rect x="{x1 + gap:.0f}" y="0" width="{s:.0f}" height="{s:.0f}" fill="{CRIMSON}"/></g></svg>\n')
 open('public/favicon.svg', 'w').write(fav)
 print('ok')
