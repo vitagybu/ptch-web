@@ -3,10 +3,10 @@
  * Brand rules (brief, section 04): no gradients, shadows, rounded corners,
  * pill labels or decoration. Crimson only in details on white, max ~5 % of area.
  */
-@import '@fontsource/source-serif-4/latin-300.css';
-@import '@fontsource/source-serif-4/latin-ext-300.css';
-@import '@fontsource/source-serif-4/latin-400.css';
-@import '@fontsource/source-serif-4/latin-ext-400.css';
+@import '@fontsource/newsreader/latin-300.css';
+@import '@fontsource/newsreader/latin-ext-300.css';
+@import '@fontsource/newsreader/latin-400.css';
+@import '@fontsource/newsreader/latin-ext-400.css';
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-ext-400.css';
 @import '@fontsource/inter/latin-500.css';
@@ -28,7 +28,7 @@
   --muted-on-green: #9ccbb0; /* 4.57:1 on green */
 
   /* Type */
-  --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --serif: 'Newsreader', Georgia, 'Times New Roman', serif;
   --sans: 'Inter', Helvetica, Arial, sans-serif;
   --fs-display: clamp(2.375rem, 1.6rem + 3.6vw, 5rem); /* 38 → 80 px */
   --fs-h2: clamp(2rem, 1.5rem + 2vw, 3.25rem);
@@ -68,7 +68,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3 {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 300;
   color: var(--ink);
   letter-spacing: -0.012em;
   line-height: 1.1;
@@ -122,7 +122,7 @@ a, button, .btn { -webkit-tap-highlight-color: transparent; touch-action: manipu
 
 .lead {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 300;
   font-size: var(--fs-lead);
   line-height: 1.5;
   color: var(--ink);

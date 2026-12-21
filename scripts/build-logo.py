@@ -1,25 +1,37 @@
-"""Generates the Partsch logo from Montserrat Medium outlines, matching the logo artwork
-supplied by the owner (spaced capitals PARTSCH and a square full stop):
+"""Generates the logo from Montserrat outlines (variable font at weight 465), matching the
+logo artwork supplied by the owner (spaced capitals PARQLINE and a square full stop):
   public/logo.svg        ink-blue letters, crimson square (brand crimson #B3202E)
-  public/logo-white.svg  white letters, crimson square (brand crimson #B3202E) (dark backgrounds)
-  public/favicon.svg     white "P" with the crimson square (brand crimson #B3202E) on an ink-blue square
-Letter positions are measured from the supplied artwork (left edge of each letter in px at
-a cap height of 43 px), so the spacing is the same as in the original.
+  public/logo-white.svg  white letters, crimson square (dark backgrounds)
+  public/favicon.svg     white "P" with the crimson square on an ink-blue square
+Letter positions are measured from the supplied artwork (2000 px wide: cap height 169 px,
+baseline at y 424, left edge of each letter), so the spacing is the same as in the original.
+The Q of the artwork is a ring (Montserrat O) with a straight diagonal tail, drawn here.
 Re-run only if the logo changes: python3 scripts/build-logo.py (needs: pip install fonttools brotli)."""
+import math
 from fontTools.ttLib import TTFont
+from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.boundsPen import BoundsPen
 
+NAME = 'Parqline'
 INK, CRIMSON, WHITE = '#13294B', '#B3202E', '#FFFFFF'
-f = TTFont('node_modules/@fontsource/montserrat/files/montserrat-latin-500-normal.woff2')
+SRC = 'node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2'
+f = instantiateVariableFont(TTFont(SRC), {'wght': 465})
 gs = f.getGlyphSet(); cmap = f.getBestCmap()
 CAP = f['OS/2'].sCapHeight
 
-# From the artwork: cap height 43 px; ink left edge of each letter, and the square.
-ART_CAP = 43
-LEFT = {'P': 18, 'A': 66, 'R': 130, 'T': 184, 'S': 237, 'C': 288, 'H': 350}
-SQUARE_X, SQUARE_SIZE = 407, 13.5
+# Artwork measurements (px).
+ART_CAP, BASE = 169, 424
+LEFT = [('P', 177), ('A', 356), ('R', 596), ('O', 790), ('L', 1052), ('I', 1231), ('N', 1338), ('E', 1570)]
+SQUARE_X, SQUARE_SIZE = 1755, 53
+# Q tail: centre line from (890.3, 366.7) to (960.9, 430.3), 20 px wide, square ends.
+TAIL = ((890.3, 366.7), (960.9, 430.3), 20.5)
+X0 = LEFT[0][1]
 k = CAP / ART_CAP  # artwork px -> font units
+
+
+def ux(x): return (x - X0) * k
+def uy(y): return (BASE - y) * k
 
 
 def glyph(ch):
@@ -29,25 +41,32 @@ def glyph(ch):
     return pen.getCommands(), b.bounds
 
 
+def tail():
+    (x1, y1), (x2, y2), w = TAIL
+    dx, dy = x2 - x1, y2 - y1
+    n = math.hypot(dx, dy); px, py = -dy / n * w / 2, dx / n * w / 2
+    pts = [(x1 + px, y1 + py), (x2 + px, y2 + py), (x2 - px, y2 - py), (x1 - px, y1 - py)]
+    return 'M' + ' L'.join(f'{ux(x):.0f} {uy(y):.0f}' for x, y in pts) + ' Z'
+
+
 def letters(color):
     out, right = [], 0
-    for ch, left in LEFT.items():
+    for ch, left in LEFT:
         d, (x0, y0, x1, y1) = glyph(ch)
-        tx = (left - 18) * k - x0
+        tx = ux(left) - x0
         out.append(f'<path transform="translate({tx:.0f} 0)" fill="{color}" d="{d}"/>')
         right = max(right, tx + x1)
-    sx = (SQUARE_X - 18) * k
-    s = SQUARE_SIZE * k
+    out.append(f'<path fill="{color}" d="{tail()}"/>')
+    sx, s = ux(SQUARE_X), SQUARE_SIZE * k
     return ''.join(out), sx, s, max(right, sx + s)
 
 
 def logo(color):
     paths, sx, s, w = letters(color)
-    # C and S overshoot the baseline and cap height slightly
-    top, bottom = CAP + 0.02 * CAP, -0.02 * CAP
+    top, bottom = CAP * 1.012, uy(TAIL[1][1] + TAIL[2] * 0.4)  # O overshoot; Q tail below baseline
     h = top - bottom
-    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w:.0f} {h:.0f}" role="img" aria-label="Partsch">'
-            f'<g transform="translate(0 {top:.0f}) scale(1 -1)">{paths}'
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 {-top:.0f} {w:.0f} {h:.0f}" role="img" aria-label="{NAME}">'
+            f'<g transform="scale(1 -1)">{paths}'
             f'<rect x="{sx:.0f}" y="0" width="{s:.0f}" height="{s:.0f}" fill="{CRIMSON}"/></g></svg>\n')
 
 
