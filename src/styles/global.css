@@ -5,6 +5,8 @@
  */
 @import '@fontsource/source-serif-4/latin-300.css';
 @import '@fontsource/source-serif-4/latin-ext-300.css';
+@import '@fontsource/source-serif-4/latin-400.css';
+@import '@fontsource/source-serif-4/latin-ext-400.css';
 @import '@fontsource/inter/latin-400.css';
 @import '@fontsource/inter/latin-ext-400.css';
 @import '@fontsource/inter/latin-500.css';
@@ -21,10 +23,9 @@
   /* Supporting shades (contrast checked against WCAG AA) */
   --line: #e4e6ea;
   --photo-bg: #d8dde4;
-  --muted: #6a707a;        /* 4.99:1 on white */
-  --muted-on-ink: #9fb0c8; /* 6.58:1 on ink */
+  --muted: #4b525c;        /* 7.9:1 on white */
+  --muted-on-ink: #c3cfdf; /* 9.6:1 on ink */
   --muted-on-green: #9ccbb0; /* 4.57:1 on green */
-  --stone: #f5f3ee;        /* warm light background of the services band */
 
   /* Type */
   --serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -67,7 +68,7 @@ img { display: block; max-width: 100%; height: auto; }
 
 h1, h2, h3 {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   color: var(--ink);
   letter-spacing: -0.012em;
   line-height: 1.1;
@@ -121,14 +122,17 @@ a, button, .btn { -webkit-tap-highlight-color: transparent; touch-action: manipu
 
 .lead {
   font-family: var(--serif);
-  font-weight: 300;
+  font-weight: 400;
   font-size: var(--fs-lead);
   line-height: 1.5;
   color: var(--ink);
 }
 
 .on-dark { background: var(--ink); color: var(--white); }
-.on-dark h1, .on-dark h2, .on-dark h3, .on-dark .lead { color: var(--white); }
+.on-green { background: var(--green); color: var(--white); }
+.on-dark h1, .on-dark h2, .on-dark h3, .on-dark .lead,
+.on-green h1, .on-green h2, .on-green h3, .on-green .lead { color: var(--white); }
+.on-green .label { color: var(--muted-on-green); }
 
 /* Buttons: square, no shadow. Blue with white text; inverted on dark. */
 .btn {

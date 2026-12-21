@@ -44,7 +44,7 @@ Doporučuji vytvořit účty na firemní e-mail, ideálně sdílený typu `web@�
 | Vizualizace | Projekty → Olomouc → Vizualizace → přidat obrázek a **datum** (do té doby se zobrazí „v přípravě“) |
 | Logo architekta | Projekty → Olomouc → Spolupracujeme → Logo |
 | Nová reference | Projekty → New → vyplnit období, klienta, lokalitu, oblast služeb, stav |
-| Karty projektů na hlavní stránce | Vznikají samy ze sekce Projekty (pořadí = „Pořadí“). Bez fotky se zobrazí modrá (probíhající) nebo béžová (realizované) plocha s rozsahem a lokalitou; s fotkou se zobrazí první fotka pod modrou. |
+| Karty projektů na hlavní stránce | Vznikají samy ze sekce Projekty (pořadí = „Pořadí“). Bez fotky se zobrazí modrá (probíhající) nebo zelená (realizované) plocha s rozsahem a lokalitou; s fotkou se zobrazí první fotka pod modrou. |
 | Více fotek u projektu | Projekty → projekt → Další fotografie. Na kartě je jen první fotka a počet, celá galerie je na stránce projektu. |
 | Činnosti (dvě oblasti vedle sebe) | Hlavní stránka → 03 Čemu se věnujeme → Oblasti. Každá má název, popis a seznam činností. |
 | Partneři a jejich loga | Hlavní stránka → 04 Partneři. Bez loga se zobrazí název firmy. |

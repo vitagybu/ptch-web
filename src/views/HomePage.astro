@@ -27,7 +27,6 @@ const { hero, services, about, contact } = home;
   <section class="hero on-dark">
     <HeroBackdrop slides={hero.slides} />
     <div class="wrap hero__inner">
-      <span class="label">{hero.eyebrow}</span>
       <h1 class="hero__title">{hero.title}</h1>
       {hero.principles.length > 0 && (
         <ul class="hero__principles">{hero.principles.map((p) => <li>{p}</li>)}</ul>
@@ -45,7 +44,6 @@ const { hero, services, about, contact } = home;
     <section class="section projects" id={anchors.projects} aria-labelledby="projects-title">
       <div class="wrap">
         <div class="section-head">
-          <span class="label">{home.projects.eyebrow}</span>
           <h2 id="projects-title">{home.projects.title}</h2>
         </div>
         <div class="projects__grid" data-deck>
@@ -61,17 +59,15 @@ const { hero, services, about, contact } = home;
     </section>
   )}
 
-  <!-- 03 Services on stone: two groups, no buttons (one contact section below) -->
-  <section class="section services" id={anchors.services} aria-labelledby="services-title">
+  <!-- 03 Services on green: two groups, no buttons (one contact section below) -->
+  <section class="section services on-green" id={anchors.services} aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-head">
-        <span class="label">{services.eyebrow}</span>
         <h2 id="services-title">{services.title}</h2>
       </div>
       <div class="pillars">
-        {services.pillars.map((pillar, i) => (
+        {services.pillars.map((pillar) => (
           <div class="pillar">
-            <span class="pillar__num">{String(i + 1).padStart(2, '0')}</span>
             <h3 class="pillar__title">{pillar.title}</h3>
             <p class="pillar__text">{pillar.text}</p>
             {pillar.items.length > 0 && <ul class="pillar__list">{pillar.items.map((item) => <li>{item}</li>)}</ul>}
@@ -87,7 +83,6 @@ const { hero, services, about, contact } = home;
     <section class="section partners" aria-labelledby="partners-title">
       <div class="wrap">
         <div class="section-head">
-          <span class="label">{home.partners.eyebrow}</span>
           <h2 id="partners-title">{home.partners.title}</h2>
         </div>
         <ul class="partners__list">
@@ -118,7 +113,6 @@ const { hero, services, about, contact } = home;
         <Photo src={about.photo.src} alt={about.photo.alt} lang={lang} ratio="4 / 5" />
       </div>
       <div class="about__text">
-        <span class="label">{about.eyebrow}</span>
         <h2 id="about-title" class="about__title">
           {about.title.split(BRAND).map((part, i) => (
             <>{i > 0 && <Logo class="about__logo" />}{part}</>
@@ -152,7 +146,6 @@ const { hero, services, about, contact } = home;
     {contact.photo?.src && <HeroBackdrop slides={[contact.photo]} wire={false} />}
     <div class="wrap contact__grid">
       <div>
-        <span class="label">{contact.eyebrow}</span>
         <h2 id="contact-title">{contact.title}</h2>
         {contact.text && <p class="contact__text">{contact.text}</p>}
         <ul class="contact__list">
@@ -198,7 +191,9 @@ const { hero, services, about, contact } = home;
 </script>
 
 <style>
-  .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  /* Section heads: a strong rule over the heading instead of small grey labels. */
+  .section-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); padding-top: 1.25rem; border-top: 3px solid var(--ink); }
+  .on-green .section-head { border-top-color: var(--white); }
 
   /* Hero: compact, sized by its content */
   .hero { position: relative; overflow: hidden; }
@@ -242,17 +237,14 @@ const { hero, services, about, contact } = home;
     .projects__foot .arrow-link { font-size: 0.9375rem; }
   }
 
-  /* Services on stone */
-  .services { background: var(--stone); border-block: 1px solid var(--line); }
+  /* Services on green */
   .pillars { display: grid; gap: 3rem; }
   @media (min-width: 56rem) { .pillars { grid-template-columns: 1fr 1fr; gap: 4rem; } }
-  .pillar { border-top: 2px solid var(--ink); padding-top: 1.5rem; }
-  .pillar__num { display: block; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em; color: var(--crimson); margin-bottom: 0.75rem; }
   .pillar__title { font-size: var(--fs-h3); margin-bottom: 1rem; }
-  .pillar__text { color: var(--graphite); margin-bottom: 1.5rem; max-width: 34rem; }
-  .pillar__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid #d9d6ce; }
-  .pillar__list li { padding: 0.875rem 0; border-bottom: 1px solid #d9d6ce; color: var(--ink); font-weight: 500; font-size: 0.9375rem; }
-  .services__note { margin: clamp(2rem, 4vw, 3rem) 0 0; padding-top: 1.25rem; border-top: 1px solid #d9d6ce; color: var(--graphite); max-width: 44rem; font-size: 0.9375rem; }
+  .pillar__text { color: var(--white); margin-bottom: 1.75rem; max-width: 34rem; }
+  .pillar__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255, 255, 255, 0.45); }
+  .pillar__list li { padding: 0.875rem 0; border-bottom: 1px solid rgba(255, 255, 255, 0.45); color: var(--white); font-weight: 500; }
+  .services__note { margin: clamp(2rem, 4vw, 3rem) 0 0; color: var(--white); max-width: 44rem; }
 
   /* About */
   .about__grid { display: grid; gap: 3rem; align-items: start; }
@@ -261,10 +253,11 @@ const { hero, services, about, contact } = home;
   @media (min-width: 56rem) { .about__photo { position: sticky; top: calc(var(--header-h) + 2rem); } }
   /* The company name in the heading is shown as the logo (same height as the capitals). */
   .about__title :global(.about__logo) { height: 0.74em; vertical-align: -0.02em; }
+  .about__text { padding-top: 1.25rem; border-top: 3px solid var(--ink); }
   .about__copy { margin-top: 2rem; max-width: 40rem; }
   .about__copy p:not(.lead) { color: var(--graphite); }
   .about__sign { margin-top: 2.5rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
-  .about__name { font-family: var(--serif); font-weight: 300; font-size: 1.5rem; color: var(--ink); margin: 0; }
+  .about__name { font-family: var(--serif); font-weight: 400; font-size: 1.5rem; color: var(--ink); margin: 0; }
   .about__role { color: var(--muted); margin: 0.25rem 0 1.25rem; }
   .about__contact { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
   .about__contact a:not(.arrow-link) { color: var(--ink); font-weight: 500; }
@@ -275,22 +268,19 @@ const { hero, services, about, contact } = home;
   .partners + .about { border-top: 1px solid var(--line); }
   .partners__list {
     list-style: none; margin: 0; padding: 0;
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 2rem 4rem;
   }
-  .partners__item { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
   .partners__link {
     display: flex; flex-direction: column; justify-content: space-between; gap: 1.5rem;
-    height: 100%; min-height: 11rem; padding: 2rem;
+    height: 100%; padding: 0.5rem 0;
     color: inherit; text-decoration: none;
   }
   @media (hover: hover) and (pointer: fine) {
-    a.partners__link:hover { background: #f5f6f8; }
     a.partners__link:hover .partners__role::after { color: var(--crimson); }
   }
   .partners__logo { display: flex; align-items: center; flex: 1; }
-  .partners__logo img { max-height: 3.5rem; max-width: 12rem; width: auto; height: auto; object-fit: contain; }
-  .partners__name { font-family: var(--serif); font-weight: 300; font-size: 1.75rem; line-height: 1.15; color: var(--ink); }
+  .partners__logo img { max-height: 4.5rem; max-width: 16rem; width: auto; height: auto; object-fit: contain; }
+  .partners__name { font-family: var(--serif); font-weight: 400; font-size: 1.75rem; line-height: 1.15; color: var(--ink); }
   .partners__role { font-size: 0.875rem; color: var(--muted); }
   a.partners__link .partners__role::after { content: ' →'; color: var(--muted); }
 
@@ -298,7 +288,7 @@ const { hero, services, about, contact } = home;
   .contact { position: relative; overflow: hidden; }
   .contact__grid { position: relative; display: grid; gap: 3rem; }
   @media (min-width: 56rem) { .contact__grid { grid-template-columns: 5fr 7fr; gap: 5rem; align-items: start; } }
-  .contact__text { color: var(--muted-on-ink); margin-top: 1.5rem; max-width: 30rem; }
+  .contact__text { color: var(--white); margin-top: 1.5rem; max-width: 30rem; }
   .contact__list { list-style: none; padding: 1.5rem 0 0; margin: 2rem 0 0; border-top: 1px solid #2a4469; color: var(--white); overflow-wrap: anywhere; }
   .contact__list .label { display: block; margin-bottom: 0.25rem; }
   .contact__list a:not(.arrow-link) { color: var(--white); }
