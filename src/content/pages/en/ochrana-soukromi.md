@@ -1,6 +1,6 @@
 ---
 title: Privacy policy
-description: How Partsch handles the personal data of website visitors and of people who contact us.
+description: How Parqline handles the personal data of website visitors and of people who contact us.
 updated: 2026-12-17
 ---
 

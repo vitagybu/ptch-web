@@ -1,8 +1,8 @@
 seo:
-  title: Partsch – soukromá česká investiční a developerská společnost
-  description: Partsch buduje vlastní portfolio rezidenčních a průmyslových developerských projektů. Pro investory a firmy také řídí developerské projekty, zprostředkovává průmyslové nemovitosti a zastupuje nájemce.
+  title: Parqline – soukromá česká investiční a developerská společnost
+  description: Parqline buduje vlastní portfolio rezidenčních a průmyslových developerských projektů. Pro investory a firmy také řídí developerské projekty, zprostředkovává průmyslové nemovitosti a zastupuje nájemce.
 hero:
-  eyebrow: Partsch
+  eyebrow: Parqline
   title: Investice a realizace projektů pro budoucnost
   lead: Budujeme vlastní portfolio rezidenčních a průmyslových projektů – od výběru pozemku po dokončenou stavbu. Své zkušenosti nabízíme také investorům a firmám.
   primaryCta: Vybrané projekty
@@ -20,7 +20,7 @@ services:
   title: Čemu se věnujeme
   pillars:
     - title: Vlastní investice a development
-      text: Hlavní náplní společnosti Partsch je budování vlastního portfolia. Vyhledáváme pozemky, připravujeme a realizujeme rezidenční a průmyslové projekty – samostatně i společně s vlastníky pozemků a kapitálovými partnery. Zkušenosti z vlastních projektů nabízíme také investorům při řízení jejich developmentu.
+      text: Hlavní náplní společnosti Parqline je budování vlastního portfolia. Vyhledáváme pozemky, připravujeme a realizujeme rezidenční a průmyslové projekty – samostatně i společně s vlastníky pozemků a kapitálovými partnery. Zkušenosti z vlastních projektů nabízíme také investorům při řízení jejich developmentu.
       items:
         - Vlastní a společné investice
         - Řízení developerských projektů pro investory
@@ -48,18 +48,18 @@ partners:
       logo: /uploads/partneri/artera-atelier.png
 about:
   eyebrow: O nás
-  title: O společnosti Partsch
+  title: O společnosti Parqline
   text: |-
-    Společnost Partsch jsem založil s cílem propojit zkušenosti z mezinárodního strategického poradenství, řízení rozsáhlých investic, strategického nákupu a nemovitostního developmentu pod jednu nezávislou investiční a developerskou společnost.
+    Společnost Parqline jsem založil s cílem propojit zkušenosti z mezinárodního strategického poradenství, řízení rozsáhlých investic, strategického nákupu a nemovitostního developmentu pod jednu nezávislou investiční a developerskou společnost.
 
-    Dnes ve společnosti Partsch využíváme tyto zkušenosti, znalost evropského realitního trhu a dlouhodobě budované obchodní vztahy především při budování vlastního portfolia developerských projektů. Vedle toho zastupujeme naše partnery na straně investorů a nájemců.
+    Dnes ve společnosti Parqline využíváme tyto zkušenosti, znalost evropského realitního trhu a dlouhodobě budované obchodní vztahy především při budování vlastního portfolia developerských projektů. Vedle toho zastupujeme naše partnery na straně investorů a nájemců.
 
     Věříme, že kvalitní projekty vznikají spojením správných lidí, moderních technologií a disciplinovaného přístupu ke kapitálu. Naší ambicí je vytvářet dlouhodobá partnerství a realizovat projekty, které obstojí v čase a přispívají ke kvalitě prostředí, ve kterém žijeme.
   name: Tomáš Partsch
   role: Zakladatel & CEO
   photo:
     src: ""
-    alt: Tomáš Partsch, zakladatel a CEO společnosti Partsch
+    alt: Tomáš Partsch, zakladatel a CEO společnosti Parqline
   careerLabel: Předchozí působení
   career: []
   linkedinLabel: Profil na LinkedIn

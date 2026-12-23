@@ -3,7 +3,7 @@
  * Editable content (texts, images, contacts) is in src/content/, not here.
  */
 /** Company name shown in titles, footer and sharing. Change it here only. */
-export const BRAND = 'Partsch';
+export const BRAND = 'Parqline';
 
 export const languages = { cs: 'Čeština', en: 'English' } as const;
 export type Lang = keyof typeof languages;
@@ -29,7 +29,7 @@ export const ui = {
     featured: 'Projekty',
     gallery: 'Fotografie',
     partners: 'Spolupracujeme',
-    projectsLead: 'Současné a realizované projekty společnosti Partsch v oblasti developmentu, investic a průmyslových nemovitostí.',
+    projectsLead: 'Současné a realizované projekty společnosti Parqline v oblasti developmentu, investic a průmyslových nemovitostí.',
     references: 'Další projekty a reference',
     navContact: 'Kontakt',
     menu: 'Menu',
@@ -90,7 +90,7 @@ export const ui = {
     featured: 'Projects',
     gallery: 'Photos',
     partners: 'Working with',
-    projectsLead: 'Current and completed Partsch projects in development, investment and industrial real estate.',
+    projectsLead: 'Current and completed Parqline projects in development, investment and industrial real estate.',
     references: 'Other projects and references',
     navContact: 'Contact',
     menu: 'Menu',

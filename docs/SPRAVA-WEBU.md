@@ -1,9 +1,9 @@
-# Správa webu Partsch – návod pro majitele
+# Správa webu Parqline – návod pro majitele
 
 Web je sada souborů v repozitáři na GitHubu. Hosting (Cloudflare Pages) z nich po každé změně
 během asi minuty sestaví nový web. Texty a obrázky měníte v administraci na adrese
 `https://pt-ch.cz/admin/` – bez programování. Všechny účty jsou vaše (brief: účty, doména
-a přístupy pod kontrolou Partsch).
+a přístupy pod kontrolou Parqline).
 
 ## 1. Jednorázové založení (cca 1 hodina)
 
